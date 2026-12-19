@@ -1,0 +1,226 @@
+import { TEAM_CODE_LOGO_PATHS, TEAM_LOGO_PATHS } from '../data/sdSportsData';
+import type { Article, Team } from '../types';
+
+interface EditorialVisualProps {
+  article: Article;
+  team?: Team;
+  aspectClass?: string;
+  compact?: boolean;
+}
+
+const VISUAL_BADGE_CODES: Record<string, { code: string; name: string }[]> = {
+  'hero-sd-bowls': [
+    { code: 'STAN', name: 'Stanford Cardinal' },
+    { code: 'ORST', name: 'Oregon State Beavers' },
+    { code: 'DUKE', name: 'Duke Blue Devils' },
+    { code: 'ARIZ', name: 'Arizona Wildcats' },
+  ],
+  'sdfn-cif-state': [
+    { code: 'SAINTS', name: 'St. Augustine Saints' },
+    { code: 'CCHS', name: 'Cathedral Catholic Dons' },
+  ],
+};
+
+const GRAPHIC_META: Record<
+  string,
+  {
+    bg: string;
+    accent: string;
+    label: string;
+    bigStat: string;
+    statLabel: string;
+    venue: string;
+  }
+> = {
+  'hero-sd-bowls': {
+    bg: 'linear-gradient(135deg, #2d1414 0%, #663333 56%, #824444 100%)',
+    accent: '#f5c542',
+    label: 'SAN DIEGO BOWL WEEK',
+    bigStat: 'DEC 23 & 28',
+    statLabel: 'Poinsettia Bowl (STAN vs. ORST) · Holiday Bowl (DUKE vs. #14 ARIZ)',
+    venue: 'Snapdragon Stadium',
+  },
+  'sdsu-fb-action': {
+    bg: 'linear-gradient(135deg, #1b1013 0%, #6b1020 55%, #8b1225 100%)',
+    accent: '#e2bd4a',
+    label: 'SDSU AZTECS FOOTBALL',
+    bigStat: '5-2 PAC-12',
+    statLabel: 'Pac-12 Runner-Up · Hawaiʻi Bowl vs. UNLV (Dec. 24 · ESPN)',
+    venue: 'Snapdragon Stadium',
+  },
+  'strike-force-arena': {
+    bg: 'linear-gradient(135deg, #0b162a 0%, #15315b 55%, #1e4b8c 100%)',
+    accent: '#fdb927',
+    label: 'SAN DIEGO STRIKE FORCE',
+    bigStat: '14-4 · #1 WEST',
+    statLabel: '12-3 IFL West · Western Conference Finalist',
+    venue: 'Frontwave Arena',
+  },
+  'rebellion-tackle': {
+    bg: 'linear-gradient(135deg, #171219 0%, #581c2b 55%, #8f1d22 100%)',
+    accent: '#f5b041',
+    label: 'SAN DIEGO REBELLION',
+    bigStat: '7-2 · 5 SHUTOUTS',
+    statLabel: '1st WNFC Pacific · 238–73 Point Differential',
+    venue: 'Wilson Stadium',
+  },
+  'juco-fb-night': {
+    bg: 'linear-gradient(135deg, #180c12 0%, #6b1126 52%, #0b2d52 100%)',
+    accent: '#ffc72c',
+    label: '3C2A · SD COUNTY JUCO',
+    bigStat: '10-3 & 9-3',
+    statLabel: 'SWC SoCal Finalist · Mesa #4 Seed · Grossmont 7-4',
+    venue: 'DeVore / Merrill Douglas',
+  },
+  'graphic-usd-fb': {
+    bg: 'linear-gradient(135deg, #001c38 0%, #003b70 55%, #164f87 100%)',
+    accent: '#75b2dd',
+    label: 'USD TOREROS FOOTBALL',
+    bigStat: '6-5 · 5-3 PFL',
+    statLabel: 'Dom Nankil 2,717 Yds, 17 TD · 3-0 Finish',
+    venue: 'Torero Stadium',
+  },
+  'sdfn-top26-qbs': {
+    bg: 'linear-gradient(135deg, #241010 0%, #663333 55%, #471d1d 100%)',
+    accent: '#f5c542',
+    label: 'SDFN · TOP 26 IN 2026 QBS',
+    bigStat: '11,534 YDS',
+    statLabel: 'Zachary Benitez Sets CIF-SDS Career Passing Record · Dietrich 4,363 · Manuel 4,144',
+    venue: 'CIF San Diego Section',
+  },
+  'sdfn-top26-dl': {
+    bg: 'linear-gradient(135deg, #1b1d20 0%, #3d2121 52%, #663333 100%)',
+    accent: '#f4c430',
+    label: 'SDFN · TOP 26 IN 2026 DL',
+    bigStat: '18.5 SACKS',
+    statLabel: 'Ethan Rivera (Olympian) · Ryder Molchanoff (18) · Jameson Garrison (15, 23 TFL)',
+    venue: 'CIF San Diego Section',
+  },
+  'sdfn-cif-state': {
+    bg: 'linear-gradient(135deg, #23162b 0%, #4b1d3f 52%, #663333 100%)',
+    accent: '#facc15',
+    label: 'CIF STATE BOWLS · DEC 2026',
+    bigStat: '36-28 TITLE',
+    statLabel: 'St. Augustine Wins D3-A State Crown · Cathedral Catholic Reaches D1-AA Final',
+    venue: 'CIF State Championships',
+  },
+  'sdfn-rebellion-2027': {
+    bg: 'linear-gradient(135deg, #161118 0%, #661922 52%, #663333 100%)',
+    accent: '#f5b041',
+    label: 'WNFC · 2027 SCHEDULE',
+    bigStat: 'MAR 27 · TX',
+    statLabel: 'IX Cup Rematch at Texas Elite · Home Opener Apr. 3 vs. LA Legends',
+    venue: 'Wilson Stadium',
+  },
+};
+
+export function EditorialVisual({
+  article,
+  team,
+  aspectClass = 'aspect-[16/9]',
+  compact = false,
+}: EditorialVisualProps) {
+  const meta = GRAPHIC_META[article.visualKey] ?? {
+    bg: `linear-gradient(135deg, ${team?.primaryColor ?? '#663333'} 0%, #111315 100%)`,
+    accent: team?.secondaryColor ?? '#f5c542',
+    label: (team?.shortName ?? article.league).toUpperCase(),
+    bigStat: team?.record ?? 'SD',
+    statLabel: team?.standing ?? 'San Diego Football',
+    venue: team?.venueName ?? 'San Diego, CA',
+  };
+
+  const teamLogoSrc = team ? TEAM_LOGO_PATHS[team.id] : undefined;
+  const featureBadges = VISUAL_BADGE_CODES[article.visualKey];
+
+  return (
+    <div
+      className={`relative w-full ${aspectClass} overflow-hidden flex flex-col justify-between text-white select-none ${compact ? 'p-3' : 'p-5 sm:p-6'}`}
+      style={{ background: meta.bg }}
+      role="img"
+      aria-label={article.imageAlt}
+    >
+      {/* Subtle football yard-line and hash-mark broadcast schematic */}
+      <svg
+        viewBox="0 0 420 200"
+        className="absolute inset-0 w-full h-full opacity-[0.13] pointer-events-none"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <line x1="70" y1="0" x2="70" y2="200" stroke="#ffffff" strokeWidth="1" />
+        <line x1="140" y1="0" x2="140" y2="200" stroke="#ffffff" strokeWidth="1" />
+        <line x1="210" y1="0" x2="210" y2="200" stroke={meta.accent} strokeWidth="1.5" />
+        <line x1="280" y1="0" x2="280" y2="200" stroke="#ffffff" strokeWidth="1" />
+        <line x1="350" y1="0" x2="350" y2="200" stroke="#ffffff" strokeWidth="1" />
+        <line x1="0" y1="68" x2="420" y2="68" stroke="#ffffff" strokeWidth="0.75" strokeDasharray="3 11" />
+        <line x1="0" y1="132" x2="420" y2="132" stroke="#ffffff" strokeWidth="0.75" strokeDasharray="3 11" />
+        <rect x="0" y="0" width="8" height="200" fill={meta.accent} opacity="0.85" />
+      </svg>
+
+      <div className="relative z-10 flex items-center justify-between gap-2 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.08em] text-white/85">
+        <span className="truncate">{meta.label}</span>
+        {!compact && (
+          <span className="shrink-0 font-normal tracking-normal text-white/75">
+            {meta.venue}
+          </span>
+        )}
+      </div>
+
+      <div className="relative z-10 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <div
+            className={`font-display font-extrabold italic leading-none tracking-tight tabular-nums transition-transform duration-200 group-hover:translate-x-0.5 ${
+              compact ? 'text-[22px] sm:text-2xl' : 'text-4xl sm:text-5xl'
+            }`}
+            style={{ color: meta.accent }}
+          >
+            {meta.bigStat}
+          </div>
+          {!compact && (
+            <div className="mt-2 text-xs sm:text-[13px] font-medium text-white/90 tracking-tight leading-snug max-w-xl">
+              {meta.statLabel}
+            </div>
+          )}
+        </div>
+
+        {teamLogoSrc ? (
+          <span
+            className={`shrink-0 rounded-lg bg-white/95 ring-1 ring-black/15 shadow-md flex items-center justify-center overflow-hidden ${
+              compact ? 'w-9 h-9 p-1' : 'w-14 h-14 sm:w-16 sm:h-16 p-1.5'
+            }`}
+          >
+            <img
+              src={teamLogoSrc}
+              alt={`${team?.shortName ?? 'Team'} logo`}
+              className="w-full h-full object-contain"
+            />
+          </span>
+        ) : featureBadges ? (
+          <div className={`shrink-0 flex items-center ${compact ? 'gap-1' : 'gap-1.5 sm:gap-2'}`}>
+            {featureBadges.map((badge) => {
+              const src = TEAM_CODE_LOGO_PATHS[badge.code];
+              if (!src) return null;
+              return (
+                <span
+                  key={badge.code}
+                  className={`rounded-lg bg-white/95 ring-1 ring-black/15 shadow-md flex items-center justify-center overflow-hidden ${
+                    compact
+                      ? 'w-7 h-7 p-0.5'
+                      : featureBadges.length > 2
+                        ? 'w-10 h-10 sm:w-12 sm:h-12 p-1'
+                        : 'w-12 h-12 sm:w-14 sm:h-14 p-1.5'
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt={`${badge.name} logo`}
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

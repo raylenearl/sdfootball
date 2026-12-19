@@ -1,0 +1,308 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  DEFAULT_FOLLOWED_TEAM_IDS,
+  SD_ARTICLES,
+  SD_GAMES,
+  SD_STANDINGS,
+  SD_TEAMS,
+  SD_VENUES,
+  TEAM_CODE_LOGO_PATHS,
+} from '../data/sdSportsData';
+import { SDFN_SOCIALS } from '../components/SocialLinks';
+import type { Game } from '../types';
+import {
+  filterArticles,
+  filterGames,
+  filterTeamsByCategory,
+  formatScoreboardOrder,
+  getRelatedArticles,
+  getSanDiegoOutcome,
+  getStandingsHighlight,
+  groupGamesByStatus,
+  isSanDiegoGame,
+  searchSanDiegoSports,
+  toggleIdInList,
+} from './sportsLogic';
+
+test('dataset contains exclusively the 8 San Diego County football teams and 8 football venues with verified 2026 rosters', () => {
+  assert.equal(SD_TEAMS.length, 8);
+  assert.equal(SD_VENUES.length, 8);
+
+  const expectedIds = [
+    'sdsu-fb',
+    'usd-fb',
+    'strike-force',
+    'rebellion',
+    'swc-fb',
+    'mesa-fb',
+    'grossmont-fb',
+    'palomar-fb',
+  ] as const;
+
+  for (const id of expectedIds) {
+    const team = SD_TEAMS.find((t) => t.id === id);
+    assert.ok(team, `Expected football team ${id} in SD_TEAMS`);
+    assert.ok(team.roster.length >= 6, `Expected full 2026 roster for ${id}, got ${team.roster.length}`);
+  }
+
+  const allowedLeagues = new Set(['NCAAF', 'IFL', 'WNFC', 'JUCO']);
+  for (const team of SD_TEAMS) {
+    assert.ok(allowedLeagues.has(team.league), `Unexpected non-football league: ${team.league}`);
+  }
+
+  assert.deepEqual(DEFAULT_FOLLOWED_TEAM_IDS, []);
+});
+
+test('SDFN social profiles include Instagram, X, and YouTube with exact handles and URLs', () => {
+  assert.equal(SDFN_SOCIALS.length, 3);
+  const byId = Object.fromEntries(SDFN_SOCIALS.map((s) => [s.id, s]));
+  assert.equal(byId.instagram.handle, '@sandiegofootballnetwork');
+  assert.equal(byId.instagram.href, 'https://www.instagram.com/sandiegofootballnetwork/');
+  assert.equal(byId.x.handle, '@sdfootball');
+  assert.equal(byId.x.href, 'https://x.com/sdfootball');
+  assert.equal(byId.youtube.handle, '@sdfootball');
+  assert.equal(byId.youtube.href, 'https://www.youtube.com/@sdfootball');
+});
+
+test('every single San Diego football team has its complete 2026 results matching its official W-L record', () => {
+  const expectedFinalCounts: Record<string, { wins: number; losses: number; upcoming: number }> = {
+    'sdsu-fb': { wins: 6, losses: 7, upcoming: 1 },
+    'usd-fb': { wins: 6, losses: 5, upcoming: 0 },
+    'strike-force': { wins: 14, losses: 4, upcoming: 0 },
+    'rebellion': { wins: 7, losses: 2, upcoming: 0 },
+    'swc-fb': { wins: 10, losses: 3, upcoming: 0 },
+    'mesa-fb': { wins: 9, losses: 3, upcoming: 0 },
+    'grossmont-fb': { wins: 7, losses: 4, upcoming: 0 },
+    'palomar-fb': { wins: 3, losses: 7, upcoming: 0 },
+  };
+
+  for (const team of SD_TEAMS) {
+    const games = filterGames(SD_GAMES, { teamId: team.id });
+    const finals = games.filter((g) => g.status === 'final');
+    const upcoming = games.filter((g) => g.status === 'upcoming');
+    const wins = finals.filter((g) => getSanDiegoOutcome(g, team.id) === 'W').length;
+    const losses = finals.filter((g) => getSanDiegoOutcome(g, team.id) === 'L').length;
+    const expected = expectedFinalCounts[team.id];
+
+    assert.ok(expected, `Missing expected 2026 record for ${team.id}`);
+    assert.equal(wins, expected.wins, `${team.name} 2026 wins mismatch`);
+    assert.equal(losses, expected.losses, `${team.name} 2026 losses mismatch`);
+    assert.equal(upcoming.length, expected.upcoming, `${team.name} upcoming count mismatch`);
+    assert.equal(`${wins}-${losses}`, team.record, `${team.name} computed W-L must match team.record`);
+  }
+
+  // Verify shared San Diego County JuCo derbies resolve accurately for both sides
+  const swcGames = filterGames(SD_GAMES, { teamId: 'swc-fb' });
+  const mesaGames = filterGames(SD_GAMES, { teamId: 'mesa-fb' });
+  const jucoDerbySwc = swcGames.find((g) => g.id === 'g-sd-juco-derby-2026')!;
+  const jucoDerbyMesa = mesaGames.find((g) => g.id === 'g-sd-juco-derby-2026')!;
+  assert.ok(jucoDerbySwc && jucoDerbyMesa);
+  assert.equal(getSanDiegoOutcome(jucoDerbySwc, 'swc-fb'), 'W');
+  assert.equal(getSanDiegoOutcome(jucoDerbyMesa, 'mesa-fb'), 'L');
+
+  const cifGames = filterGames(SD_GAMES, { league: 'CIFSDS' });
+  assert.equal(cifGames.length, 2);
+  assert.equal(
+    cifGames.find((g) => g.id === 'g-st-augustine-cif-state-2026')?.away.score,
+    36
+  );
+});
+
+test('every game in the scoreboard has a unique ID and belongs to a San Diego football team or San Diego championship/bowl event', () => {
+  assert.equal(SD_GAMES.length, 98);
+  const seenIds = new Set<string>();
+  const allowedLeagues = new Set(['NCAAF', 'CIFSDS', 'IFL', 'WNFC', 'JUCO']);
+  for (const game of SD_GAMES) {
+    assert.equal(seenIds.has(game.id), false, `Duplicate game ID: ${game.id}`);
+    seenIds.add(game.id);
+    assert.ok(allowedLeagues.has(game.league), `Unexpected league ${game.league} on ${game.id}`);
+    assert.equal(
+      isSanDiegoGame(game),
+      true,
+      `Expected game ${game.id} to involve a San Diego football team or hosted San Diego bowl`
+    );
+    if (game.sanDiegoTeamId) {
+      assert.ok(
+        SD_TEAMS.some((t) => t.id === game.sanDiegoTeamId),
+        `Expected sanDiegoTeamId ${game.sanDiegoTeamId} to exist in SD_TEAMS`
+      );
+    } else {
+      assert.equal(game.isSanDiegoEvent, true);
+    }
+  }
+});
+
+test('December 2026 stories from sdfootball.net are present and filterable by CIF Prep and Pro categories', () => {
+  const sdfnStories = SD_ARTICLES.filter((a) => a.sourceUrl === 'https://www.sdfootball.net/');
+  assert.equal(sdfnStories.length, 4);
+
+  const prepStories = filterArticles(SD_ARTICLES, { category: 'prep' });
+  assert.equal(prepStories.length, 3);
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-dl-2026'));
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-cif-state-dec-2026'));
+
+  const rebellion2027 = SD_ARTICLES.find((a) => a.id === 'a-sdfn-rebellion-2027-schedule');
+  assert.ok(rebellion2027);
+  assert.equal(rebellion2027.teamId, 'rebellion');
+});
+
+test('2026 Poinsettia Bowl and Holiday Bowl are scheduled at Snapdragon Stadium without polluting SDSU Football', () => {
+  const poinsettia = SD_GAMES.find((g) => g.id === 'g-poinsettia-bowl-2026');
+  const holiday = SD_GAMES.find((g) => g.id === 'g-holiday-bowl-2026');
+  assert.ok(poinsettia, 'Expected 2026 Poinsettia Bowl in SD_GAMES');
+  assert.ok(holiday, 'Expected 2026 Holiday Bowl in SD_GAMES');
+
+  assert.equal(poinsettia.venueName, 'Snapdragon Stadium');
+  assert.equal(poinsettia.away.code, 'STAN');
+  assert.equal(poinsettia.home.code, 'ORST');
+  assert.equal(poinsettia.network, 'The CW');
+
+  assert.equal(holiday.venueName, 'Snapdragon Stadium');
+  assert.equal(holiday.away.code, 'DUKE');
+  assert.equal(holiday.home.code, 'ARIZ');
+  assert.equal(holiday.network, 'The CW');
+
+  const sdsuFbGames = filterGames(SD_GAMES, { teamId: 'sdsu-fb' });
+  assert.equal(sdsuFbGames.some((g) => g.id === 'g-holiday-bowl-2026'), false);
+  assert.equal(sdsuFbGames.some((g) => g.id === 'g-poinsettia-bowl-2026'), false);
+
+  const snapdragonGames = filterGames(SD_GAMES, { venueName: 'Snapdragon Stadium' });
+  assert.ok(snapdragonGames.some((g) => g.id === 'g-holiday-bowl-2026'));
+  assert.ok(snapdragonGames.some((g) => g.id === 'g-poinsettia-bowl-2026'));
+  assert.ok(snapdragonGames.some((g) => g.id === 'g-sdsu-fb-fresno-2026'));
+});
+
+test('every standings table highlights at least one San Diego football team across college, pro, and juco', () => {
+  assert.equal(SD_STANDINGS.length, 6);
+  const byGroup = {
+    college: SD_STANDINGS.filter((g) => g.miniGroup === 'college'),
+    pro: SD_STANDINGS.filter((g) => g.miniGroup === 'pro'),
+    juco: SD_STANDINGS.filter((g) => g.miniGroup === 'juco'),
+  };
+  assert.equal(byGroup.college.length, 2);
+  assert.equal(byGroup.pro.length, 2);
+  assert.equal(byGroup.juco.length, 2);
+
+  for (const group of SD_STANDINGS) {
+    const highlight = getStandingsHighlight(group);
+    assert.ok(highlight, `Expected a San Diego highlight in ${group.id}`);
+    assert.equal(highlight?.isSanDiego, true);
+  }
+});
+
+test('category and league filters narrow football teams, articles, and games correctly', () => {
+  const collegeTeams = filterTeamsByCategory(SD_TEAMS, 'college');
+  assert.deepEqual(
+    collegeTeams.map((t) => t.id),
+    ['sdsu-fb', 'usd-fb']
+  );
+
+  const proTeams = filterTeamsByCategory(SD_TEAMS, 'pro');
+  assert.deepEqual(
+    proTeams.map((t) => t.id),
+    ['strike-force', 'rebellion']
+  );
+
+  const jucoTeams = filterTeamsByCategory(SD_TEAMS, 'juco');
+  assert.equal(jucoTeams.length, 4);
+
+  const jucoGames = filterGames(SD_GAMES, { league: 'JUCO' });
+  assert.ok(jucoGames.length >= 12);
+  assert.ok(jucoGames.every((g) => g.league === 'JUCO'));
+
+  const proArticles = filterArticles(SD_ARTICLES, { category: 'pro' });
+  assert.equal(proArticles.length, 3);
+  assert.ok(proArticles.every((a) => a.categories.includes('pro')));
+});
+
+test('scoreboard ordering puts live games first, then finals, then upcoming', () => {
+  const liveFixture: Game = {
+    ...SD_GAMES[0],
+    id: 'fixture-live',
+    status: 'live',
+    statusText: 'Q3 · 08:42',
+  };
+  const ordered = formatScoreboardOrder([...SD_GAMES, liveFixture]);
+  assert.equal(ordered[0].status, 'live');
+  const firstUpcomingIdx = ordered.findIndex((g) => g.status === 'upcoming');
+  const lastFinalIdx = ordered.map((g) => g.status).lastIndexOf('final');
+  assert.ok(lastFinalIdx > 0 && lastFinalIdx < firstUpcomingIdx);
+});
+
+test('grouping games by status partitions all 98 football games without drops', () => {
+  const grouped = groupGamesByStatus(SD_GAMES);
+  const total = grouped.live.length + grouped.final.length + grouped.upcoming.length;
+  assert.equal(total, SD_GAMES.length);
+  assert.equal(grouped.upcoming.length, 3);
+  assert.equal(grouped.final.length, 95);
+});
+
+test('search matches updated 2026 players, December sdfootball.net stories, coaches, and venues', () => {
+  const data = {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: SD_GAMES,
+    venues: SD_VENUES,
+  };
+
+  const benitezSearch = searchSanDiegoSports('Zachary Benitez', data);
+  assert.ok(benitezSearch.articles.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
+
+  const riveraSearch = searchSanDiegoSports('Ethan Rivera', data);
+  assert.ok(riveraSearch.articles.some((a) => a.id === 'a-sdfn-top26-dl-2026'));
+
+  const mesaQbSearch = searchSanDiegoSports('Ryland Jessee', data);
+  assert.ok(mesaQbSearch.players.some((p) => p.team.id === 'mesa-fb'));
+
+  const grossmontQbSearch = searchSanDiegoSports('Antonio Meza', data);
+  assert.ok(grossmontQbSearch.players.some((p) => p.team.id === 'grossmont-fb'));
+
+  const usdRbSearch = searchSanDiegoSports('Omar Mbakwe', data);
+  assert.ok(usdRbSearch.players.some((p) => p.team.id === 'usd-fb'));
+
+  const palomarQbSearch = searchSanDiegoSports('CarMyne Garcia', data);
+  assert.ok(palomarQbSearch.players.some((p) => p.team.id === 'palomar-fb'));
+});
+
+test('toggleIdInList adds and removes football team ids idempotently', () => {
+  const added = toggleIdInList(['sdsu-fb'], 'usd-fb');
+  assert.deepEqual(added, ['sdsu-fb', 'usd-fb']);
+  const removed = toggleIdInList(added, 'sdsu-fb');
+  assert.deepEqual(removed, ['usd-fb']);
+});
+
+test('related articles excludes current story and caps results', () => {
+  const lead = SD_ARTICLES[0];
+  const related = getRelatedArticles(SD_ARTICLES, lead, 3);
+  assert.equal(related.length, 3);
+  assert.equal(related.some((a) => a.id === lead.id), false);
+});
+
+test('every game and standings team code maps to a verified local logo file including St. Augustine and Cathedral Catholic', () => {
+  assert.equal(TEAM_CODE_LOGO_PATHS.SAINTS, '/assets/aistudio/sta_d0d7f922.png');
+  assert.equal(TEAM_CODE_LOGO_PATHS.CCHS, '/assets/aistudio/Cathedral_3dae8962.png');
+
+  const allCodes = new Set<string>();
+  for (const game of SD_GAMES) {
+    allCodes.add(game.away.code);
+    allCodes.add(game.home.code);
+  }
+  for (const group of SD_STANDINGS) {
+    for (const row of group.rows) {
+      allCodes.add(row.code);
+    }
+  }
+
+  for (const code of allCodes) {
+    const logoUrl = TEAM_CODE_LOGO_PATHS[code];
+    assert.ok(logoUrl, `Expected official logo mapping for team code ${code}`);
+    const diskPath = path.join(process.cwd(), 'public', logoUrl.replace(/^\//, ''));
+    assert.ok(fs.existsSync(diskPath), `Expected logo file on disk for ${code}: ${diskPath}`);
+    const stats = fs.statSync(diskPath);
+    assert.ok(stats.size > 300, `Expected non-empty logo file for ${code}, got ${stats.size} bytes`);
+  }
+});
