@@ -49,9 +49,9 @@ export function MyTeamsModal({
 
   const filterOptions: { id: ModalFilter; label: string }[] = [
     { id: 'all', label: `All (${teams.length})` },
-    { id: 'college', label: 'College (NCAA)' },
     { id: 'pro', label: 'Pro & Indoor' },
-    { id: 'juco', label: 'SD JuCo' },
+    { id: 'college', label: 'College (NCAA)' },
+    { id: 'juco', label: 'JuCo (3C2A)' },
   ];
 
   return (

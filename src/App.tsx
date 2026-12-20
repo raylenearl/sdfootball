@@ -349,7 +349,6 @@ export default function App() {
         <div className="border-t border-white/10">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8e939a]">
             <span>© 2026 San Diego Football Network</span>
-            <span>All {SD_TEAMS.length} San Diego Football Teams · Verified Dec 19, 2026</span>
           </div>
         </div>
       </footer>

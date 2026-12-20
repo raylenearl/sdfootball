@@ -13,7 +13,7 @@ interface ScoreboardStripProps {
 }
 
 const LEAGUE_OPTIONS: { value: LeagueId; label: string }[] = [
-  { value: 'ALL', label: 'All SD Football' },
+  { value: 'ALL', label: 'Football in San Diego' },
   { value: 'NCAAF', label: 'NCAA FB & Bowls' },
   { value: 'CIFSDS', label: 'CIF Prep Bowls' },
   { value: 'IFL', label: 'IFL · Strike Force' },
@@ -45,7 +45,7 @@ export function ScoreboardStrip({
       className="bg-white border-b border-[#dcdee0] relative"
     >
       <div className="max-w-[1440px] mx-auto flex items-stretch min-h-[96px]">
-        <div className="shrink-0 flex flex-col justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 border-r border-[#e9eaec] bg-[#fafafa] w-[156px] sm:w-[176px]">
+        <div className="shrink-0 flex flex-col justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 border-r border-[#e9eaec] bg-[#fafafa] w-[178px] sm:w-[208px]">
           <label htmlFor="sd-league-select" className="sr-only">
             Filter San Diego football scoreboard by league
           </label>

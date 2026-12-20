@@ -13,9 +13,9 @@ interface TeamsViewProps {
 
 const FILTERS: { id: SportCategory; label: string }[] = [
   { id: 'all', label: 'All Teams' },
-  { id: 'college', label: 'College (NCAA)' },
   { id: 'pro', label: 'Pro & Indoor' },
-  { id: 'juco', label: 'SD JuCo (3C2A)' },
+  { id: 'college', label: 'College (NCAA)' },
+  { id: 'juco', label: 'JuCo (3C2A)' },
 ];
 
 export function TeamsView({

@@ -30,9 +30,9 @@ export function StandingsView({ standings, onSelectTeam }: StandingsViewProps) {
         <div className="flex flex-wrap gap-1.5">
           {([
             { id: 'all', label: 'All Leagues' },
-            { id: 'college', label: 'College (NCAA)' },
             { id: 'pro', label: 'Pro & Indoor' },
-            { id: 'juco', label: 'SD JuCo (3C2A)' },
+            { id: 'college', label: 'College (NCAA)' },
+            { id: 'juco', label: 'JuCo (3C2A)' },
           ] as const).map((tab) => (
             <button
               key={tab.id}

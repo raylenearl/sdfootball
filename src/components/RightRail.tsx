@@ -22,7 +22,7 @@ export function RightRail({
   onOpenStandings,
   onOpenSchedule,
 }: RightRailProps) {
-  const [miniTab, setMiniTab] = useState<'college' | 'pro' | 'juco'>('college');
+  const [miniTab, setMiniTab] = useState<'pro' | 'college' | 'juco'>('pro');
 
   const topHeadlines = articles.slice(0, 7);
   const visibleStandings = standings.filter((s) => s.miniGroup === miniTab).slice(0, 3);
@@ -109,8 +109,8 @@ export function RightRail({
 
         <div className="flex border-b border-[#e9eaec] bg-[#fafafa]" role="tablist" aria-label="Standings snapshot category">
           {([
-            { id: 'college', label: 'College' },
             { id: 'pro', label: 'Pro' },
+            { id: 'college', label: 'College' },
             { id: 'juco', label: 'JuCo' },
           ] as const).map((tab) => (
             <button

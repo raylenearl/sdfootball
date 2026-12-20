@@ -17,11 +17,11 @@ interface HomeFeedProps {
 }
 
 const CATEGORY_TABS: { id: SportCategory; label: string }[] = [
-  { id: 'all', label: 'All SD Football' },
-  { id: 'college', label: 'College (NCAA)' },
+  { id: 'all', label: 'Football in San Diego' },
   { id: 'pro', label: 'Pro & Indoor' },
-  { id: 'juco', label: 'SD JuCo (3C2A)' },
-  { id: 'prep', label: 'CIF Prep (SDS)' },
+  { id: 'college', label: 'College (NCAA)' },
+  { id: 'juco', label: 'JuCo (3C2A)' },
+  { id: 'prep', label: 'Prep (CIF-SDS)' },
 ];
 
 export function HomeFeed({
@@ -71,10 +71,6 @@ export function HomeFeed({
             );
           })}
         </div>
-
-        <span className="text-[11px] font-medium text-[#767a80] whitespace-nowrap">
-          San Diego football only · {articles.length} stories
-        </span>
       </div>
 
       {liveGames.length > 0 && category === 'all' ? (
@@ -125,7 +121,7 @@ export function HomeFeed({
         <div className="espn-card p-10 text-center">
           <h2 className="text-xl font-bold text-[#151617]">No stories match this filter</h2>
           <p className="mt-1 text-sm text-[#595c60]">
-            Switch back to All SD Football to browse the full San Diego Football Network front page.
+            Switch back to Football in San Diego to browse the full San Diego Football Network front page.
           </p>
           <button
             type="button"
