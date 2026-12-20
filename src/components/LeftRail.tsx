@@ -35,7 +35,7 @@ export function LeftRail({
       <div className="espn-card overflow-hidden">
         <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
           <h2 className="text-[13px] font-bold tracking-tight text-[#151617] font-body">
-            My Football Teams
+            My Favorite Teams
           </h2>
           <button
             type="button"

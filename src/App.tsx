@@ -318,7 +318,7 @@ export default function App() {
                 onClick={() => setMyTeamsOpen(true)}
                 className="hover:text-white cursor-pointer"
               >
-                My Football Teams
+                My Favorite Teams
               </button>
               <a
                 href={SDFN_ARCHIVES_URL}

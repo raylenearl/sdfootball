@@ -59,7 +59,7 @@ export function MyTeamsModal({
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Manage My San Diego Football Teams and Saved Stories"
+      aria-label="Manage My Favorite Teams and Saved Stories"
       onClick={onClose}
     >
       <div
@@ -68,7 +68,7 @@ export function MyTeamsModal({
       >
         <div className="sticky top-0 z-10 bg-white border-b border-[#e9eaec] px-5 py-3.5 flex items-center justify-between">
           <h2 className="text-base font-bold text-[#151617] font-body">
-            My San Diego Football Teams & Saved Stories
+            My Favorite Teams & Saved Stories
           </h2>
           <button
             type="button"
