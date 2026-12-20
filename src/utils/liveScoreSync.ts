@@ -1,4 +1,4 @@
-import type { Game, GameStatus, LeagueId } from '../types.ts';
+import type { Game, GameStatus, LeagueId, ScoringPlay, StatComparison } from '../types.ts';
 
 export interface ScoreOverrideDoc {
   gameId: string;
@@ -46,8 +46,16 @@ export interface CustomGameDoc {
   updatedAt?: unknown;
 }
 
+export interface LiveLeader {
+  category: string;
+  name: string;
+  teamCode: string;
+  line: string;
+}
+
 export interface LiveScorePatch {
   league: Exclude<LeagueId, 'ALL'>;
+  espnEventId?: string;
   awayCode: string;
   homeCode: string;
   status: GameStatus;
@@ -58,16 +66,63 @@ export interface LiveScorePatch {
   awayRecord: string;
   homeRecord: string;
   network?: string;
+  periodHeaders?: string[];
+  awayLineScores?: number[];
+  homeLineScores?: number[];
+  leaders?: LiveLeader[];
+  headline?: string;
+  situationText?: string;
+  lastPlay?: string;
+  winProbability?: { away: number; home: number };
+}
+
+export interface LiveGameSummary {
+  statComparison: StatComparison[];
+  scoringPlays: ScoringPlay[];
+  teamLeaders: {
+    teamCode: string;
+    leaders: LiveLeader[];
+  }[];
+  headline?: string;
+}
+
+interface EspnLineScore {
+  value?: number;
+  displayValue?: string;
+  period?: number;
+}
+
+interface EspnLeaderItem {
+  displayValue?: string;
+  athlete?: {
+    displayName?: string;
+    fullName?: string;
+    shortName?: string;
+  };
+  team?: {
+    id?: string;
+    abbreviation?: string;
+  };
+}
+
+interface EspnLeaderCategory {
+  name?: string;
+  shortDisplayName?: string;
+  displayName?: string;
+  leaders?: EspnLeaderItem[];
 }
 
 interface EspnCompetitor {
+  id?: string;
   homeAway?: string;
   score?: string;
-  team?: { abbreviation?: string };
+  team?: { id?: string; abbreviation?: string };
   records?: { summary?: string }[];
+  linescores?: EspnLineScore[];
 }
 
 export interface EspnEvent {
+  id?: string;
   date?: string;
   timeValid?: boolean;
   status?: {
@@ -79,6 +134,18 @@ export interface EspnEvent {
   competitions?: {
     competitors?: EspnCompetitor[];
     broadcasts?: { names?: string[] }[];
+    leaders?: EspnLeaderCategory[];
+    headlines?: { shortLinkText?: string; description?: string }[];
+    situation?: {
+      downDistanceText?: string;
+      lastPlay?: {
+        text?: string;
+        probability?: {
+          awayWinPercentage?: number;
+          homeWinPercentage?: number;
+        };
+      };
+    };
   }[];
 }
 
@@ -97,10 +164,24 @@ export const ESPN_ENDPOINTS: { league: Exclude<LeagueId, 'ALL'>; url: string }[]
   },
 ];
 
+export const ESPN_SUMMARY_BASE: Record<'NFL' | 'NCAAF' | 'FCS', string> = {
+  NFL: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary',
+  NCAAF: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary',
+  FCS: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary',
+};
+
 const CODE_ALIASES: Record<string, string> = {
   IU: 'IND',
   BOIS: 'BSU',
   WSH: 'WAS',
+};
+
+const LEADER_LABELS: Record<string, string> = {
+  passingYards: 'Passing',
+  rushingYards: 'Rushing',
+  receivingYards: 'Receiving',
+  sacks: 'Sacks',
+  totalTackles: 'Tackles',
 };
 
 export function normalizeMatchupCode(code: string): string {
@@ -129,6 +210,17 @@ function formatShortTimePT(isoUtc?: string): string {
   return `${timeFmt} PT`;
 }
 
+function buildPeriodHeader(period: number): string {
+  if (period <= 4) return String(period);
+  return period === 5 ? 'OT' : `${period - 4}OT`;
+}
+
+function cleanPlayText(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const cleaned = raw.replace(/\s+/g, ' ').trim();
+  return cleaned || undefined;
+}
+
 export function parseEspnScoreboardEvents(
   league: Exclude<LeagueId, 'ALL'>,
   events: EspnEvent[]
@@ -140,6 +232,14 @@ export function parseEspnScoreboardEvents(
     const away = comp.competitors.find((c) => c.homeAway === 'away');
     const home = comp.competitors.find((c) => c.homeAway === 'home');
     if (!away?.team?.abbreviation || !home?.team?.abbreviation) continue;
+
+    const awayCode = away.team.abbreviation.toUpperCase();
+    const homeCode = home.team.abbreviation.toUpperCase();
+    const teamIdToCode: Record<string, string> = {};
+    if (away.team.id) teamIdToCode[away.team.id] = awayCode;
+    if (away.id) teamIdToCode[away.id] = awayCode;
+    if (home.team.id) teamIdToCode[home.team.id] = homeCode;
+    if (home.id) teamIdToCode[home.id] = homeCode;
 
     const rawState = e.status?.type?.state;
     const status: GameStatus =
@@ -185,10 +285,63 @@ export function parseEspnScoreboardEvents(
       .replace(/\bFox\b/g, 'FOX')
       .replace(/\bCW\b/g, 'The CW');
 
+    // Quarter-by-quarter line scores
+    const awayLs = away.linescores ?? [];
+    const homeLs = home.linescores ?? [];
+    const maxPeriods = Math.max(awayLs.length, homeLs.length);
+    const periodHeaders =
+      maxPeriods > 0
+        ? Array.from({ length: maxPeriods }, (_, idx) => {
+            const pNum = awayLs[idx]?.period ?? homeLs[idx]?.period ?? idx + 1;
+            return buildPeriodHeader(pNum);
+          })
+        : undefined;
+    const awayLineScores =
+      maxPeriods > 0
+        ? Array.from({ length: maxPeriods }, (_, idx) => Number(awayLs[idx]?.value ?? 0))
+        : undefined;
+    const homeLineScores =
+      maxPeriods > 0
+        ? Array.from({ length: maxPeriods }, (_, idx) => Number(homeLs[idx]?.value ?? 0))
+        : undefined;
+
+    // Live / final statistical leaders
+    const leaders: LiveLeader[] = [];
+    for (const cat of comp.leaders ?? []) {
+      const top = cat.leaders?.[0];
+      const name = top?.athlete?.displayName || top?.athlete?.fullName || top?.athlete?.shortName;
+      const line = top?.displayValue?.trim();
+      if (!name || !line) continue;
+      const teamCode =
+        (top?.team?.abbreviation && top.team.abbreviation.toUpperCase()) ||
+        (top?.team?.id ? teamIdToCode[top.team.id] : undefined) ||
+        league;
+      const category =
+        (cat.name && LEADER_LABELS[cat.name]) || cat.shortDisplayName || cat.displayName || 'Leader';
+      leaders.push({ category, name, teamCode, line });
+    }
+
+    const rawHeadline =
+      comp.headlines?.[0]?.shortLinkText?.trim() ||
+      comp.headlines?.[0]?.description?.trim();
+    const situationText = comp.situation?.downDistanceText?.trim() || undefined;
+    const lastPlay = cleanPlayText(comp.situation?.lastPlay?.text);
+    const prob = comp.situation?.lastPlay?.probability;
+    const winProbability =
+      status === 'live' &&
+      typeof prob?.awayWinPercentage === 'number' &&
+      typeof prob?.homeWinPercentage === 'number'
+        ? {
+            away: Math.round(prob.awayWinPercentage * 100),
+            home: Math.round(prob.homeWinPercentage * 100),
+          }
+        : undefined;
+
     patches.push({
       league,
-      awayCode: away.team.abbreviation.toUpperCase(),
-      homeCode: home.team.abbreviation.toUpperCase(),
+      espnEventId: e.id || undefined,
+      awayCode: awayCode,
+      homeCode: homeCode,
       status,
       statusText,
       timeLabel,
@@ -197,9 +350,126 @@ export function parseEspnScoreboardEvents(
       awayRecord: away.records?.[0]?.summary ?? '',
       homeRecord: home.records?.[0]?.summary ?? '',
       network: bc || undefined,
+      periodHeaders,
+      awayLineScores,
+      homeLineScores,
+      leaders: leaders.length > 0 ? leaders : undefined,
+      headline: rawHeadline || undefined,
+      situationText,
+      lastPlay,
+      winProbability,
     });
   }
   return patches;
+}
+
+const TWO_WORD_MASCOTS = [
+  'Red Raiders',
+  'Crimson Tide',
+  'Fighting Irish',
+  'Demon Deacons',
+  'Golden Gophers',
+  'Golden Eagles',
+  'Golden Bears',
+  'Golden Hurricane',
+  'Tar Heels',
+  'Blue Devils',
+  'Red Wolves',
+  'Sun Devils',
+  'Yellow Jackets',
+  'Nittany Lions',
+  'Black Knights',
+  'Scarlet Knights',
+  'Mean Green',
+  'Green Wave',
+  'Horned Frogs',
+  'Ragin\' Cajuns',
+  'Rainbow Warriors',
+  'Runnin\' Rebels',
+  'Wolf Pack',
+  'Fighting Illini',
+  'Blue Hens',
+  'Purple Aces',
+  'Red Storm',
+];
+
+const PLURAL_OVERRIDES: Record<string, string> = {
+  'New York Giants': 'NY Giants',
+  'New York Jets': 'NY Jets',
+  'Los Angeles Rams': 'LA Rams',
+  'Los Angeles Chargers': 'LA Chargers',
+};
+
+function getTeamStoryLabel(fullName: string): { label: string; plural: boolean } {
+  const cleaned = fullName.replace(/^#\d+\s+/, '').trim();
+  if (PLURAL_OVERRIDES[cleaned]) {
+    return { label: PLURAL_OVERRIDES[cleaned], plural: true };
+  }
+  for (const mascot of TWO_WORD_MASCOTS) {
+    if (cleaned.endsWith(` ${mascot}`)) {
+      return {
+        label: cleaned.slice(0, -(mascot.length + 1)).trim(),
+        plural: false,
+      };
+    }
+  }
+  const parts = cleaned.split(/\s+/);
+  if (parts.length <= 1) return { label: cleaned, plural: false };
+  return { label: parts.slice(0, -1).join(' '), plural: false };
+}
+
+function formatLeaderSnippet(leaders?: LiveLeader[]): string {
+  if (!leaders || leaders.length === 0) return '';
+  const picked = leaders.slice(0, 2).map((l) => `${l.name} (${l.line})`);
+  return picked.join(' · ');
+}
+
+export function buildLiveStoryline(game: Game, patch: LiveScorePatch): string | null {
+  if (patch.status === 'upcoming') return null;
+  if (patch.awayScore === null || patch.homeScore === null) return null;
+
+  const away = getTeamStoryLabel(game.away.name);
+  const home = getTeamStoryLabel(game.home.name);
+  const leaderSnippet = formatLeaderSnippet(patch.leaders);
+
+  if (patch.status === 'final') {
+    if (patch.headline) {
+      return patch.headline;
+    }
+    if (patch.awayScore === patch.homeScore) {
+      const base = `Final: ${away.label} and ${home.label} finished tied ${patch.awayScore}–${patch.homeScore}.`;
+      return leaderSnippet ? `${base} ${leaderSnippet}.` : base;
+    }
+    const awayWon = patch.awayScore > patch.homeScore;
+    const winner = awayWon ? away : home;
+    const loser = awayWon ? home : away;
+    const hi = Math.max(patch.awayScore, patch.homeScore);
+    const lo = Math.min(patch.awayScore, patch.homeScore);
+    const base = `Final: ${winner.label} defeated ${loser.label} ${hi}–${lo}.`;
+    return leaderSnippet ? `${base} ${leaderSnippet}.` : base;
+  }
+
+  // Live in-progress storyline
+  let scoreLine: string;
+  if (patch.awayScore === patch.homeScore) {
+    scoreLine = `${away.label} and ${home.label} are tied ${patch.awayScore}–${patch.homeScore} (${patch.timeLabel}).`;
+  } else {
+    const awayLeads = patch.awayScore > patch.homeScore;
+    const leader = awayLeads ? away : home;
+    const trailer = awayLeads ? home : away;
+    const verb = leader.plural ? 'lead' : 'leads';
+    const hi = Math.max(patch.awayScore, patch.homeScore);
+    const lo = Math.min(patch.awayScore, patch.homeScore);
+    scoreLine = `${leader.label} ${verb} ${trailer.label} ${hi}–${lo} (${patch.timeLabel}).`;
+  }
+
+  const parts = [scoreLine];
+  if (leaderSnippet) {
+    parts.push(`${leaderSnippet}.`);
+  } else if (patch.situationText) {
+    parts.push(`${patch.situationText}.`);
+  }
+  return parts.join(' ');
 }
 
 let apiProxyUnavailable = false;
@@ -296,6 +566,191 @@ export async function fetchLiveScores(force = false): Promise<{
   }
 }
 
+interface EspnSummaryStat {
+  name?: string;
+  label?: string;
+  displayValue?: string;
+}
+
+interface EspnSummaryPayload {
+  scoringPlays?: {
+    period?: { number?: number };
+    clock?: { displayValue?: string };
+    team?: { abbreviation?: string };
+    text?: string;
+    awayScore?: number;
+    homeScore?: number;
+  }[];
+  boxscore?: {
+    teams?: {
+      team?: { abbreviation?: string };
+      statistics?: EspnSummaryStat[];
+    }[];
+  };
+  leaders?: {
+    team?: { abbreviation?: string };
+    leaders?: EspnLeaderCategory[];
+  }[];
+  article?: {
+    headline?: string;
+  };
+}
+
+function parseFirstNumber(val: string): number | null {
+  if (!val) return null;
+  if (val.includes(':')) {
+    const [m, s] = val.split(':').map(Number);
+    if (Number.isFinite(m) && Number.isFinite(s)) return m * 60 + s;
+  }
+  const m = val.match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+
+export function parseEspnGameSummary(
+  data: EspnSummaryPayload,
+  awayCode: string,
+  homeCode: string
+): LiveGameSummary {
+  const normAway = normalizeMatchupCode(awayCode);
+  const normHome = normalizeMatchupCode(homeCode);
+
+  const boxTeams = data.boxscore?.teams ?? [];
+  const awayTeam = boxTeams.find(
+    (t) => normalizeMatchupCode(t.team?.abbreviation ?? '') === normAway
+  );
+  const homeTeam = boxTeams.find(
+    (t) => normalizeMatchupCode(t.team?.abbreviation ?? '') === normHome
+  );
+
+  const getStat = (
+    stats: EspnSummaryStat[] | undefined,
+    name: string
+  ): string | null => {
+    const found = stats?.find((s) => s.name === name);
+    return found?.displayValue?.trim() || null;
+  };
+
+  const statDefs: { name: string; label: string; invertShare?: boolean }[] = [
+    { name: 'totalYards', label: 'Total Yards' },
+    { name: 'netPassingYards', label: 'Passing Yards' },
+    { name: 'rushingYards', label: 'Rushing Yards' },
+    { name: 'firstDowns', label: '1st Downs' },
+    { name: 'thirdDownEff', label: '3rd Down Conv.' },
+    { name: 'turnovers', label: 'Turnovers', invertShare: true },
+    { name: 'possessionTime', label: 'Time of Possession' },
+  ];
+
+  const statComparison: StatComparison[] = [];
+  if (awayTeam && homeTeam) {
+    for (const def of statDefs) {
+      const aVal = getStat(awayTeam.statistics, def.name);
+      const hVal = getStat(homeTeam.statistics, def.name);
+      if (!aVal || !hVal) continue;
+      let awayShare = 50;
+      if (def.name === 'thirdDownEff') {
+        const [aM, aA] = aVal.split('-').map(Number);
+        const [hM, hA] = hVal.split('-').map(Number);
+        const aPct = aA > 0 ? aM / aA : 0;
+        const hPct = hA > 0 ? hM / hA : 0;
+        if (aPct + hPct > 0) awayShare = Math.round((aPct / (aPct + hPct)) * 100);
+      } else {
+        const aNum = parseFirstNumber(aVal);
+        const hNum = parseFirstNumber(hVal);
+        if (aNum !== null && hNum !== null && aNum + hNum > 0) {
+          awayShare = def.invertShare
+            ? Math.round((hNum / (aNum + hNum)) * 100)
+            : Math.round((aNum / (aNum + hNum)) * 100);
+        }
+      }
+      statComparison.push({
+        label: def.label,
+        awayValue: aVal,
+        homeValue: hVal,
+        awayShare: Math.max(8, Math.min(92, awayShare)),
+      });
+    }
+  }
+
+  const scoringPlays: ScoringPlay[] = (data.scoringPlays ?? []).map((sp) => ({
+    period: sp.period?.number ? `Q${sp.period.number}`.replace(/^Q5$/, 'OT') : '',
+    clock: sp.clock?.displayValue ?? '',
+    teamCode: sp.team?.abbreviation?.toUpperCase() ?? '',
+    description: cleanPlayText(sp.text) ?? '',
+    scoreAfter: `${sp.awayScore ?? 0}–${sp.homeScore ?? 0}`,
+  }));
+
+  const teamLeaders = (data.leaders ?? [])
+    .map((t) => {
+      const teamCode = t.team?.abbreviation?.toUpperCase() ?? '';
+      const leaders: LiveLeader[] = [];
+      for (const cat of t.leaders ?? []) {
+        if (!cat.name || !['passingYards', 'rushingYards', 'receivingYards', 'sacks'].includes(cat.name)) {
+          continue;
+        }
+        const top = cat.leaders?.[0];
+        const name = top?.athlete?.displayName || top?.athlete?.fullName;
+        const line = top?.displayValue?.trim();
+        if (!name || !line) continue;
+        leaders.push({
+          category: LEADER_LABELS[cat.name] || cat.name,
+          name,
+          teamCode,
+          line,
+        });
+      }
+      return { teamCode, leaders };
+    })
+    .filter((t) => t.teamCode && t.leaders.length > 0);
+
+  return {
+    statComparison,
+    scoringPlays,
+    teamLeaders,
+    headline: data.article?.headline?.trim() || undefined,
+  };
+}
+
+export async function fetchGameSummary(
+  league: Exclude<LeagueId, 'ALL'>,
+  eventId: string,
+  awayCode: string,
+  homeCode: string
+): Promise<LiveGameSummary | null> {
+  if (league !== 'NFL' && league !== 'NCAAF' && league !== 'FCS') return null;
+  if (!/^\d+$/.test(eventId)) return null;
+
+  const parseOrNull = (json: unknown) =>
+    parseEspnGameSummary(json as EspnSummaryPayload, awayCode, homeCode);
+
+  if (!isStaticGitHubHost() && !apiProxyUnavailable) {
+    try {
+      const res = await fetch(
+        `/api/game-summary?league=${encodeURIComponent(league)}&eventId=${encodeURIComponent(eventId)}`,
+        { headers: { Accept: 'application/json' } }
+      );
+      const ct = res.headers.get('content-type') ?? '';
+      if (res.ok && ct.includes('application/json')) {
+        return parseOrNull(await res.json());
+      }
+      if (res.status === 404 || !ct.includes('application/json')) {
+        apiProxyUnavailable = true;
+      }
+    } catch {
+      apiProxyUnavailable = true;
+    }
+  }
+
+  try {
+    const res = await fetch(
+      `${ESPN_SUMMARY_BASE[league]}?event=${encodeURIComponent(eventId)}`
+    );
+    if (!res.ok) return null;
+    return parseOrNull(await res.json());
+  } catch {
+    return null;
+  }
+}
+
 export function leagueToCategories(
   league: Exclude<LeagueId, 'ALL'>
 ): Game['categories'] {
@@ -370,10 +825,13 @@ export function mergeGamesWithUpdates(
   return combined.map((game) => {
     let next = game;
 
-    // 1. Live ESPN auto-update (applies to NFL, NCAAF, FCS — never overrides manual edits)
+    // 1. Live ESPN auto-update (applies to NFL, NCAAF, FCS — replaces stale scores, line scores, leaders & storyline)
     const patchKey = buildMatchupKey(game.league, game.away.code, game.home.code);
     const livePatch = livePatches[patchKey];
     if (livePatch) {
+      const dynamicStoryline = buildLiveStoryline(next, livePatch);
+      const topLeader = livePatch.leaders?.[0];
+
       next = {
         ...next,
         status: livePatch.status,
@@ -387,15 +845,41 @@ export function mergeGamesWithUpdates(
               : next.statusText,
         timeLabel: livePatch.status === 'upcoming' ? next.timeLabel : livePatch.timeLabel,
         network: livePatch.network && next.network === 'TBD' ? livePatch.network : next.network,
+        headlineNote: dynamicStoryline ?? next.headlineNote,
+        periodHeaders:
+          livePatch.periodHeaders && livePatch.periodHeaders.length > 0
+            ? livePatch.periodHeaders
+            : next.periodHeaders,
+        espnEventId: livePatch.espnEventId ?? next.espnEventId,
+        liveSituation: livePatch.status === 'live' ? livePatch.situationText : undefined,
+        lastPlay: livePatch.status === 'live' ? livePatch.lastPlay : undefined,
+        liveLeaders: livePatch.leaders ?? next.liveLeaders,
+        winProbability: livePatch.status === 'live' ? livePatch.winProbability : undefined,
+        topPerformer:
+          topLeader && livePatch.status !== 'upcoming'
+            ? {
+                name: topLeader.name,
+                teamCode: topLeader.teamCode,
+                line: topLeader.line,
+              }
+            : next.topPerformer,
         away: {
           ...next.away,
           score: livePatch.awayScore,
           record: livePatch.awayRecord || next.away.record,
+          lineScores:
+            livePatch.awayLineScores && livePatch.awayLineScores.length > 0
+              ? livePatch.awayLineScores
+              : next.away.lineScores,
         },
         home: {
           ...next.home,
           score: livePatch.homeScore,
           record: livePatch.homeRecord || next.home.record,
+          lineScores:
+            livePatch.homeLineScores && livePatch.homeLineScores.length > 0
+              ? livePatch.homeLineScores
+              : next.home.lineScores,
         },
       };
     }

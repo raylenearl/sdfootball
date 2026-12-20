@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildLiveStoryline,
   buildMatchupKey,
   customGameDocToGame,
   mergeGamesWithUpdates,
   normalizeMatchupCode,
+  parseEspnGameSummary,
   parseEspnScoreboardEvents,
   slugifyGameId,
   type CustomGameDoc,
@@ -168,3 +170,268 @@ test('/admin route and /manage alias resolve cleanly to Admin tab', () => {
   assert.equal(parsedLegacy.tab, 'admin');
   assert.equal(parsedLegacy.kind, 'tab');
 });
+
+test('parseEspnScoreboardEvents extracts event ID, line scores, leaders, situation, and win probability', () => {
+  const patches = parseEspnScoreboardEvents('NFL', [
+    {
+      id: '401873129',
+      date: '2026-12-20T18:00Z',
+      status: { type: { state: 'in', shortDetail: '5:54 - 3rd' } },
+      competitions: [
+        {
+          competitors: [
+            {
+              id: '4',
+              homeAway: 'away',
+              score: '13',
+              team: { id: '4', abbreviation: 'CIN' },
+              records: [{ summary: '9-5' }],
+              linescores: [{ value: 7, period: 1 }, { value: 6, period: 2 }, { value: 0, period: 3 }],
+            },
+            {
+              id: '29',
+              homeAway: 'home',
+              score: '38',
+              team: { id: '29', abbreviation: 'CAR' },
+              records: [{ summary: '8-6' }],
+              linescores: [{ value: 14, period: 1 }, { value: 17, period: 2 }, { value: 7, period: 3 }],
+            },
+          ],
+          broadcasts: [{ names: ['Fox'] }],
+          leaders: [
+            {
+              name: 'passingYards',
+              leaders: [
+                {
+                  displayValue: '20/27, 295 YDS, 3 TD',
+                  athlete: { displayName: 'Bryce Young' },
+                  team: { id: '29', abbreviation: 'CAR' },
+                },
+              ],
+            },
+            {
+              name: 'rushingYards',
+              leaders: [
+                {
+                  displayValue: '17 CAR, 87 YDS, 2 TD',
+                  athlete: { displayName: 'Chuba Hubbard' },
+                  team: { id: '29', abbreviation: 'CAR' },
+                },
+              ],
+            },
+          ],
+          situation: {
+            downDistanceText: '3rd & 7 at CAR 31',
+            lastPlay: {
+              text: 'B. Young pass incomplete short right to T. McMillan.',
+              probability: { awayWinPercentage: 0.02, homeWinPercentage: 0.98 },
+            },
+          },
+        },
+      ],
+    },
+  ]);
+
+  assert.equal(patches.length, 1);
+  const p = patches[0];
+  assert.equal(p.espnEventId, '401873129');
+  assert.deepEqual(p.periodHeaders, ['1', '2', '3']);
+  assert.deepEqual(p.awayLineScores, [7, 6, 0]);
+  assert.deepEqual(p.homeLineScores, [14, 17, 7]);
+  assert.equal(p.leaders?.length, 2);
+  assert.equal(p.leaders?.[0].name, 'Bryce Young');
+  assert.equal(p.leaders?.[0].category, 'Passing');
+  assert.equal(p.situationText, '3rd & 7 at CAR 31');
+  assert.equal(p.lastPlay, 'B. Young pass incomplete short right to T. McMillan.');
+  assert.deepEqual(p.winProbability, { away: 2, home: 98 });
+});
+
+test('mergeGamesWithUpdates replaces stale game text with live score-accurate storyline and stats', () => {
+  const staleGame = {
+    ...NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-cin-car-2026')!,
+    headlineNote: 'Cincinnati and Carolina are tied 7–7 in the first quarter.',
+  };
+
+  const livePatch = {
+    league: 'NFL' as const,
+    espnEventId: '401873129',
+    awayCode: 'CIN',
+    homeCode: 'CAR',
+    status: 'live' as const,
+    statusText: '5:54 - 3rd · NFL',
+    timeLabel: '5:54 - 3rd',
+    awayScore: 13,
+    homeScore: 38,
+    awayRecord: '9-5',
+    homeRecord: '8-6',
+    periodHeaders: ['1', '2', '3'],
+    awayLineScores: [7, 6, 0],
+    homeLineScores: [14, 17, 7],
+    leaders: [
+      { category: 'Passing', name: 'Bryce Young', teamCode: 'CAR', line: '20/27, 295 YDS, 3 TD' },
+      { category: 'Rushing', name: 'Chuba Hubbard', teamCode: 'CAR', line: '17 CAR, 87 YDS, 2 TD' },
+    ],
+    situationText: '3rd & 7 at CAR 31',
+    lastPlay: 'B. Young pass incomplete.',
+    winProbability: { away: 2, home: 98 },
+  };
+
+  const merged = mergeGamesWithUpdates(
+    [staleGame],
+    [],
+    { [buildMatchupKey('NFL', 'CIN', 'CAR')]: livePatch },
+    {}
+  );
+
+  assert.equal(merged[0].espnEventId, '401873129');
+  assert.equal(
+    merged[0].headlineNote,
+    'Carolina leads Cincinnati 38–13 (5:54 - 3rd). Bryce Young (20/27, 295 YDS, 3 TD) · Chuba Hubbard (17 CAR, 87 YDS, 2 TD).'
+  );
+  assert.ok(!merged[0].headlineNote.includes('7–7'));
+  assert.deepEqual(merged[0].periodHeaders, ['1', '2', '3']);
+  assert.deepEqual(merged[0].away.lineScores, [7, 6, 0]);
+  assert.deepEqual(merged[0].home.lineScores, [14, 17, 7]);
+  assert.equal(merged[0].topPerformer.name, 'Bryce Young');
+  assert.equal(merged[0].liveSituation, '3rd & 7 at CAR 31');
+  assert.deepEqual(merged[0].winProbability, { away: 2, home: 98 });
+});
+
+test('buildLiveStoryline handles final headlines, fallback recaps, upcoming games, and NY/LA plural verbs', () => {
+  const sfLac = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-sf-lac-2026')!;
+  const cinCar = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-cin-car-2026')!;
+
+  assert.equal(
+    buildLiveStoryline(cinCar, {
+      league: 'NFL',
+      awayCode: 'CIN',
+      homeCode: 'CAR',
+      status: 'upcoming',
+      statusText: '10:00 AM PT',
+      timeLabel: '10:00 AM PT',
+      awayScore: null,
+      homeScore: null,
+      awayRecord: '9-4',
+      homeRecord: '7-6',
+    }),
+    null
+  );
+
+  assert.equal(
+    buildLiveStoryline(cinCar, {
+      league: 'NFL',
+      awayCode: 'CIN',
+      homeCode: 'CAR',
+      status: 'final',
+      statusText: 'Final · NFL',
+      timeLabel: 'Final',
+      awayScore: 13,
+      homeScore: 41,
+      awayRecord: '9-5',
+      homeRecord: '8-6',
+      headline: 'Bryce Young throws 4 TDs as Carolina routs Cincinnati 41–13',
+    }),
+    'Bryce Young throws 4 TDs as Carolina routs Cincinnati 41–13'
+  );
+
+  assert.equal(
+    buildLiveStoryline(cinCar, {
+      league: 'NFL',
+      awayCode: 'CIN',
+      homeCode: 'CAR',
+      status: 'final',
+      statusText: 'Final · NFL',
+      timeLabel: 'Final',
+      awayScore: 13,
+      homeScore: 41,
+      awayRecord: '9-5',
+      homeRecord: '8-6',
+    }),
+    'Final: Carolina defeated Cincinnati 41–13.'
+  );
+
+  assert.equal(
+    buildLiveStoryline(sfLac, {
+      league: 'NFL',
+      awayCode: 'SF',
+      homeCode: 'LAC',
+      status: 'live',
+      statusText: '2:00 - 4th · NFL',
+      timeLabel: '2:00 - 4th',
+      awayScore: 20,
+      homeScore: 27,
+      awayRecord: '10-4',
+      homeRecord: '9-5',
+    }),
+    'LA Chargers lead San Francisco 27–20 (2:00 - 4th).'
+  );
+});
+
+test('parseEspnGameSummary parses team stats (including 3rd down & inverted turnovers), scoring plays, and team leaders', () => {
+  const summary = parseEspnGameSummary(
+    {
+      boxscore: {
+        teams: [
+          {
+            team: { abbreviation: 'CIN' },
+            statistics: [
+              { name: 'totalYards', displayValue: '240' },
+              { name: 'thirdDownEff', displayValue: '2-10' },
+              { name: 'turnovers', displayValue: '3' },
+            ],
+          },
+          {
+            team: { abbreviation: 'CAR' },
+            statistics: [
+              { name: 'totalYards', displayValue: '410' },
+              { name: 'thirdDownEff', displayValue: '6-10' },
+              { name: 'turnovers', displayValue: '1' },
+            ],
+          },
+        ],
+      },
+      scoringPlays: [
+        {
+          period: { number: 1 },
+          clock: { displayValue: '9:12' },
+          team: { abbreviation: 'CAR' },
+          text: 'Tetairoa McMillan 44 Yd pass from Bryce Young (Kick good)',
+          awayScore: 0,
+          homeScore: 7,
+        },
+      ],
+      leaders: [
+        {
+          team: { abbreviation: 'CAR' },
+          leaders: [
+            {
+              name: 'passingYards',
+              leaders: [{ athlete: { displayName: 'Bryce Young' }, displayValue: '20/27, 295 YDS, 3 TD' }],
+            },
+            {
+              name: 'totalTackles',
+              leaders: [{ athlete: { displayName: 'Ignored Defender' }, displayValue: '9 TOT' }],
+            },
+          ],
+        },
+      ],
+      article: { headline: 'Panthers dominate Bengals in Week 15' },
+    },
+    'CIN',
+    'CAR'
+  );
+
+  assert.equal(summary.statComparison.length, 3);
+  const thirdDown = summary.statComparison.find((s) => s.label === '3rd Down Conv.');
+  assert.equal(thirdDown?.awayShare, 25);
+  const turnovers = summary.statComparison.find((s) => s.label === 'Turnovers');
+  assert.equal(turnovers?.awayShare, 25);
+  assert.equal(summary.scoringPlays.length, 1);
+  assert.equal(summary.scoringPlays[0].period, 'Q1');
+  assert.equal(summary.scoringPlays[0].scoreAfter, '0–7');
+  assert.equal(summary.teamLeaders.length, 1);
+  assert.equal(summary.teamLeaders[0].leaders.length, 1);
+  assert.equal(summary.teamLeaders[0].leaders[0].name, 'Bryce Young');
+  assert.equal(summary.headline, 'Panthers dominate Bengals in Week 15');
+});
+

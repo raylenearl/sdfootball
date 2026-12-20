@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   ESPN_ENDPOINTS,
+  ESPN_SUMMARY_BASE,
   buildMatchupKey,
   parseEspnScoreboardEvents,
   type EspnEvent,
@@ -100,6 +101,57 @@ async function getLiveScores(force: boolean): Promise<CachedLiveScores['payload'
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
+
+  const summaryCache = new Map<string, { fetchedAtMs: number; data: unknown }>();
+  const SUMMARY_TTL_MS = 20_000;
+
+  app.get('/api/game-summary', async (req, res) => {
+    const league = String(req.query.league ?? '').toUpperCase();
+    const eventId = String(req.query.eventId ?? '');
+    if (
+      (league !== 'NFL' && league !== 'NCAAF' && league !== 'FCS') ||
+      !/^\d{5,15}$/.test(eventId)
+    ) {
+      res.status(400).json({ error: 'Invalid league or eventId parameter.' });
+      return;
+    }
+
+    const cacheKey = `${league}:${eventId}`;
+    const hit = summaryCache.get(cacheKey);
+    if (hit && Date.now() - hit.fetchedAtMs < SUMMARY_TTL_MS) {
+      res.setHeader('Cache-Control', 'no-cache');
+      res.json(hit.data);
+      return;
+    }
+
+    try {
+      const upstream = await fetch(
+        `${ESPN_SUMMARY_BASE[league]}?event=${encodeURIComponent(eventId)}`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': 'SanDiegoFootballNetwork/1.0',
+          },
+          signal: AbortSignal.timeout(8000),
+        }
+      );
+      if (!upstream.ok) {
+        res.status(502).json({ error: 'Game summary is temporarily unavailable.' });
+        return;
+      }
+      const data = await upstream.json();
+      if (summaryCache.size > 100) {
+        const oldestKey = summaryCache.keys().next().value;
+        if (oldestKey) summaryCache.delete(oldestKey);
+      }
+      summaryCache.set(cacheKey, { fetchedAtMs: Date.now(), data });
+      res.setHeader('Cache-Control', 'no-cache');
+      res.json(data);
+    } catch (err) {
+      console.error('[game-summary] fetch error:', err);
+      res.status(502).json({ error: 'Unable to reach game summary feed.' });
+    }
+  });
 
   app.get('/api/live-scores', async (req, res) => {
     try {

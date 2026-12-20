@@ -145,6 +145,19 @@ export interface Game {
     line: string;
   };
   attendance?: string;
+  espnEventId?: string;
+  liveSituation?: string;
+  lastPlay?: string;
+  liveLeaders?: {
+    category: string;
+    name: string;
+    teamCode: string;
+    line: string;
+  }[];
+  winProbability?: {
+    away: number;
+    home: number;
+  };
 }
 
 export type ArticleVisualKey =

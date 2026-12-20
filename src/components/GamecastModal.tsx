@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
 import { getLeagueBadgeLabel } from '../utils/sportsLogic';
+import { fetchGameSummary, type LiveGameSummary } from '../utils/liveScoreSync';
 import { TeamLogo } from './TeamLogo';
 import { CopyLinkButton } from './CopyLinkButton';
 
@@ -13,6 +14,9 @@ interface GamecastModalProps {
 }
 
 export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: GamecastModalProps) {
+  const [summary, setSummary] = useState<LiveGameSummary | null>(null);
+  const [loadingSummary, setLoadingSummary] = useState(false);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -21,7 +25,37 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  useEffect(() => {
+    let active = true;
+    setSummary(null);
+    if (!game.espnEventId || game.status === 'upcoming') {
+      setLoadingSummary(false);
+      return;
+    }
+    setLoadingSummary(true);
+    fetchGameSummary(game.league, game.espnEventId, game.away.code, game.home.code)
+      .then((res) => {
+        if (active && res) setSummary(res);
+      })
+      .finally(() => {
+        if (active) setLoadingSummary(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [game.id, game.espnEventId, game.league, game.away.code, game.home.code, game.status]);
+
   const isLive = game.status === 'live';
+  const statRows =
+    summary && summary.statComparison.length > 0
+      ? summary.statComparison
+      : game.statComparison;
+  const scoringPlays =
+    summary && summary.scoringPlays.length > 0
+      ? summary.scoringPlays
+      : game.scoringPlays;
+  const storyline =
+    game.status === 'final' && summary?.headline ? summary.headline : game.headlineNote;
 
   return (
     <div
@@ -132,7 +166,52 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
             </div>
           </div>
 
-          {game.away.lineScores && game.home.lineScores && (
+          {isLive && (game.liveSituation || game.lastPlay || game.winProbability) && (
+            <div className="rounded-lg border border-[#e9eaec] bg-[#fafafa] p-3.5 space-y-2.5">
+              {game.liveSituation && (
+                <div className="text-xs font-bold text-[#663333]">
+                  {game.liveSituation}
+                </div>
+              )}
+              {game.lastPlay && (
+                <p className="text-xs text-[#45484c] leading-relaxed">
+                  <span className="font-semibold text-[#151617]">Last Play: </span>
+                  {game.lastPlay}
+                </p>
+              )}
+              {game.winProbability && (
+                <div className="space-y-1 pt-1">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#595c60]">
+                    <span>
+                      {game.away.code} {game.winProbability.away}%
+                    </span>
+                    <span className="font-normal text-[#767a80]">Win Probability</span>
+                    <span>
+                      {game.home.code} {game.winProbability.home}%
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full overflow-hidden bg-[#e9eaec] flex">
+                    <div
+                      className="h-full transition-all"
+                      style={{
+                        width: `${game.winProbability.away}%`,
+                        backgroundColor: game.away.color,
+                      }}
+                    />
+                    <div
+                      className="h-full transition-all"
+                      style={{
+                        width: `${game.winProbability.home}%`,
+                        backgroundColor: game.home.color,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {game.away.lineScores && game.home.lineScores && game.periodHeaders.length > 0 && (
             <div>
               <h3 className="text-xs font-bold text-[#595c60] font-body mb-2">Line Score</h3>
               <div className="overflow-x-auto border border-[#e9eaec] rounded-lg">
@@ -170,37 +249,104 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
             </div>
           )}
 
-          {game.headlineNote && (
+          {storyline && (
             <p className="text-xs leading-relaxed text-[#45484c] bg-[#fafafa] border border-[#e9eaec] rounded-lg px-3.5 py-2.5">
-              {game.headlineNote}
+              {storyline}
             </p>
           )}
 
-          <div className="p-3.5 rounded-lg bg-[#f7f8f9] border border-[#e9eaec]">
-            <div className="text-[11px] font-semibold text-[#595c60]">
-              {game.status === 'upcoming'
-                ? 'Player to Watch'
-                : game.isSanDiegoEvent || game.isNational
-                  ? 'Top Performer'
-                  : 'Top San Diego Performer'}
+          {summary && summary.teamLeaders.length > 0 ? (
+            <div>
+              <h3 className="text-xs font-bold text-[#595c60] font-body mb-2">
+                Game Leaders
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {summary.teamLeaders.map((tl) => (
+                  <div
+                    key={tl.teamCode}
+                    className="rounded-lg bg-[#f7f8f9] border border-[#e9eaec] p-3.5 space-y-2"
+                  >
+                    <div className="text-[11px] font-bold text-[#151617] border-b border-[#e5e7ea] pb-1">
+                      {tl.teamCode} Leaders
+                    </div>
+                    <ul className="space-y-1.5">
+                      {tl.leaders.map((leader) => (
+                        <li key={`${tl.teamCode}-${leader.category}`} className="text-xs">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="font-semibold text-[#151617]">
+                              {leader.name}
+                            </span>
+                            <span className="text-[10.5px] font-medium text-[#767a80]">
+                              {leader.category}
+                            </span>
+                          </div>
+                          <div className="font-mono-num text-[11px] text-[#45484c]">
+                            {leader.line}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-sm font-bold text-[#151617]">
-                {game.topPerformer.name} · {game.topPerformer.teamCode}
-              </span>
-              <span className="font-mono-num text-xs font-semibold text-[#151617]">
-                {game.topPerformer.line}
-              </span>
+          ) : game.liveLeaders && game.liveLeaders.length > 0 ? (
+            <div>
+              <h3 className="text-xs font-bold text-[#595c60] font-body mb-2">
+                Stat Leaders
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {game.liveLeaders.map((leader) => (
+                  <div
+                    key={`${leader.category}-${leader.name}`}
+                    className="p-3 rounded-lg bg-[#f7f8f9] border border-[#e9eaec]"
+                  >
+                    <div className="text-[10.5px] font-semibold text-[#767a80]">
+                      {leader.category} · {leader.teamCode}
+                    </div>
+                    <div className="text-xs font-bold text-[#151617] mt-0.5 truncate">
+                      {leader.name}
+                    </div>
+                    <div className="font-mono-num text-[11px] text-[#45484c] mt-0.5">
+                      {leader.line}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="p-3.5 rounded-lg bg-[#f7f8f9] border border-[#e9eaec]">
+              <div className="text-[11px] font-semibold text-[#595c60]">
+                {game.status === 'upcoming'
+                  ? 'Player to Watch'
+                  : game.isSanDiegoEvent || game.isNational
+                    ? 'Top Performer'
+                    : 'Top San Diego Performer'}
+              </div>
+              <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-sm font-bold text-[#151617]">
+                  {game.topPerformer.name} · {game.topPerformer.teamCode}
+                </span>
+                <span className="font-mono-num text-xs font-semibold text-[#151617]">
+                  {game.topPerformer.line}
+                </span>
+              </div>
+            </div>
+          )}
 
-          {game.statComparison.length > 0 && (
+          {loadingSummary && statRows.length === 0 && (
+            <div className="text-xs text-[#767a80] text-center py-2">
+              Loading live team stats and scoring summary...
+            </div>
+          )}
+
+          {statRows.length > 0 && (
             <div>
               <h3 className="text-xs font-bold text-[#595c60] font-body mb-2.5">
                 {game.status === 'upcoming' ? 'Season Comparison' : 'Team Stats'}
               </h3>
               <div className="space-y-3">
-                {game.statComparison.map((row) => (
+                {statRows.map((row) => (
                   <div key={row.label} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono-num font-semibold text-[#151617]">
@@ -233,13 +379,13 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
             </div>
           )}
 
-          {game.scoringPlays.length > 0 && (
+          {scoringPlays.length > 0 && (
             <div>
               <h3 className="text-xs font-bold text-[#595c60] font-body mb-2">
                 Scoring Summary
               </h3>
               <ul className="divide-y divide-[#e9eaec] border border-[#e9eaec] rounded-lg">
-                {game.scoringPlays.map((play, idx) => (
+                {scoringPlays.map((play, idx) => (
                   <li key={`${play.period}-${play.clock}-${idx}`} className="px-4 py-2.5 flex items-start justify-between gap-3 text-xs">
                     <div>
                       <span className="font-mono-num font-semibold text-[#595c60]">

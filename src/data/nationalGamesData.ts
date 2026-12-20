@@ -667,7 +667,7 @@ const CORE_NATIONAL_GAMES: Game[] = [
     isHome: false,
     network: 'FOX',
     headlineNote:
-      'Playoff-contending Cincinnati (9–4) and Carolina (7–6) are tied 7–7 in the first quarter in Charlotte.',
+      'Playoff-contending Cincinnati faces Carolina in Charlotte; live score, stats, and storyline update automatically from the scoreboard feed.',
     away: {
       code: 'CIN',
       name: 'Cincinnati Bengals',
@@ -688,7 +688,7 @@ const CORE_NATIONAL_GAMES: Game[] = [
     topPerformer: {
       name: 'Live Action',
       teamCode: 'NFL',
-      line: '7:44 - 1st · FOX',
+      line: 'NFL Week 15 · FOX',
     },
   },
   {
@@ -698,15 +698,15 @@ const CORE_NATIONAL_GAMES: Game[] = [
     league: 'NFL',
     categories: ['pro'],
     status: 'live',
-    statusText: '11:02 - 1st · NFL Wk 15',
+    statusText: 'NFL Wk 15 · CBS',
     dateLabel: 'Sun, Dec 20',
-    timeLabel: '11:02 - 1st',
+    timeLabel: 'Live',
     isoDate: '2026-12-20T10:00:00-08:00',
     venueName: 'Acrisure Stadium (Pittsburgh, PA)',
     isHome: false,
     network: 'CBS',
     headlineNote:
-      'Division rivals Baltimore (4–9) and Pittsburgh (8–5) are underway scoreless early in the first quarter at Acrisure Stadium.',
+      'AFC North rivals Baltimore and Pittsburgh square off at Acrisure Stadium; live score, stats, and storyline update automatically.',
     away: {
       code: 'BAL',
       name: 'Baltimore Ravens',
@@ -727,7 +727,7 @@ const CORE_NATIONAL_GAMES: Game[] = [
     topPerformer: {
       name: 'Live Action',
       teamCode: 'NFL',
-      line: '11:02 - 1st · CBS',
+      line: 'NFL Week 15 · CBS',
     },
   },
   {
