@@ -121,7 +121,11 @@ export function ArticleModal({
 
           <figure className="mt-5">
             <div className="rounded-lg overflow-hidden">
-              <EditorialVisual article={article} team={team} aspectClass="aspect-[21/9]" />
+              <EditorialVisual
+                article={article}
+                team={team}
+                aspectClass={article.imageUrl ? 'aspect-[16/9]' : 'aspect-[21/9]'}
+              />
             </div>
             <figcaption className="mt-2 text-xs text-[#767a80]">{article.caption}</figcaption>
           </figure>
@@ -139,11 +143,72 @@ export function ArticleModal({
             </div>
           )}
 
-          <div className="mt-6 space-y-4 text-[15.5px] leading-[1.7] text-[#222427] max-w-2xl">
-            {article.body.map((para, idx) => (
-              <p key={idx}>{para}</p>
-            ))}
-          </div>
+          {article.sections && article.sections.length > 0 ? (
+            <div className="mt-6 space-y-6 max-w-2xl">
+              {article.sections.map((section, sIdx) => (
+                <section key={sIdx} className="space-y-4">
+                  {section.heading && (
+                    <h2 className="text-xl sm:text-[22px] font-bold leading-snug tracking-tight text-[#151617] font-body pt-1">
+                      {section.heading}
+                    </h2>
+                  )}
+                  <div className="space-y-4 text-[15.5px] leading-[1.7] text-[#222427]">
+                    {section.paragraphs.map((para, pIdx) => (
+                      <p key={pIdx}>{para}</p>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 space-y-4 text-[15.5px] leading-[1.7] text-[#222427] max-w-2xl">
+              {article.body.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+          )}
+
+          {article.schedule && article.schedule.items.length > 0 && (
+            <section className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden max-w-2xl">
+              <div className="bg-[#2b2c2d] text-white px-4 py-3 border-b border-[#663333]">
+                <h2 className="text-sm sm:text-[15px] font-bold tracking-tight font-body">
+                  {article.schedule.title}
+                </h2>
+              </div>
+              <ul className="divide-y divide-[#e4e6e8]">
+                {article.schedule.items.map((item) => {
+                  const isBye = item.matchup === 'BYE';
+                  return (
+                    <li
+                      key={item.week}
+                      className={`px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-sm ${
+                        isBye ? 'bg-[#f1f2f4] text-[#595c60]' : 'bg-white text-[#151617]'
+                      }`}
+                    >
+                      <div className="flex items-baseline gap-2.5 shrink-0">
+                        <span className="font-display font-bold text-[15px] tabular-nums w-14 shrink-0 text-[#663333]">
+                          {item.week}
+                        </span>
+                        <span className="text-xs sm:text-[13px] font-medium text-[#595c60] tabular-nums">
+                          {item.date}
+                        </span>
+                      </div>
+                      <div className="sm:text-right min-w-0">
+                        <span className={`font-semibold ${isBye ? 'tracking-wider text-[#595c60]' : 'text-[#151617]'}`}>
+                          {item.matchup}
+                        </span>
+                        {item.note && (
+                          <span className="block sm:inline sm:ml-1.5 text-xs font-normal text-[#595c60]">
+                            ({item.note})
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           {article.pullQuote && (
             <blockquote className="my-7 py-5 border-y border-[#dcdee0] max-w-2xl">

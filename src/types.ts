@@ -158,11 +158,18 @@ export interface Article {
   sourceName?: string;
   sourceUrl?: string;
   visualKey: ArticleVisualKey;
+  imageUrl?: string;
+  imageObjectPosition?: string;
   imageAlt: string;
   caption: string;
   isLead?: boolean;
   isSecondary?: boolean;
   body: string[];
+  sections?: { heading?: string; paragraphs: string[] }[];
+  schedule?: {
+    title: string;
+    items: { week: string; date: string; matchup: string; note?: string }[];
+  };
   pullQuote?: string;
   keyNumbers?: { label: string; value: string }[];
 }

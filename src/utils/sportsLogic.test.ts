@@ -182,6 +182,24 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   const rebellion2027 = SD_ARTICLES.find((a) => a.id === 'a-sdfn-rebellion-2027-schedule');
   assert.ok(rebellion2027);
   assert.equal(rebellion2027.teamId, 'rebellion');
+  assert.equal(rebellion2027.imageUrl, '/assets/aistudio/IMG_0329_6b8a3984.jpg');
+  const photoDiskPath = path.join(process.cwd(), 'public', rebellion2027.imageUrl.replace(/^\//, ''));
+  assert.ok(fs.existsSync(photoDiskPath), `Expected Rebellion team photo on disk: ${photoDiskPath}`);
+  assert.ok(fs.statSync(photoDiskPath).size > 10000);
+  assert.equal(rebellion2027.sections?.length, 5);
+  assert.equal(rebellion2027.schedule?.items.length, 8);
+  const rebText = rebellion2027.body.join(' ');
+  for (const phrase of [
+    'Knengi Martin',
+    'Texas Elite Spartans',
+    'Los Angeles Legends',
+    'San Francisco Bay Storm',
+    'Las Vegas Silver Stars',
+    'Utah Falconz',
+    'Saturday, May 15',
+  ]) {
+    assert.ok(rebText.includes(phrase), `Expected Rebellion story to include "${phrase}"`);
+  }
 });
 
 test('2026 Poinsettia Bowl and Holiday Bowl are scheduled at Snapdragon Stadium without polluting SDSU Football', () => {

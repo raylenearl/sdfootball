@@ -132,6 +132,18 @@ export function EditorialVisual({
   const teamLogoSrc = team ? TEAM_LOGO_PATHS[team.id] : undefined;
   const featureBadges = VISUAL_BADGE_CODES[article.visualKey];
 
+  if (article.imageUrl) {
+    return (
+      <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#151617]`}>
+        <img
+          src={article.imageUrl}
+          alt={article.imageAlt}
+          className={`w-full h-full object-cover ${article.imageObjectPosition ?? 'object-center'} transition-transform duration-300 group-hover:scale-[1.02]`}
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className={`relative w-full ${aspectClass} overflow-hidden flex flex-col justify-between text-white select-none ${compact ? 'p-3' : 'p-5 sm:p-6'}`}
