@@ -139,9 +139,9 @@ export function ScoreboardStrip({
                         </span>
                       </span>
                       <span
-                        className={`font-mono-num text-xs ${awayWon ? 'font-bold text-[#151617]' : game.status === 'final' ? 'text-[#595c60]' : 'font-semibold text-[#151617]'}`}
+                        className={`font-mono-num text-xs shrink-0 whitespace-nowrap ${awayWon ? 'font-bold text-[#151617]' : game.status === 'final' ? 'text-[#595c60]' : 'font-semibold text-[#151617]'}`}
                       >
-                        {game.away.score !== null ? game.away.score : game.away.record}
+                        {game.away.score !== null ? game.away.score : game.away.record.split('·')[0].trim()}
                       </span>
                     </div>
 
@@ -161,9 +161,9 @@ export function ScoreboardStrip({
                         </span>
                       </span>
                       <span
-                        className={`font-mono-num text-xs ${homeWon ? 'font-bold text-[#151617]' : game.status === 'final' ? 'text-[#595c60]' : 'font-semibold text-[#151617]'}`}
+                        className={`font-mono-num text-xs shrink-0 whitespace-nowrap ${homeWon ? 'font-bold text-[#151617]' : game.status === 'final' ? 'text-[#595c60]' : 'font-semibold text-[#151617]'}`}
                       >
-                        {game.home.score !== null ? game.home.score : game.home.record}
+                        {game.home.score !== null ? game.home.score : game.home.record.split('·')[0].trim()}
                       </span>
                     </div>
                   </div>

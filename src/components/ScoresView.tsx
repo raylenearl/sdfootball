@@ -219,7 +219,7 @@ export function ScoresView({
       {
         id: 'PREP',
         title: 'Prep',
-        subtitle: 'CIF San Diego Section & CIF State Bowl Championships',
+        subtitle: 'CIF San Diego Section, State Bowls & San Diego Prep All-Star Games',
         games: prepGames,
         previewLimit: 6,
       },

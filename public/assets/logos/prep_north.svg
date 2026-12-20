@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="northBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 L56 13 V33 C56 47 45 56 32 60 C19 56 8 47 8 33 V13 Z" fill="url(#northBg)" stroke="#D4AF37" stroke-width="3"/>
+  <path d="M32 10 L35 19 L44 19 L36.8 24.2 L39.5 33 L32 27.6 L24.5 33 L27.2 24.2 L20 19 L29 19 Z" fill="#D4AF37" opacity="0.28"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" letter-spacing="0.5">N</text>
+  <text x="32" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#FDE68A" letter-spacing="1.2">NORTH</text>
+</svg>

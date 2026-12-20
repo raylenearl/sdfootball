@@ -139,15 +139,30 @@ test('every single San Diego football team has its complete 2026 results matchin
   assert.equal(getSanDiegoOutcome(jucoDerbyMesa, 'mesa-fb'), 'L');
 
   const cifGames = filterGames(SD_GAMES, { league: 'CIFSDS' });
-  assert.equal(cifGames.length, 2);
+  assert.equal(cifGames.length, 5);
   assert.equal(
     cifGames.find((g) => g.id === 'g-st-augustine-cif-state-2026')?.away.score,
     36
   );
+  const spanos = cifGames.find((g) => g.id === 'g-alex-spanos-all-star-2026');
+  assert.equal(spanos?.away.score, 32);
+  assert.equal(spanos?.home.score, 22);
+  assert.equal(spanos?.venueName, 'Mira Mesa H.S.');
+
+  const makasi = cifGames.find((g) => g.id === 'g-makasi-bowl-2026');
+  assert.equal(makasi?.home.score, 38);
+  assert.equal(makasi?.away.score, 35);
+  assert.equal(makasi?.venueName, 'SD Mesa College');
+
+  const sdfnl = cifGames.find((g) => g.id === 'g-sdfnl-all-star-2026');
+  assert.equal(sdfnl?.status, 'upcoming');
+  assert.equal(sdfnl?.dateLabel, 'Sat, Dec 26');
+  assert.equal(sdfnl?.timeLabel, '5:00 PM PT');
+  assert.equal(sdfnl?.venueName, 'Mission Bay H.S.');
 });
 
 test('every game in the scoreboard has a unique ID and belongs to a San Diego football team or San Diego championship/bowl event', () => {
-  assert.equal(SD_GAMES.length, 98);
+  assert.equal(SD_GAMES.length, 101);
   const seenIds = new Set<string>();
   const allowedLeagues = new Set(['NCAAF', 'CIFSDS', 'IFL', 'WNFC', 'JUCO']);
   for (const game of SD_GAMES) {
@@ -291,12 +306,12 @@ test('scoreboard ordering puts live games first, then finals, then upcoming', ()
   assert.ok(lastFinalIdx > 0 && lastFinalIdx < firstUpcomingIdx);
 });
 
-test('grouping games by status partitions all 98 football games without drops', () => {
+test('grouping games by status partitions all 101 football games without drops', () => {
   const grouped = groupGamesByStatus(SD_GAMES);
   const total = grouped.live.length + grouped.final.length + grouped.upcoming.length;
   assert.equal(total, SD_GAMES.length);
-  assert.equal(grouped.upcoming.length, 3);
-  assert.equal(grouped.final.length, 95);
+  assert.equal(grouped.upcoming.length, 4);
+  assert.equal(grouped.final.length, 97);
 });
 
 test('search matches updated 2026 players, December sdfootball.net stories, coaches, and venues', () => {
@@ -430,7 +445,7 @@ test('score sections include Football in San Diego, Prep, NFL, NCAA, IFL, WNFC, 
   );
 
   assert.equal(combined.filter((g) => matchesScoreSection(g, 'SAN_DIEGO')).length, SD_GAMES.length);
-  assert.equal(combined.filter((g) => matchesScoreSection(g, 'PREP')).length, 2);
+  assert.equal(combined.filter((g) => matchesScoreSection(g, 'PREP')).length, 5);
   assert.equal(combined.filter((g) => matchesScoreSection(g, 'NFL')).length, 64);
   assert.ok(combined.filter((g) => matchesScoreSection(g, 'NCAA')).length >= 44);
   assert.equal(combined.filter((g) => matchesScoreSection(g, 'IFL')).length, 18);
