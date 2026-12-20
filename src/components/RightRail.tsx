@@ -36,7 +36,7 @@ export function RightRail({
           <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
             Top Headlines
           </h2>
-          <span className="text-[11px] text-[#767a80]">SD Football</span>
+          <span className="text-[11px] text-[#767a80]">San Diego Football</span>
         </div>
         <ul className="divide-y divide-[#e9eaec]">
           {topHeadlines.map((article) => (
@@ -62,7 +62,7 @@ export function RightRail({
         <div className="espn-card overflow-hidden">
           <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
             <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
-              SD Bowl Week
+              San Diego Bowl Week
             </h2>
             <span className="text-[11px] font-semibold text-[#663333]">Snapdragon Stadium</span>
           </div>
@@ -96,7 +96,7 @@ export function RightRail({
       <div className="espn-card overflow-hidden">
         <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
           <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
-            SD Standings
+            San Diego Standings
           </h2>
           <button
             type="button"

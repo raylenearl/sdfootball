@@ -119,7 +119,7 @@ export function LeftRail({
       <div className="espn-card overflow-hidden">
         <div className="px-4 py-3 border-b border-[#e9eaec]">
           <h2 className="text-[13px] font-bold tracking-tight text-[#151617] font-body">
-            SD Football Venues
+            San Diego Football Venues
           </h2>
         </div>
         <ul className="divide-y divide-[#e9eaec]">

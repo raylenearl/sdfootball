@@ -67,7 +67,7 @@ const GRAPHIC_META: Record<
   'juco-fb-night': {
     bg: 'linear-gradient(135deg, #180c12 0%, #6b1126 52%, #0b2d52 100%)',
     accent: '#ffc72c',
-    label: '3C2A · SD COUNTY JUCO',
+    label: '3C2A · SAN DIEGO COUNTY JUCO',
     bigStat: '10-3 & 9-3',
     statLabel: 'SWC SoCal Finalist · Mesa #4 Seed · Grossmont 7-4',
     venue: 'DeVore / Merrill Douglas',
@@ -124,7 +124,7 @@ export function EditorialVisual({
     bg: `linear-gradient(135deg, ${team?.primaryColor ?? '#663333'} 0%, #111315 100%)`,
     accent: team?.secondaryColor ?? '#f5c542',
     label: (team?.shortName ?? article.league).toUpperCase(),
-    bigStat: team?.record ?? 'SD',
+    bigStat: team?.record ?? 'San Diego',
     statLabel: team?.standing ?? 'San Diego Football',
     venue: team?.venueName ?? 'San Diego, CA',
   };

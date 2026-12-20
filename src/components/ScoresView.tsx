@@ -16,7 +16,7 @@ const LEAGUES: { id: LeagueId; label: string }[] = [
   { id: 'CIFSDS', label: 'CIF Prep' },
   { id: 'IFL', label: 'IFL' },
   { id: 'WNFC', label: 'WNFC' },
-  { id: 'JUCO', label: 'SD JuCo' },
+  { id: 'JUCO', label: 'San Diego JuCo' },
 ];
 
 export function ScoresView({ games, teams, onSelectGame, onSelectTeam }: ScoresViewProps) {

@@ -18,7 +18,7 @@ const LEAGUE_OPTIONS: { value: LeagueId; label: string }[] = [
   { value: 'CIFSDS', label: 'CIF Prep Bowls' },
   { value: 'IFL', label: 'IFL · Strike Force' },
   { value: 'WNFC', label: 'WNFC · Rebellion' },
-  { value: 'JUCO', label: '3C2A · SD JuCo FB' },
+  { value: 'JUCO', label: '3C2A · San Diego JuCo FB' },
 ];
 
 export function ScoreboardStrip({

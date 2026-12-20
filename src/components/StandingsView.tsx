@@ -99,7 +99,7 @@ export function StandingsView({ standings, onSelectTeam }: StandingsViewProps) {
                             <span>
                               {row.teamName}{' '}
                               <span className="text-[10.5px] font-semibold text-[#663333] ml-1">
-                                SD
+                                San Diego
                               </span>
                             </span>
                           </button>
@@ -109,7 +109,7 @@ export function StandingsView({ standings, onSelectTeam }: StandingsViewProps) {
                             <span>
                               {row.teamName}{' '}
                               <span className="text-[10.5px] font-semibold text-[#663333] ml-1">
-                                SD
+                                San Diego
                               </span>
                             </span>
                           </span>

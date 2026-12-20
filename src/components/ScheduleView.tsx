@@ -54,7 +54,7 @@ export function ScheduleView({
               onChange={(e) => setVenueName(e.target.value)}
               className="mt-1 w-full rounded-md border border-[#dcdee0] bg-white px-3 py-2 text-xs font-medium text-[#151617] focus:outline-none focus:ring-2 focus:ring-[#663333]/30"
             >
-              <option value="ALL">All SD Football Venues</option>
+              <option value="ALL">All San Diego Football Venues</option>
               {venues.map((v) => (
                 <option key={v.id} value={v.name}>
                   {v.name} ({v.neighborhood})
@@ -70,7 +70,7 @@ export function ScheduleView({
               onChange={(e) => setTeamId(e.target.value as TeamId | 'ALL')}
               className="mt-1 w-full rounded-md border border-[#dcdee0] bg-white px-3 py-2 text-xs font-medium text-[#151617] focus:outline-none focus:ring-2 focus:ring-[#663333]/30"
             >
-              <option value="ALL">All SD Football Teams</option>
+              <option value="ALL">All San Diego Football Teams</option>
               {teams.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name}
