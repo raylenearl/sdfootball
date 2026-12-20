@@ -82,6 +82,21 @@ export interface EspnEvent {
   }[];
 }
 
+export const ESPN_ENDPOINTS: { league: Exclude<LeagueId, 'ALL'>; url: string }[] = [
+  {
+    league: 'NFL',
+    url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',
+  },
+  {
+    league: 'NCAAF',
+    url: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&groups=80&limit=60',
+  },
+  {
+    league: 'FCS',
+    url: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&groups=81&limit=40',
+  },
+];
+
 const CODE_ALIASES: Record<string, string> = {
   IU: 'IND',
   BOIS: 'BSU',
@@ -187,40 +202,98 @@ export function parseEspnScoreboardEvents(
   return patches;
 }
 
+let apiProxyUnavailable = false;
+
+function isStaticGitHubHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  return /(^|\.)sdfootball\.net$|\.github\.io$/i.test(window.location.hostname);
+}
+
+async function fetchDirectFromEspn(): Promise<{
+  patches: Record<string, LiveScorePatch>;
+  syncedAt: string;
+  count: number;
+  liveCount: number;
+}> {
+  const patches: Record<string, LiveScorePatch> = {};
+  const results = await Promise.allSettled(
+    ESPN_ENDPOINTS.map(async (ep) => {
+      const res = await fetch(ep.url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${ep.league}`);
+      const json = (await res.json()) as { events?: EspnEvent[] };
+      return parseEspnScoreboardEvents(ep.league, json.events ?? []);
+    })
+  );
+
+  let liveCount = 0;
+  for (const r of results) {
+    if (r.status === 'fulfilled') {
+      for (const patch of r.value) {
+        const key = buildMatchupKey(patch.league, patch.awayCode, patch.homeCode);
+        patches[key] = patch;
+        if (patch.status === 'live') liveCount += 1;
+      }
+    }
+  }
+
+  return {
+    patches,
+    syncedAt: new Date().toISOString(),
+    count: Object.keys(patches).length,
+    liveCount,
+  };
+}
+
 export async function fetchLiveScores(force = false): Promise<{
   patches: Record<string, LiveScorePatch>;
   syncedAt: string;
   count: number;
   liveCount: number;
 }> {
-  const url = force ? '/api/live-scores?force=1' : '/api/live-scores';
-  const res = await fetch(url, {
-    headers: { Accept: 'application/json' },
-  });
-  const contentType = res.headers.get('content-type') ?? '';
-  if (!res.ok || !contentType.includes('application/json')) {
-    throw new Error('Live scoreboard feed is temporarily unavailable.');
+  if (isStaticGitHubHost() || apiProxyUnavailable) {
+    return fetchDirectFromEspn();
   }
 
-  const data = (await res.json()) as {
-    patches?: Record<string, LiveScorePatch>;
-    syncedAt?: string;
-    count?: number;
-    liveCount?: number;
-  };
-  const patches = data.patches ?? {};
-  const count = typeof data.count === 'number' ? data.count : Object.keys(patches).length;
-  const liveCount =
-    typeof data.liveCount === 'number'
-      ? data.liveCount
-      : Object.values(patches).filter((p) => p.status === 'live').length;
+  const url = force ? '/api/live-scores?force=1' : '/api/live-scores';
+  try {
+    const res = await fetch(url, {
+      headers: { Accept: 'application/json' },
+    });
+    const contentType = res.headers.get('content-type') ?? '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = (await res.json()) as {
+        patches?: Record<string, LiveScorePatch>;
+        syncedAt?: string;
+        count?: number;
+        liveCount?: number;
+      };
+      const patches = data.patches ?? {};
+      const count =
+        typeof data.count === 'number' ? data.count : Object.keys(patches).length;
+      const liveCount =
+        typeof data.liveCount === 'number'
+          ? data.liveCount
+          : Object.values(patches).filter((p) => p.status === 'live').length;
 
-  return {
-    patches,
-    syncedAt: data.syncedAt ?? new Date().toISOString(),
-    count,
-    liveCount,
-  };
+      return {
+        patches,
+        syncedAt: data.syncedAt ?? new Date().toISOString(),
+        count,
+        liveCount,
+      };
+    }
+    if (res.status === 404 || !contentType.includes('application/json')) {
+      apiProxyUnavailable = true;
+      return fetchDirectFromEspn();
+    }
+    throw new Error('Live scoreboard feed is temporarily unavailable.');
+  } catch (err) {
+    if (err instanceof TypeError) {
+      apiProxyUnavailable = true;
+      return fetchDirectFromEspn();
+    }
+    throw err;
+  }
 }
 
 export function leagueToCategories(

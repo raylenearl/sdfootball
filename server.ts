@@ -2,12 +2,12 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
+  ESPN_ENDPOINTS,
   buildMatchupKey,
   parseEspnScoreboardEvents,
   type EspnEvent,
   type LiveScorePatch,
 } from './src/utils/liveScoreSync.ts';
-import type { LeagueId } from './src/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,21 +15,6 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const CACHE_TTL_MS = 30_000;
-
-const ESPN_ENDPOINTS: { league: Exclude<LeagueId, 'ALL'>; url: string }[] = [
-  {
-    league: 'NFL',
-    url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',
-  },
-  {
-    league: 'NCAAF',
-    url: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&groups=80&limit=60',
-  },
-  {
-    league: 'FCS',
-    url: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&groups=81&limit=40',
-  },
-];
 
 interface CachedLiveScores {
   fetchedAtMs: number;
