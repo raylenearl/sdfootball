@@ -2,14 +2,16 @@ import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
 import { TeamLogo } from './TeamLogo';
+import { CopyLinkButton } from './CopyLinkButton';
 
 interface GamecastModalProps {
   game: Game;
+  shareUrl?: string;
   onClose: () => void;
   onSelectTeam: (teamId: TeamId) => void;
 }
 
-export function GamecastModal({ game, onClose, onSelectTeam }: GamecastModalProps) {
+export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: GamecastModalProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -44,14 +46,17 @@ export function GamecastModal({ game, onClose, onSelectTeam }: GamecastModalProp
             <span className="text-white/50">·</span>
             <span className="text-white/80">{game.league}</span>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close gamecast"
-            className="p-1.5 rounded hover:bg-white/10 text-white/80 hover:text-white cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {shareUrl && <CopyLinkButton url={shareUrl} label="Copy Link" variant="dark" />}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close gamecast"
+              className="p-1.5 rounded hover:bg-white/10 text-white/80 hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="p-5 sm:p-6 space-y-5">

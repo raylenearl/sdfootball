@@ -3,12 +3,16 @@ import { ArrowLeft, Star } from 'lucide-react';
 import type { Article, Game, Team, TeamSubTab } from '../types';
 import { getSanDiegoOutcome } from '../utils/sportsLogic';
 import { EditorialVisual } from './EditorialVisual';
+import { CopyLinkButton } from './CopyLinkButton';
 import { TeamLogo } from './TeamLogo';
 
 interface TeamHubViewProps {
   team: Team;
   allGames: Game[];
   allArticles: Article[];
+  activeSubTab?: TeamSubTab;
+  onSubTabChange?: (subTab: TeamSubTab) => void;
+  shareUrl?: string;
   isFollowed: boolean;
   onToggleFollow: () => void;
   onBack: () => void;
@@ -28,13 +32,21 @@ export function TeamHubView({
   team,
   allGames,
   allArticles,
+  activeSubTab,
+  onSubTabChange,
+  shareUrl,
   isFollowed,
   onToggleFollow,
   onBack,
   onSelectGame,
   onSelectArticle,
 }: TeamHubViewProps) {
-  const [subTab, setSubTab] = useState<TeamSubTab>('home');
+  const [internalSubTab, setInternalSubTab] = useState<TeamSubTab>('home');
+  const subTab = activeSubTab ?? internalSubTab;
+  const setSubTab = (next: TeamSubTab) => {
+    setInternalSubTab(next);
+    onSubTabChange?.(next);
+  };
 
   const teamGamesDesc = allGames
     .filter(
@@ -96,18 +108,21 @@ export function TeamHubView({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onToggleFollow}
-              className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isFollowed
-                  ? 'bg-white text-[#663333] hover:bg-white/90'
-                  : 'bg-[#663333] text-white hover:bg-[#4f2525]'
-              }`}
-            >
-              <Star className={`w-3.5 h-3.5 ${isFollowed ? 'fill-current' : ''}`} />
-              {isFollowed ? 'Following' : 'Follow Team'}
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {shareUrl && <CopyLinkButton url={shareUrl} label="Copy Link" variant="dark" />}
+              <button
+                type="button"
+                onClick={onToggleFollow}
+                className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isFollowed
+                    ? 'bg-white text-[#663333] hover:bg-white/90'
+                    : 'bg-[#663333] text-white hover:bg-[#4f2525]'
+                }`}
+              >
+                <Star className={`w-3.5 h-3.5 ${isFollowed ? 'fill-current' : ''}`} />
+                {isFollowed ? 'Following' : 'Follow Team'}
+              </button>
+            </div>
           </div>
         </div>
 

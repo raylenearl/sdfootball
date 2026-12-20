@@ -2,12 +2,14 @@ import { useEffect } from 'react';
 import { Bookmark, X } from 'lucide-react';
 import type { Article, Team, TeamId } from '../types';
 import { EditorialVisual } from './EditorialVisual';
+import { CopyLinkButton } from './CopyLinkButton';
 
 interface ArticleModalProps {
   article: Article;
   team?: Team;
   related: Article[];
   teams: Team[];
+  shareUrl?: string;
   isSaved: boolean;
   onToggleSave: (articleId: string) => void;
   onSelectArticle: (article: Article) => void;
@@ -20,6 +22,7 @@ export function ArticleModal({
   team,
   related,
   teams,
+  shareUrl,
   isSaved,
   onToggleSave,
   onSelectArticle,
@@ -65,6 +68,7 @@ export function ArticleModal({
           )}
 
           <div className="flex items-center gap-2 shrink-0">
+            {shareUrl && <CopyLinkButton url={shareUrl} label="Copy Link" variant="light" />}
             <button
               type="button"
               onClick={() => onToggleSave(article.id)}

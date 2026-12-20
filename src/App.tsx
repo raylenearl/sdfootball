@@ -14,7 +14,13 @@ import type {
   NavTab,
   SportCategory,
   TeamId,
+  TeamSubTab,
 } from './types';
+import {
+  getCanonicalUrl,
+  getRouteMeta,
+  parseAppRoute,
+} from './utils/routes';
 import {
   filterArticles,
   filterGames,
@@ -45,12 +51,36 @@ const SAVED_STORAGE_KEY = 'sdfn-saved-articles-v1';
 const VALID_TEAM_IDS = new Set<TeamId>(SD_TEAMS.map((t) => t.id));
 const VALID_ARTICLE_IDS = new Set<string>(SD_ARTICLES.map((a) => a.id));
 
+const ROUTE_LOOKUP = {
+  teams: SD_TEAMS,
+  articles: SD_ARTICLES,
+  games: SD_GAMES,
+  venues: SD_VENUES,
+};
+
+function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
+  const el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (el) el.setAttribute('content', content);
+}
+
+function getInitialRoute() {
+  if (typeof window === 'undefined') {
+    return parseAppRoute('/', ROUTE_LOOKUP);
+  }
+  return parseAppRoute(window.location.pathname, ROUTE_LOOKUP);
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
-  const [selectedTeamId, setSelectedTeamId] = useState<TeamId | null>(null);
+  const [initialRoute] = useState(getInitialRoute);
+  const [activeTab, setActiveTab] = useState<NavTab>(initialRoute.tab);
+  const [selectedTeamId, setSelectedTeamId] = useState<TeamId | null>(initialRoute.teamId);
+  const [teamSubTab, setTeamSubTab] = useState<TeamSubTab>(initialRoute.teamSubTab);
   const [homeCategory, setHomeCategory] = useState<SportCategory>('all');
   const [scoreboardLeague, setScoreboardLeague] = useState<LeagueId>('ALL');
-  const [scheduleVenue, setScheduleVenue] = useState<string>('ALL');
+  const [scheduleVenue, setScheduleVenue] = useState<string>(() => {
+    if (!initialRoute.venueId) return 'ALL';
+    return SD_VENUES.find((v) => v.id === initialRoute.venueId)?.name ?? 'ALL';
+  });
 
   const [followedIds, setFollowedIds] = useState<TeamId[]>(() => {
     const stored = safeReadStorage<TeamId[]>(
@@ -65,8 +95,16 @@ export default function App() {
     )
   );
 
-  const [activeGame, setActiveGame] = useState<Game | null>(null);
-  const [activeArticle, setActiveArticle] = useState<Article | null>(null);
+  const [activeGame, setActiveGame] = useState<Game | null>(() =>
+    initialRoute.gameId
+      ? SD_GAMES.find((g) => g.id === initialRoute.gameId) ?? null
+      : null
+  );
+  const [activeArticle, setActiveArticle] = useState<Article | null>(() =>
+    initialRoute.articleId
+      ? SD_ARTICLES.find((a) => a.id === initialRoute.articleId) ?? null
+      : null
+  );
   const [searchOpen, setSearchOpen] = useState(false);
   const [myTeamsOpen, setMyTeamsOpen] = useState(false);
 
@@ -116,6 +154,64 @@ export default function App() {
     ? SD_TEAMS.find((t) => t.id === selectedTeamId) ?? null
     : null;
 
+  const selectedVenue =
+    scheduleVenue === 'ALL'
+      ? null
+      : SD_VENUES.find((v) => v.name === scheduleVenue) ?? null;
+
+  const routeMeta = useMemo(
+    () =>
+      getRouteMeta({
+        activeTab,
+        selectedTeam,
+        teamSubTab,
+        selectedVenue,
+        activeArticle,
+        activeGame,
+      }),
+    [activeTab, selectedTeam, teamSubTab, selectedVenue, activeArticle, activeGame]
+  );
+
+  // Sync browser URL, page title, meta description, and canonical link
+  useEffect(() => {
+    document.title = routeMeta.title;
+    setMetaTag('name', 'description', routeMeta.description);
+    setMetaTag('property', 'og:title', routeMeta.title);
+    setMetaTag('property', 'og:description', routeMeta.description);
+    setMetaTag('property', 'og:url', routeMeta.canonicalUrl);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', routeMeta.canonicalUrl);
+    }
+
+    if (window.location.pathname !== routeMeta.canonicalPath) {
+      window.history.pushState(null, '', routeMeta.canonicalPath);
+    }
+  }, [routeMeta]);
+
+  // Handle browser Back / Forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseAppRoute(window.location.pathname, ROUTE_LOOKUP);
+      setActiveTab(next.tab);
+      setSelectedTeamId(next.teamId);
+      setTeamSubTab(next.teamSubTab);
+      setScheduleVenue(
+        next.venueId
+          ? SD_VENUES.find((v) => v.id === next.venueId)?.name ?? 'ALL'
+          : 'ALL'
+      );
+      setActiveArticle(
+        next.articleId ? SD_ARTICLES.find((a) => a.id === next.articleId) ?? null : null
+      );
+      setActiveGame(
+        next.gameId ? SD_GAMES.find((g) => g.id === next.gameId) ?? null : null
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const handleToggleFollow = (teamId: TeamId) => {
     setFollowedIds((prev) => toggleIdInList(prev, teamId) as TeamId[]);
   };
@@ -125,21 +221,43 @@ export default function App() {
   };
 
   const handleSelectNavTab = (tab: NavTab) => {
+    setActiveArticle(null);
+    setActiveGame(null);
     setSelectedTeamId(null);
+    setTeamSubTab('home');
+    if (tab !== 'schedule') {
+      setScheduleVenue('ALL');
+    }
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectTeam = (teamId: TeamId) => {
+    setActiveArticle(null);
+    setActiveGame(null);
     setSelectedTeamId(teamId);
+    setTeamSubTab('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectVenue = (venueName: string) => {
+    setActiveArticle(null);
+    setActiveGame(null);
     setSelectedTeamId(null);
+    setTeamSubTab('home');
     setScheduleVenue(venueName);
     setActiveTab('schedule');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectArticle = (article: Article) => {
+    setActiveGame(null);
+    setActiveArticle(article);
+  };
+
+  const handleSelectGame = (game: Game) => {
+    setActiveArticle(null);
+    setActiveGame(game);
   };
 
   const relatedArticles = useMemo(
@@ -153,7 +271,7 @@ export default function App() {
         games={scoreboardGames}
         leagueFilter={scoreboardLeague}
         onLeagueFilterChange={setScoreboardLeague}
-        onSelectGame={setActiveGame}
+        onSelectGame={handleSelectGame}
         onOpenScores={() => handleSelectNavTab('scores')}
       />
 
@@ -184,11 +302,26 @@ export default function App() {
                 team={selectedTeam}
                 allGames={SD_GAMES}
                 allArticles={SD_ARTICLES}
+                activeSubTab={teamSubTab}
+                onSubTabChange={setTeamSubTab}
+                shareUrl={getCanonicalUrl(
+                  getRouteMeta({
+                    activeTab: 'teams',
+                    selectedTeam,
+                    teamSubTab,
+                    selectedVenue: null,
+                    activeArticle: null,
+                    activeGame: null,
+                  }).canonicalPath
+                )}
                 isFollowed={followedIds.includes(selectedTeam.id)}
                 onToggleFollow={() => handleToggleFollow(selectedTeam.id)}
-                onBack={() => setSelectedTeamId(null)}
-                onSelectGame={setActiveGame}
-                onSelectArticle={setActiveArticle}
+                onBack={() => {
+                  setSelectedTeamId(null);
+                  setTeamSubTab('home');
+                }}
+                onSelectGame={handleSelectGame}
+                onSelectArticle={handleSelectArticle}
               />
             </div>
           </div>
@@ -216,18 +349,18 @@ export default function App() {
               category={homeCategory}
               savedIds={savedIds}
               onCategoryChange={setHomeCategory}
-              onSelectArticle={setActiveArticle}
+              onSelectArticle={handleSelectArticle}
               onToggleSave={handleToggleSave}
               onSelectTeam={handleSelectTeam}
-              onSelectGame={setActiveGame}
+              onSelectGame={handleSelectGame}
             />
 
             <RightRail
               articles={SD_ARTICLES}
               standings={SD_STANDINGS}
               upcomingGames={upcomingGames}
-              onSelectArticle={setActiveArticle}
-              onSelectGame={setActiveGame}
+              onSelectArticle={handleSelectArticle}
+              onSelectGame={handleSelectGame}
               onSelectTeam={handleSelectTeam}
               onOpenStandings={() => handleSelectNavTab('standings')}
               onOpenSchedule={() => handleSelectNavTab('schedule')}
@@ -237,7 +370,7 @@ export default function App() {
           <ScoresView
             games={SD_GAMES}
             teams={SD_TEAMS}
-            onSelectGame={setActiveGame}
+            onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}
           />
         ) : activeTab === 'teams' ? (
@@ -258,7 +391,8 @@ export default function App() {
             teams={SD_TEAMS}
             venues={SD_VENUES}
             initialVenueFilter={scheduleVenue}
-            onSelectGame={setActiveGame}
+            onVenueFilterChange={setScheduleVenue}
+            onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}
           />
         )}
@@ -356,6 +490,7 @@ export default function App() {
       {activeGame && (
         <GamecastModal
           game={activeGame}
+          shareUrl={routeMeta.canonicalUrl}
           onClose={() => setActiveGame(null)}
           onSelectTeam={handleSelectTeam}
         />
@@ -367,9 +502,10 @@ export default function App() {
           team={activeArticle.teamId ? SD_TEAMS.find((t) => t.id === activeArticle.teamId) : undefined}
           related={relatedArticles}
           teams={SD_TEAMS}
+          shareUrl={routeMeta.canonicalUrl}
           isSaved={savedIds.includes(activeArticle.id)}
           onToggleSave={handleToggleSave}
-          onSelectArticle={setActiveArticle}
+          onSelectArticle={handleSelectArticle}
           onSelectTeam={handleSelectTeam}
           onClose={() => setActiveArticle(null)}
         />
@@ -382,8 +518,8 @@ export default function App() {
           games={SD_GAMES}
           venues={SD_VENUES}
           onSelectTeam={handleSelectTeam}
-          onSelectArticle={setActiveArticle}
-          onSelectGame={setActiveGame}
+          onSelectArticle={handleSelectArticle}
+          onSelectGame={handleSelectGame}
           onSelectVenue={handleSelectVenue}
           onClose={() => setSearchOpen(false)}
         />
@@ -398,7 +534,7 @@ export default function App() {
           onToggleFollow={handleToggleFollow}
           onToggleSave={handleToggleSave}
           onSelectTeam={handleSelectTeam}
-          onSelectArticle={setActiveArticle}
+          onSelectArticle={handleSelectArticle}
           onClose={() => setMyTeamsOpen(false)}
         />
       )}

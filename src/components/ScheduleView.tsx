@@ -8,6 +8,7 @@ interface ScheduleViewProps {
   teams: Team[];
   venues: Venue[];
   initialVenueFilter?: string;
+  onVenueFilterChange?: (venueName: string) => void;
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
 }
@@ -17,6 +18,7 @@ export function ScheduleView({
   teams,
   venues,
   initialVenueFilter = 'ALL',
+  onVenueFilterChange,
   onSelectGame,
   onSelectTeam,
 }: ScheduleViewProps) {
@@ -51,7 +53,10 @@ export function ScheduleView({
             <span className="text-[11px] font-semibold text-[#595c60]">Venue</span>
             <select
               value={venueName}
-              onChange={(e) => setVenueName(e.target.value)}
+              onChange={(e) => {
+                setVenueName(e.target.value);
+                onVenueFilterChange?.(e.target.value);
+              }}
               className="mt-1 w-full rounded-md border border-[#dcdee0] bg-white px-3 py-2 text-xs font-medium text-[#151617] focus:outline-none focus:ring-2 focus:ring-[#663333]/30"
             >
               <option value="ALL">All San Diego Football Venues</option>
