@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
-import type { Game, Team, TeamId, Venue } from '../types';
-import { filterGames, getSanDiegoOutcome } from '../utils/sportsLogic';
+import type { Game, ScoreSectionFilter, Team, TeamId, Venue } from '../types';
+import {
+  SCORE_SECTION_OPTIONS,
+  filterGames,
+  getLeagueBadgeLabel,
+  getSanDiegoOutcome,
+  matchesScoreSection,
+} from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
 interface ScheduleViewProps {
@@ -24,6 +30,7 @@ export function ScheduleView({
 }: ScheduleViewProps) {
   const [venueName, setVenueName] = useState<string>(initialVenueFilter);
   const [teamId, setTeamId] = useState<TeamId | 'ALL'>('ALL');
+  const [leagueFilter, setLeagueFilter] = useState<ScoreSectionFilter>('ALL');
   const [statusFilter, setStatusFilter] = useState<'all' | Game['status']>('all');
 
   useEffect(() => {
@@ -34,21 +41,37 @@ export function ScheduleView({
     venueName,
     teamId,
     status: statusFilter,
-  }).sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+  })
+    .filter((g) => matchesScoreSection(g, leagueFilter))
+    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
 
   return (
     <div className="space-y-5">
       <div className="espn-card p-5 space-y-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-[#151617]">
-            San Diego Football Schedule & Venues
+            Football Schedule, Results &amp; Venues
           </h1>
           <p className="text-sm text-[#595c60] mt-1">
-            Filter bowl games and 2026 results across Snapdragon Stadium, Torero Stadium, Frontwave Arena, Wilson Stadium, and San Diego County JuCo football fields.
+            Filter San Diego County bowl games and 2026 results alongside national NCAA FBS, NCAA FCS, and NFL matchups.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#e9eaec]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-[#e9eaec]">
+          <label className="block">
+            <span className="text-[11px] font-semibold text-[#595c60]">Section / League</span>
+            <select
+              value={leagueFilter}
+              onChange={(e) => setLeagueFilter(e.target.value as ScoreSectionFilter)}
+              className="mt-1 w-full rounded-md border border-[#dcdee0] bg-white px-3 py-2 text-xs font-medium text-[#151617] focus:outline-none focus:ring-2 focus:ring-[#663333]/30"
+            >
+              {SCORE_SECTION_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.id === 'ALL' ? 'All Scores (San Diego & National)' : opt.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="block">
             <span className="text-[11px] font-semibold text-[#595c60]">Venue</span>
             <select
@@ -107,9 +130,11 @@ export function ScheduleView({
             <button
               type="button"
               onClick={() => {
+                setLeagueFilter('ALL');
                 setVenueName('ALL');
                 setTeamId('ALL');
                 setStatusFilter('all');
+                onVenueFilterChange?.('ALL');
               }}
               className="mt-3 px-4 py-2 bg-[#663333] text-white text-xs font-semibold rounded-md cursor-pointer"
             >
@@ -149,8 +174,8 @@ export function ScheduleView({
                           {game.status === 'live' ? `LIVE · ${game.statusText}` : game.timeLabel}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs font-semibold text-[#595c60]">
-                        {game.league}
+                      <td className="px-4 py-3 text-xs font-semibold text-[#595c60] whitespace-nowrap">
+                        {getLeagueBadgeLabel(game, true)}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
@@ -159,12 +184,14 @@ export function ScheduleView({
                               teamId={game.away.teamId}
                               code={game.away.code}
                               color={game.away.color}
+                              logoUrl={game.away.logoUrl}
                               size="xs"
                             />
                             <TeamLogo
                               teamId={game.home.teamId}
                               code={game.home.code}
                               color={game.home.color}
+                              logoUrl={game.home.logoUrl}
                               size="xs"
                             />
                           </div>

@@ -13,10 +13,22 @@ export type SportCategory = 'all' | 'college' | 'pro' | 'juco' | 'prep';
 export type LeagueId =
   | 'ALL'
   | 'NCAAF'
+  | 'FCS'
+  | 'NFL'
   | 'IFL'
   | 'WNFC'
   | 'JUCO'
   | 'CIFSDS';
+
+export type ScoreSectionFilter =
+  | 'ALL'
+  | 'SAN_DIEGO'
+  | 'PREP'
+  | 'NFL'
+  | 'NCAA'
+  | 'IFL'
+  | 'WNFC'
+  | 'JUCO';
 
 export type NavTab = 'home' | 'scores' | 'teams' | 'standings' | 'schedule';
 
@@ -84,6 +96,7 @@ export interface GameParticipant {
   record: string;
   score: number | null;
   color: string;
+  logoUrl?: string;
   isSanDiego?: boolean;
   teamId?: TeamId;
   lineScores?: (string | number)[];
@@ -109,6 +122,7 @@ export interface Game {
   sanDiegoTeamId?: TeamId;
   eventName?: string;
   isSanDiegoEvent?: boolean;
+  isNational?: boolean;
   league: Exclude<LeagueId, 'ALL'>;
   categories: Exclude<SportCategory, 'all'>[];
   status: GameStatus;

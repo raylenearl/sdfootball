@@ -6,16 +6,28 @@ interface TeamLogoProps {
   teamId?: TeamId;
   code: string;
   color: string;
+  logoUrl?: string;
   accentColor?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 }
 
 const SIZE_CLASSES: Record<NonNullable<TeamLogoProps['size']>, string> = {
-  xs: 'w-5 h-5 text-[8px]',
-  sm: 'w-7 h-7 text-[9px]',
-  md: 'w-9 h-9 text-[11px]',
-  lg: 'w-12 h-12 text-xs',
-  xl: 'w-16 h-16 text-sm',
+  xs: 'w-5 h-5',
+  sm: 'w-7 h-7',
+  md: 'w-9 h-9',
+  lg: 'w-12 h-12',
+  xl: 'w-16 h-16',
+};
+
+const MONOGRAM_TEXT_CLASSES: Record<
+  NonNullable<TeamLogoProps['size']>,
+  { short: string; three: string; four: string }
+> = {
+  xs: { short: 'text-[8.5px]', three: 'text-[7.5px]', four: 'text-[6.5px]' },
+  sm: { short: 'text-[10.5px]', three: 'text-[9.5px]', four: 'text-[8px]' },
+  md: { short: 'text-[13px]', three: 'text-[11.5px]', four: 'text-[9.5px]' },
+  lg: { short: 'text-[16px]', three: 'text-[13.5px]', four: 'text-[11.5px]' },
+  xl: { short: 'text-[20px]', three: 'text-[17px]', four: 'text-[14.5px]' },
 };
 
 const LOGO_PAD_CLASSES: Record<NonNullable<TeamLogoProps['size']>, string> = {
@@ -30,13 +42,21 @@ export function TeamLogo({
   teamId,
   code,
   color,
+  logoUrl,
   accentColor = '#ffffff',
   size = 'sm',
 }: TeamLogoProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const display = code.length > 4 ? code.slice(0, 3) : code;
   const sizeCls = SIZE_CLASSES[size];
+  const textScale =
+    display.length >= 4
+      ? MONOGRAM_TEXT_CLASSES[size].four
+      : display.length === 3
+        ? MONOGRAM_TEXT_CLASSES[size].three
+        : MONOGRAM_TEXT_CLASSES[size].short;
   const logoSrc =
+    logoUrl ??
     (teamId ? TEAM_LOGO_PATHS[teamId] : undefined) ??
     TEAM_CODE_LOGO_PATHS[code];
 
@@ -82,7 +102,7 @@ export function TeamLogo({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center rounded-md shrink-0 overflow-hidden select-none font-display font-extrabold tracking-tight ${sizeCls}`}
+      className={`relative inline-flex items-center justify-center rounded-md shrink-0 overflow-hidden select-none font-display font-extrabold ${sizeCls}`}
       style={{
         backgroundColor: color,
         color: '#ffffff',
@@ -98,7 +118,10 @@ export function TeamLogo({
         <path d="M0 29L36 22V36H0V29Z" fill={stripe} fillOpacity="0.28" />
         <path d="M0 32L36 27V36H0V32Z" fill={stripe} fillOpacity="0.65" />
       </svg>
-      <span className="relative z-10 leading-none tracking-tighter drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
+      <span
+        className={`relative z-10 px-[1px] leading-none tracking-normal text-center ${textScale}`}
+        style={{ textShadow: '0 1px 1px rgba(0,0,0,0.35)' }}
+      >
         {display}
       </span>
     </span>

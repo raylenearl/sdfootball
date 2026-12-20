@@ -1,25 +1,20 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { Game, LeagueId } from '../types';
-import { formatScoreboardOrder } from '../utils/sportsLogic';
+import type { Game, ScoreSectionFilter } from '../types';
+import {
+  SCORE_SECTION_OPTIONS,
+  formatScoreboardOrder,
+  getLeagueBadgeLabel,
+} from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
 interface ScoreboardStripProps {
   games: Game[];
-  leagueFilter: LeagueId;
-  onLeagueFilterChange: (league: LeagueId) => void;
+  leagueFilter: ScoreSectionFilter;
+  onLeagueFilterChange: (league: ScoreSectionFilter) => void;
   onSelectGame: (game: Game) => void;
   onOpenScores: () => void;
 }
-
-const LEAGUE_OPTIONS: { value: LeagueId; label: string }[] = [
-  { value: 'ALL', label: 'Football in San Diego' },
-  { value: 'NCAAF', label: 'NCAA FB & Bowls' },
-  { value: 'CIFSDS', label: 'CIF Prep Bowls' },
-  { value: 'IFL', label: 'IFL · Strike Force' },
-  { value: 'WNFC', label: 'WNFC · Rebellion' },
-  { value: 'JUCO', label: '3C2A · San Diego JuCo FB' },
-];
 
 export function ScoreboardStrip({
   games,
@@ -32,7 +27,7 @@ export function ScoreboardStrip({
   const allOrdered = formatScoreboardOrder(games);
   const liveGames = allOrdered.filter((g) => g.status === 'live');
   const upcomingGames = allOrdered.filter((g) => g.status === 'upcoming');
-  const recentFinals = allOrdered.filter((g) => g.status === 'final').slice(0, 20);
+  const recentFinals = allOrdered.filter((g) => g.status === 'final').slice(0, 30);
   const ordered = [...liveGames, ...upcomingGames, ...recentFinals];
 
   const scrollBy = (dir: number) => {
@@ -52,11 +47,11 @@ export function ScoreboardStrip({
           <select
             id="sd-league-select"
             value={leagueFilter}
-            onChange={(e) => onLeagueFilterChange(e.target.value as LeagueId)}
+            onChange={(e) => onLeagueFilterChange(e.target.value as ScoreSectionFilter)}
             className="text-xs font-semibold text-[#151617] bg-white border border-[#dcdee0] rounded px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#663333]/30 cursor-pointer"
           >
-            {LEAGUE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
+            {SCORE_SECTION_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
                 {opt.label}
               </option>
             ))}
@@ -85,12 +80,12 @@ export function ScoreboardStrip({
         >
           {ordered.length === 0 ? (
             <div className="flex items-center justify-center px-6 text-xs text-[#595c60] w-full">
-              No San Diego football games match this league filter right now.
+              No football games match this league filter right now.
             </div>
           ) : (
             ordered.map((game) => {
               const isLive = game.status === 'live';
-              const leagueShort = game.league;
+              const leagueShort = getLeagueBadgeLabel(game, true);
               const awayWon =
                 game.status === 'final' &&
                 game.away.score !== null &&
@@ -128,6 +123,7 @@ export function ScoreboardStrip({
                           teamId={game.away.teamId}
                           code={game.away.code}
                           color={game.away.color}
+                          logoUrl={game.away.logoUrl}
                           size="xs"
                         />
                         <span
@@ -149,6 +145,7 @@ export function ScoreboardStrip({
                           teamId={game.home.teamId}
                           code={game.home.code}
                           color={game.home.color}
+                          logoUrl={game.home.logoUrl}
                           size="xs"
                         />
                         <span

@@ -3,6 +3,7 @@ import type {
   Game,
   LeagueId,
   Player,
+  ScoreSectionFilter,
   SearchResult,
   SportCategory,
   StandingsGroup,
@@ -10,6 +11,58 @@ import type {
   TeamId,
   Venue,
 } from '../types';
+
+export const SCORE_SECTION_OPTIONS: { id: ScoreSectionFilter; label: string }[] = [
+  { id: 'ALL', label: 'All Scores' },
+  { id: 'SAN_DIEGO', label: 'Football in San Diego' },
+  { id: 'PREP', label: 'Prep' },
+  { id: 'NFL', label: 'NFL' },
+  { id: 'NCAA', label: 'NCAA' },
+  { id: 'IFL', label: 'IFL' },
+  { id: 'WNFC', label: 'WNFC' },
+  { id: 'JUCO', label: 'JuCo' },
+];
+
+export function matchesScoreSection(game: Game, section: ScoreSectionFilter): boolean {
+  switch (section) {
+    case 'ALL':
+      return true;
+    case 'SAN_DIEGO':
+      return isSanDiegoGame(game);
+    case 'PREP':
+      return game.league === 'CIFSDS';
+    case 'NFL':
+      return game.league === 'NFL';
+    case 'NCAA':
+      return game.league === 'NCAAF' || game.league === 'FCS';
+    case 'IFL':
+      return game.league === 'IFL';
+    case 'WNFC':
+      return game.league === 'WNFC';
+    case 'JUCO':
+      return game.league === 'JUCO';
+  }
+}
+
+export function getLeagueBadgeLabel(game: Game, compact = false): string {
+  switch (game.league) {
+    case 'CIFSDS':
+      return 'Prep';
+    case 'NFL':
+      return 'NFL';
+    case 'NCAAF':
+      if (compact) return game.isNational ? 'NCAA FBS' : 'NCAA';
+      return game.isNational ? 'NCAA FBS' : 'NCAA · San Diego';
+    case 'FCS':
+      return 'NCAA FCS';
+    case 'IFL':
+      return 'IFL';
+    case 'WNFC':
+      return 'WNFC';
+    case 'JUCO':
+      return 'JuCo';
+  }
+}
 
 export function filterTeamsByCategory(teams: Team[], category: SportCategory): Team[] {
   if (category === 'all') return teams;
@@ -25,6 +78,7 @@ export function filterGames(
     venueName?: string | 'ALL';
     location?: 'all' | 'home' | 'away';
     status?: Game['status'] | 'all';
+    scope?: 'all' | 'san-diego' | 'national';
   }
 ): Game[] {
   const {
@@ -34,11 +88,14 @@ export function filterGames(
     venueName = 'ALL',
     location = 'all',
     status = 'all',
+    scope = 'all',
   } = options;
 
   return games.filter((game) => {
     if (league !== 'ALL' && game.league !== league) return false;
     if (category !== 'all' && !game.categories.includes(category)) return false;
+    if (scope === 'san-diego' && game.isNational) return false;
+    if (scope === 'national' && !game.isNational) return false;
     if (
       teamId !== 'ALL' &&
       game.sanDiegoTeamId !== teamId &&

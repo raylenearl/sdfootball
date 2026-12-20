@@ -7,11 +7,12 @@ import {
   SD_TEAMS,
   SD_VENUES,
 } from './data/sdSportsData';
+import { NATIONAL_GAMES } from './data/nationalGamesData';
 import type {
   Article,
   Game,
-  LeagueId,
   NavTab,
+  ScoreSectionFilter,
   SportCategory,
   TeamId,
   TeamSubTab,
@@ -23,8 +24,8 @@ import {
 } from './utils/routes';
 import {
   filterArticles,
-  filterGames,
   getRelatedArticles,
+  matchesScoreSection,
   safeReadStorage,
   safeWriteStorage,
   toggleIdInList,
@@ -51,10 +52,12 @@ const SAVED_STORAGE_KEY = 'sdfn-saved-articles-v1';
 const VALID_TEAM_IDS = new Set<TeamId>(SD_TEAMS.map((t) => t.id));
 const VALID_ARTICLE_IDS = new Set<string>(SD_ARTICLES.map((a) => a.id));
 
+const ALL_GAMES: Game[] = [...SD_GAMES, ...NATIONAL_GAMES];
+
 const ROUTE_LOOKUP = {
   teams: SD_TEAMS,
   articles: SD_ARTICLES,
-  games: SD_GAMES,
+  games: ALL_GAMES,
   venues: SD_VENUES,
 };
 
@@ -76,7 +79,7 @@ export default function App() {
   const [selectedTeamId, setSelectedTeamId] = useState<TeamId | null>(initialRoute.teamId);
   const [teamSubTab, setTeamSubTab] = useState<TeamSubTab>(initialRoute.teamSubTab);
   const [homeCategory, setHomeCategory] = useState<SportCategory>('all');
-  const [scoreboardLeague, setScoreboardLeague] = useState<LeagueId>('ALL');
+  const [scoreboardLeague, setScoreboardLeague] = useState<ScoreSectionFilter>('ALL');
   const [scheduleVenue, setScheduleVenue] = useState<string>(() => {
     if (!initialRoute.venueId) return 'ALL';
     return SD_VENUES.find((v) => v.id === initialRoute.venueId)?.name ?? 'ALL';
@@ -97,7 +100,7 @@ export default function App() {
 
   const [activeGame, setActiveGame] = useState<Game | null>(() =>
     initialRoute.gameId
-      ? SD_GAMES.find((g) => g.id === initialRoute.gameId) ?? null
+      ? ALL_GAMES.find((g) => g.id === initialRoute.gameId) ?? null
       : null
   );
   const [activeArticle, setActiveArticle] = useState<Article | null>(() =>
@@ -128,7 +131,7 @@ export default function App() {
   }, []);
 
   const scoreboardGames = useMemo(
-    () => filterGames(SD_GAMES, { league: scoreboardLeague }),
+    () => ALL_GAMES.filter((g) => matchesScoreSection(g, scoreboardLeague)),
     [scoreboardLeague]
   );
 
@@ -205,7 +208,7 @@ export default function App() {
         next.articleId ? SD_ARTICLES.find((a) => a.id === next.articleId) ?? null : null
       );
       setActiveGame(
-        next.gameId ? SD_GAMES.find((g) => g.id === next.gameId) ?? null : null
+        next.gameId ? ALL_GAMES.find((g) => g.id === next.gameId) ?? null : null
       );
     };
     window.addEventListener('popstate', onPopState);
@@ -368,7 +371,7 @@ export default function App() {
           </div>
         ) : activeTab === 'scores' ? (
           <ScoresView
-            games={SD_GAMES}
+            games={ALL_GAMES}
             teams={SD_TEAMS}
             onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}
@@ -387,7 +390,7 @@ export default function App() {
           />
         ) : (
           <ScheduleView
-            games={SD_GAMES}
+            games={ALL_GAMES}
             teams={SD_TEAMS}
             venues={SD_VENUES}
             initialVenueFilter={scheduleVenue}
@@ -515,7 +518,7 @@ export default function App() {
         <SearchModal
           teams={SD_TEAMS}
           articles={SD_ARTICLES}
-          games={SD_GAMES}
+          games={ALL_GAMES}
           venues={SD_VENUES}
           onSelectTeam={handleSelectTeam}
           onSelectArticle={handleSelectArticle}

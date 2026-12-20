@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
+import { getLeagueBadgeLabel } from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 import { CopyLinkButton } from './CopyLinkButton';
 
@@ -44,7 +45,9 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                   : `${game.statusText} · ${game.dateLabel}`}
             </span>
             <span className="text-white/50">·</span>
-            <span className="text-white/80">{game.league}</span>
+            <span className="text-white/80">
+              {getLeagueBadgeLabel(game)}
+            </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {shareUrl && <CopyLinkButton url={shareUrl} label="Copy Link" variant="dark" />}
@@ -66,6 +69,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                 teamId={game.away.teamId}
                 code={game.away.code}
                 color={game.away.color}
+                logoUrl={game.away.logoUrl}
                 size="lg"
               />
               {game.away.teamId ? (
@@ -107,6 +111,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                 teamId={game.home.teamId}
                 code={game.home.code}
                 color={game.home.color}
+                logoUrl={game.home.logoUrl}
                 size="lg"
               />
               {game.home.teamId ? (
@@ -175,7 +180,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
             <div className="text-[11px] font-semibold text-[#595c60]">
               {game.status === 'upcoming'
                 ? 'Player to Watch'
-                : game.isSanDiegoEvent
+                : game.isSanDiegoEvent || game.isNational
                   ? 'Top Performer'
                   : 'Top San Diego Performer'}
             </div>

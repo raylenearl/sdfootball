@@ -11,18 +11,23 @@ import {
   SD_VENUES,
   TEAM_CODE_LOGO_PATHS,
 } from '../data/sdSportsData';
+import { NATIONAL_GAMES } from '../data/nationalGamesData';
 import { SDFN_ARCHIVES_URL, SDFN_SOCIALS } from '../components/SocialLinks';
+import { getGamePath, parseAppRoute } from './routes';
 import type { Game } from '../types';
 import {
+  SCORE_SECTION_OPTIONS,
   filterArticles,
   filterGames,
   filterTeamsByCategory,
   formatScoreboardOrder,
+  getLeagueBadgeLabel,
   getRelatedArticles,
   getSanDiegoOutcome,
   getStandingsHighlight,
   groupGamesByStatus,
   isSanDiegoGame,
+  matchesScoreSection,
   searchSanDiegoSports,
   toggleIdInList,
 } from './sportsLogic';
@@ -358,3 +363,82 @@ test('every game and standings team code maps to a verified local logo file incl
     assert.ok(stats.size > 300, `Expected non-empty logo file for ${code}, got ${stats.size} bytes`);
   }
 });
+
+test('national games cover NCAA FBS, NCAA FCS, and NFL without colliding with San Diego County records', () => {
+  const localIds = new Set(SD_GAMES.map((g) => g.id));
+  const combined = [...SD_GAMES, ...NATIONAL_GAMES];
+  const seen = new Set<string>();
+
+  for (const game of NATIONAL_GAMES) {
+    assert.equal(game.isNational, true);
+    assert.equal(isSanDiegoGame(game), false);
+    assert.equal(localIds.has(game.id), false, `National game ID collides with local game: ${game.id}`);
+    assert.equal(seen.has(game.id), false, `Duplicate national game ID: ${game.id}`);
+    seen.add(game.id);
+
+    const path = getGamePath(game.id);
+    const parsed = parseAppRoute(path, {
+      teams: SD_TEAMS,
+      articles: SD_ARTICLES,
+      games: combined,
+      venues: SD_VENUES,
+    });
+    assert.equal(parsed.gameId, game.id);
+  }
+
+  const nfl = filterGames(combined, { league: 'NFL' });
+  const fcs = filterGames(combined, { league: 'FCS' });
+  const nationalFbs = filterGames(combined, { league: 'NCAAF', scope: 'national' });
+  assert.ok(nfl.length >= 6, `Expected NFL games, got ${nfl.length}`);
+  assert.ok(fcs.length >= 3, `Expected FCS games, got ${fcs.length}`);
+  assert.ok(nationalFbs.length >= 6, `Expected national FBS games, got ${nationalFbs.length}`);
+
+  const localOnly = filterGames(combined, { scope: 'san-diego' });
+  assert.equal(localOnly.length, SD_GAMES.length);
+});
+
+test('every national game participant resolves to a verified official local logo file without TEX or CIN collisions', () => {
+  for (const game of NATIONAL_GAMES) {
+    for (const p of [game.away, game.home]) {
+      const logoUrl = p.logoUrl ?? TEAM_CODE_LOGO_PATHS[p.code];
+      assert.ok(logoUrl, `Missing official logo for ${p.name} (${p.code}) in ${game.id}`);
+      const diskPath = path.join(process.cwd(), 'public', logoUrl.replace(/^\//, ''));
+      assert.ok(fs.existsSync(diskPath), `Logo file missing on disk for ${p.name}: ${diskPath}`);
+      const buf = fs.readFileSync(diskPath);
+      assert.ok(buf.length > 1000, `Logo file unexpectedly small for ${p.name}: ${buf.length} bytes`);
+      assert.deepEqual([buf[0], buf[1], buf[2], buf[3]], [0x89, 0x50, 0x4e, 0x47], `Expected PNG for ${p.name}`);
+    }
+  }
+
+  const texasCfp = NATIONAL_GAMES.find((g) => g.id === 'g-nat-cfp-bsu-texas-2026')!;
+  const texasRose = NATIONAL_GAMES.find((g) => g.id === 'g-nat-rose-bowl-2027')!;
+  assert.equal(texasCfp.home.logoUrl, '/assets/logos/ncaa_utex.png');
+  assert.equal(texasRose.away.logoUrl, '/assets/logos/ncaa_utex.png');
+  assert.equal(TEAM_CODE_LOGO_PATHS.TEX, '/assets/logos/tex.png');
+
+  const bearcats = NATIONAL_GAMES.find((g) => g.id === 'g-nat-gasparilla-bowl-2026')!;
+  assert.equal(bearcats.away.logoUrl, '/assets/logos/ncaa_cinc.png');
+  assert.equal(TEAM_CODE_LOGO_PATHS.CIN, '/assets/logos/nfl_cin.png');
+});
+
+test('score sections include Football in San Diego, Prep, NFL, NCAA, IFL, WNFC, and JuCo', () => {
+  const combined = [...SD_GAMES, ...NATIONAL_GAMES];
+  assert.deepEqual(
+    SCORE_SECTION_OPTIONS.map((o) => o.label),
+    ['All Scores', 'Football in San Diego', 'Prep', 'NFL', 'NCAA', 'IFL', 'WNFC', 'JuCo']
+  );
+
+  assert.equal(combined.filter((g) => matchesScoreSection(g, 'SAN_DIEGO')).length, SD_GAMES.length);
+  assert.equal(combined.filter((g) => matchesScoreSection(g, 'PREP')).length, 2);
+  assert.equal(combined.filter((g) => matchesScoreSection(g, 'NFL')).length, 64);
+  assert.ok(combined.filter((g) => matchesScoreSection(g, 'NCAA')).length >= 44);
+  assert.equal(combined.filter((g) => matchesScoreSection(g, 'IFL')).length, 18);
+  assert.equal(combined.filter((g) => matchesScoreSection(g, 'WNFC')).length, 9);
+  assert.ok(combined.filter((g) => matchesScoreSection(g, 'JUCO')).length >= 30);
+
+  const saints = SD_GAMES.find((g) => g.id === 'g-st-augustine-cif-state-2026')!;
+  assert.equal(getLeagueBadgeLabel(saints, true), 'Prep');
+  assert.equal(getLeagueBadgeLabel(NATIONAL_GAMES.find((g) => g.league === 'NFL')!, true), 'NFL');
+  assert.equal(getLeagueBadgeLabel(NATIONAL_GAMES.find((g) => g.league === 'FCS')!, true), 'NCAA FCS');
+});
+
