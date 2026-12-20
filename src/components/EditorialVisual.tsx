@@ -101,7 +101,7 @@ const GRAPHIC_META: Record<
     accent: '#facc15',
     label: 'CIF STATE BOWLS · DEC 2026',
     bigStat: '36-28 TITLE',
-    statLabel: 'St. Augustine Wins D3-A State Crown · Cathedral Catholic Reaches D1-AA Final',
+    statLabel: 'Polamalu 278 Yds, 3 TD · CIF-SDS Record: 3,388 Yds, 52 TD · CCHS D1-AA Final',
     venue: 'CIF State Championships',
   },
   'sdfn-rebellion-2027': {

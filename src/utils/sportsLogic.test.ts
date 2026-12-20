@@ -172,7 +172,12 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   assert.equal(prepStories.length, 3);
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-dl-2026'));
-  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-cif-state-dec-2026'));
+  const cifStateStory = prepStories.find((a) => a.id === 'a-sdfn-cif-state-dec-2026');
+  assert.ok(cifStateStory);
+  const fullBody = cifStateStory.body.join(' ');
+  assert.ok(fullBody.includes('Paisios Polamalu') && fullBody.includes('278') && fullBody.includes('3,388') && fullBody.includes('52'));
+  const saintsGame = SD_GAMES.find((g) => g.id === 'g-st-augustine-cif-state-2026');
+  assert.equal(saintsGame?.topPerformer?.name, 'Paisios Polamalu');
 
   const rebellion2027 = SD_ARTICLES.find((a) => a.id === 'a-sdfn-rebellion-2027-schedule');
   assert.ok(rebellion2027);
