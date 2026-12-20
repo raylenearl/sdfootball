@@ -20,6 +20,7 @@ import {
   filterArticles,
   filterGames,
   filterTeamsByCategory,
+  filterUpcomingBowlGames,
   formatScoreboardOrder,
   getLeagueBadgeLabel,
   getRelatedArticles,
@@ -475,4 +476,20 @@ test('orderScoreTickerGames keeps completed games immediately after live games a
   );
 });
 
-
+test('filterUpcomingBowlGames includes Poinsettia, Hawaii, and Holiday Bowls and excludes high school all-star games', () => {
+  const bowls = filterUpcomingBowlGames(SD_GAMES);
+  assert.deepEqual(
+    bowls.map((g) => g.id),
+    ['g-poinsettia-bowl-2026', 'g-sdsu-fb-bowl', 'g-holiday-bowl-2026']
+  );
+  assert.equal(
+    bowls.some((g) => g.id === 'g-sdfnl-all-star-2026'),
+    false,
+    'High school SDFNL All-Star Game must not appear in Upcoming Bowl Slate'
+  );
+  const sanDiegoHostedBowls = bowls.filter((g) => g.isSanDiegoEvent);
+  assert.deepEqual(
+    sanDiegoHostedBowls.map((g) => g.id),
+    ['g-poinsettia-bowl-2026', 'g-holiday-bowl-2026']
+  );
+});

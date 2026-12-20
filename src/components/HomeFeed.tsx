@@ -1,5 +1,6 @@
 import { Bookmark } from 'lucide-react';
 import type { Article, Game, SportCategory, Team, TeamId } from '../types';
+import { filterUpcomingBowlGames } from '../utils/sportsLogic';
 import { EditorialVisual } from './EditorialVisual';
 
 interface HomeFeedProps {
@@ -40,6 +41,7 @@ export function HomeFeed({
   const leadArticle = articles[0];
   const secondaryArticles = articles.slice(1, 3);
   const feedArticles = articles.slice(3);
+  const upcomingBowlGames = filterUpcomingBowlGames(upcomingGames);
 
   const findTeam = (id?: TeamId) => (id ? teams.find((t) => t.id === id) : undefined);
 
@@ -94,13 +96,13 @@ export function HomeFeed({
             ))}
           </div>
         </div>
-      ) : upcomingGames.length > 0 && category === 'all' ? (
+      ) : upcomingBowlGames.length > 0 && category === 'all' ? (
         <div className="bg-white border border-[#dcdee0] rounded-[10px] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 text-xs font-bold text-[#663333] shrink-0">
             <span>UPCOMING BOWL SLATE</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-            {upcomingGames.slice(0, 3).map((game) => (
+            {upcomingBowlGames.slice(0, 3).map((game) => (
               <button
                 key={game.id}
                 type="button"

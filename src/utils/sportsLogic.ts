@@ -274,6 +274,19 @@ export function orderScoreTickerGames(games: Game[], maxFinals = 30): Game[] {
   return [...liveGames, ...recentFinals, ...upcomingGames];
 }
 
+export function isCollegeBowlGame(game: Game): boolean {
+  return (
+    (game.league === 'NCAAF' || game.league === 'FCS') &&
+    /\bbowl\b/i.test(game.eventName ?? '')
+  );
+}
+
+export function filterUpcomingBowlGames(games: Game[]): Game[] {
+  return games
+    .filter((game) => game.status === 'upcoming' && isCollegeBowlGame(game))
+    .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+}
+
 export function getRelatedArticles(articles: Article[], current: Article, limit = 3): Article[] {
   const sameTeam = current.teamId
     ? articles.filter((a) => a.id !== current.id && a.teamId === current.teamId)
