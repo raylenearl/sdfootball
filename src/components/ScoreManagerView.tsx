@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   Check,
+  Lock,
   LogIn,
   LogOut,
   Plus,
@@ -12,7 +13,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { Game, GameStatus, LeagueId, ScoreSectionFilter } from '../types';
-import { BOOTSTRAPPED_ADMIN_EMAIL } from '../lib/firebase';
 import {
   SCORE_SECTION_OPTIONS,
   getLeagueBadgeLabel,
@@ -38,6 +38,7 @@ interface ScoreManagerViewProps {
   user: User | null;
   isAdmin: boolean;
   authReady: boolean;
+  authAccessError: string | null;
   onSignIn: () => Promise<void>;
   onSignOut: () => Promise<void>;
   overrides: Record<string, ScoreOverrideDoc>;
@@ -460,6 +461,7 @@ export function ScoreManagerView({
   user,
   isAdmin,
   authReady,
+  authAccessError,
   onSignIn,
   onSignOut,
   overrides,
@@ -624,32 +626,70 @@ export function ScoreManagerView({
     }
   };
 
+  if (!authReady) {
+    return (
+      <div className="max-w-md mx-auto my-10">
+        <div className="espn-card p-8 text-center text-sm text-[#595c60]">
+          Checking admin access...
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    const displayedAuthError = authError ?? authAccessError;
+    return (
+      <div className="max-w-md mx-auto my-10">
+        <div className="espn-card p-8 text-center space-y-5">
+          <div className="w-12 h-12 rounded-full bg-[#f2f3f5] text-[#663333] mx-auto flex items-center justify-center">
+            <Lock className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div className="space-y-1.5">
+            <h1 className="text-3xl font-bold tracking-tight text-[#151617]">
+              Admin
+            </h1>
+            <p className="text-sm text-[#595c60]">
+              Sign in with the authorized administrator account to update scores and manage games.
+            </p>
+          </div>
+
+          {displayedAuthError && (
+            <div className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2 text-left">
+              {displayedAuthError}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={handleSignInClick}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#663333] hover:bg-[#4f2525] text-white text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <LogIn className="w-4 h-4" />
+            Sign in with Google
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <div className="espn-card p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-[#151617]">
-              Score Manager
+              Admin
             </h1>
             <p className="text-sm text-[#595c60] mt-1">
-              Auto-sync live NFL &amp; NCAA (FBS/FCS) scores directly, or sign in to edit any score and add new games for all visitors.
+              Auto-sync live NFL &amp; NCAA (FBS/FCS) scores, edit any score, and add new games for all visitors.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {!authReady ? (
-              <span className="text-xs text-[#767a80]">Checking sign-in...</span>
-            ) : user ? (
+            {user && (
               <>
-                <span
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold ${
-                    isAdmin
-                      ? 'bg-[#663333] text-white'
-                      : 'bg-[#f2f3f5] text-[#45484c]'
-                  }`}
-                >
-                  {isAdmin ? `Admin · ${user.email}` : `Read-only · ${user.email}`}
+                <span className="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#663333] text-white">
+                  Admin · {user.email}
                 </span>
                 <button
                   type="button"
@@ -660,30 +700,9 @@ export function ScoreManagerView({
                   Sign Out
                 </button>
               </>
-            ) : (
-              <button
-                type="button"
-                onClick={handleSignInClick}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#663333] hover:bg-[#4f2525] text-white text-xs font-semibold cursor-pointer"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                Sign in with Google
-              </button>
             )}
           </div>
         </div>
-
-        {authError && (
-          <div className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
-            {authError}
-          </div>
-        )}
-
-        {!isAdmin && authReady && (
-          <div className="text-xs text-[#595c60] bg-[#fafafa] border border-[#e9eaec] rounded-md px-3 py-2">
-            Sign in with <strong>{BOOTSTRAPPED_ADMIN_EMAIL}</strong> to edit scores, add new games, or revert overrides. Manual edits save permanently to Firestore for every visitor.
-          </div>
-        )}
 
         <div className="pt-3 border-t border-[#e9eaec] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5 text-xs text-[#45484c]">

@@ -14,7 +14,6 @@ const NAV_ITEMS: { id: NavTab; label: string }[] = [
   { id: 'teams', label: 'Teams' },
   { id: 'standings', label: 'Standings' },
   { id: 'schedule', label: 'Schedule' },
-  { id: 'manage', label: 'Manage' },
 ];
 
 export function TopNav({ activeTab, onSelectTab, onOpenSearch }: TopNavProps) {

@@ -152,14 +152,19 @@ test('custom games convert cleanly and merge without duplicating base IDs', () =
   assert.equal(merged.length, SD_GAMES.length + 1);
 });
 
-test('/manage route resolves cleanly to Score Manager tab', () => {
-  assert.equal(getTabPath('manage'), '/manage');
-  const parsed = parseAppRoute('/manage', {
+test('/admin route and /manage alias resolve cleanly to Admin tab', () => {
+  assert.equal(getTabPath('admin'), '/admin');
+  const lookup = {
     teams: SD_TEAMS,
     articles: SD_ARTICLES,
     games: [...SD_GAMES, ...NATIONAL_GAMES],
     venues: SD_VENUES,
-  });
-  assert.equal(parsed.tab, 'manage');
-  assert.equal(parsed.kind, 'tab');
+  };
+  const parsedAdmin = parseAppRoute('/admin', lookup);
+  assert.equal(parsedAdmin.tab, 'admin');
+  assert.equal(parsedAdmin.kind, 'tab');
+
+  const parsedLegacy = parseAppRoute('/manage', lookup);
+  assert.equal(parsedLegacy.tab, 'admin');
+  assert.equal(parsedLegacy.kind, 'tab');
 });

@@ -30,7 +30,6 @@ import {
   testConnection,
 } from './lib/firebase';
 import {
-  checkAdminAllowlist,
   subscribeCustomGames,
   subscribeScoreOverrides,
 } from './services/scoreStore';
@@ -129,6 +128,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [authAccessError, setAuthAccessError] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Record<string, ScoreOverrideDoc>>({});
   const [customGames, setCustomGames] = useState<CustomGameDoc[]>([]);
 
@@ -185,18 +185,22 @@ export default function App() {
   useEffect(() => {
     void testConnection();
     const unsubAuth = onAuthStateChanged(auth, async (nextUser) => {
-      setUser(nextUser);
       if (nextUser) {
-        const isBootstrapped =
+        const isOwner =
           Boolean(nextUser.emailVerified) &&
-          nextUser.email === BOOTSTRAPPED_ADMIN_EMAIL;
-        if (isBootstrapped) {
+          nextUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
+        if (isOwner) {
+          setUser(nextUser);
           setIsAdmin(true);
+          setAuthAccessError(null);
         } else {
-          const allowed = await checkAdminAllowlist(nextUser.uid);
-          setIsAdmin(Boolean(nextUser.emailVerified) && allowed);
+          setUser(null);
+          setIsAdmin(false);
+          setAuthAccessError('Access denied. Only the site administrator can log in.');
+          await signOut(auth);
         }
       } else {
+        setUser(null);
         setIsAdmin(false);
       }
       setAuthReady(true);
@@ -410,10 +414,20 @@ export default function App() {
   };
 
   const handleSignIn = async () => {
-    await signInWithPopup(auth, googleProvider);
+    setAuthAccessError(null);
+    const cred = await signInWithPopup(auth, googleProvider);
+    const isOwner =
+      Boolean(cred.user.emailVerified) &&
+      cred.user.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
+    if (!isOwner) {
+      await signOut(auth);
+      setAuthAccessError('Access denied. Only the site administrator can log in.');
+      throw new Error('Access denied. Only the site administrator can log in.');
+    }
   };
 
   const handleSignOut = async () => {
+    setAuthAccessError(null);
     await signOut(auth);
   };
 
@@ -529,7 +543,6 @@ export default function App() {
             teams={SD_TEAMS}
             onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}
-            onOpenManage={() => handleSelectNavTab('manage')}
           />
         ) : activeTab === 'teams' ? (
           <TeamsView
@@ -543,12 +556,13 @@ export default function App() {
             standings={SD_STANDINGS}
             onSelectTeam={handleSelectTeam}
           />
-        ) : activeTab === 'manage' ? (
+        ) : activeTab === 'admin' ? (
           <ScoreManagerView
             games={allGames}
             user={user}
             isAdmin={isAdmin}
             authReady={authReady}
+            authAccessError={authAccessError}
             onSignIn={handleSignIn}
             onSignOut={handleSignOut}
             overrides={overrides}
@@ -626,10 +640,10 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => handleSelectNavTab('manage')}
+                onClick={() => handleSelectNavTab('admin')}
                 className="hover:text-white cursor-pointer"
               >
-                Score Manager
+                Admin
               </button>
               <button
                 type="button"

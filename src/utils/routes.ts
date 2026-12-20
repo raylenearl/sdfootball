@@ -48,7 +48,7 @@ const SLUG_TO_ARTICLE_ID: Record<string, string> = Object.entries(ARTICLE_SLUGS)
   {} as Record<string, string>
 );
 
-const VALID_TABS = new Set<NavTab>(['home', 'scores', 'teams', 'standings', 'schedule', 'manage']);
+const VALID_TABS = new Set<NavTab>(['home', 'scores', 'teams', 'standings', 'schedule', 'admin']);
 const VALID_TEAM_SUBTABS = new Set<TeamSubTab>(['home', 'schedule', 'roster', 'stats', 'news']);
 
 export function getTeamSlug(teamId: TeamId): string {
@@ -135,6 +135,10 @@ export function parseAppRoute(pathname: string, data: RouteLookupData): ParsedRo
   }
 
   const [head, rawSlug, rawSub] = segments;
+
+  if (segments.length === 1 && head === 'manage') {
+    return { ...fallback, kind: 'tab', tab: 'admin' };
+  }
 
   if (segments.length === 1 && VALID_TABS.has(head as NavTab)) {
     return { ...fallback, kind: 'tab', tab: head as NavTab };
@@ -284,9 +288,9 @@ export function getRouteMeta(
       title: 'San Diego Football Schedule & Venues | San Diego Football Network',
       description: 'Upcoming bowl games, 2026 results, and San Diego County football venue schedules.',
     },
-    manage: {
-      title: 'Score Manager | San Diego Football Network',
-      description: 'Live NFL & NCAA auto-sync controls and admin score editor for San Diego Football Network.',
+    admin: {
+      title: 'Admin | San Diego Football Network',
+      description: 'Administrator sign-in and score management for San Diego Football Network.',
     },
   };
 

@@ -15,7 +15,6 @@ interface ScoresViewProps {
   teams: Team[];
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
-  onOpenManage?: () => void;
 }
 
 interface ScoreSectionBlock {
@@ -166,7 +165,6 @@ export function ScoresView({
   teams,
   onSelectGame,
   onSelectTeam,
-  onOpenManage,
 }: ScoresViewProps) {
   const [sectionFilter, setSectionFilter] = useState<ScoreSectionFilter>('ALL');
   const [ncaaDivision, setNcaaDivision] = useState<'ALL' | 'FBS' | 'FCS'>('ALL');
@@ -304,16 +302,6 @@ export function ScoresView({
                 ))}
               </select>
             </label>
-
-            {onOpenManage && (
-              <button
-                type="button"
-                onClick={onOpenManage}
-                className="px-3.5 py-1.5 rounded-md bg-[#663333] hover:bg-[#4f2525] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Manage Scores
-              </button>
-            )}
           </div>
         </div>
 

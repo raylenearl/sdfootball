@@ -30,7 +30,7 @@ export type ScoreSectionFilter =
   | 'WNFC'
   | 'JUCO';
 
-export type NavTab = 'home' | 'scores' | 'teams' | 'standings' | 'schedule' | 'manage';
+export type NavTab = 'home' | 'scores' | 'teams' | 'standings' | 'schedule' | 'admin';
 
 export type TeamSubTab = 'home' | 'schedule' | 'roster' | 'stats' | 'news';
 
