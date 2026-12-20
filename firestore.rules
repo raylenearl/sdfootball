@@ -1,0 +1,209 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidScore(val) {
+      return val == null || (val is number && val >= 0 && val <= 250);
+    }
+
+    function isValidStatus(val) {
+      return val is string && (val == 'live' || val == 'final' || val == 'upcoming');
+    }
+
+    function isValidLeague(val) {
+      return val is string && (
+        val == 'NCAAF' || val == 'FCS' || val == 'NFL' ||
+        val == 'IFL' || val == 'WNFC' || val == 'JUCO' || val == 'CIFSDS'
+      );
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'sdfootballnetwork@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Validation blueprints (no existing()/diff() inside helpers)
+    function isValidScoreOverride(data, gameId) {
+      return data.keys().hasAll([
+          'gameId', 'status', 'statusText', 'timeLabel',
+          'awayScore', 'homeScore', 'awayRecord', 'homeRecord',
+          'network', 'headlineNote', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'gameId', 'status', 'statusText', 'timeLabel',
+          'awayScore', 'homeScore', 'awayRecord', 'homeRecord',
+          'network', 'headlineNote', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.gameId) &&
+        data.gameId == gameId &&
+        isValidStatus(data.status) &&
+        data.statusText is string && data.statusText.size() >= 1 && data.statusText.size() <= 100 &&
+        data.timeLabel is string && data.timeLabel.size() >= 1 && data.timeLabel.size() <= 40 &&
+        isValidScore(data.awayScore) &&
+        isValidScore(data.homeScore) &&
+        data.awayRecord is string && data.awayRecord.size() <= 40 &&
+        data.homeRecord is string && data.homeRecord.size() <= 40 &&
+        data.network is string && data.network.size() <= 60 &&
+        data.headlineNote is string && data.headlineNote.size() <= 500 &&
+        isValidId(data.updatedBy) &&
+        data.updatedBy == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidCustomGame(data, gameId) {
+      return data.keys().hasAll([
+          'gameId', 'league', 'isSanDiegoEvent', 'isNational', 'eventName',
+          'status', 'statusText', 'dateLabel', 'timeLabel', 'isoDate',
+          'venueName', 'network', 'headlineNote',
+          'awayCode', 'awayName', 'awayRecord', 'awayScore', 'awayColor',
+          'homeCode', 'homeName', 'homeRecord', 'homeScore', 'homeColor',
+          'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'gameId', 'league', 'isSanDiegoEvent', 'isNational', 'eventName',
+          'status', 'statusText', 'dateLabel', 'timeLabel', 'isoDate',
+          'venueName', 'network', 'headlineNote',
+          'awayCode', 'awayName', 'awayRecord', 'awayScore', 'awayColor',
+          'homeCode', 'homeName', 'homeRecord', 'homeScore', 'homeColor',
+          'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.gameId) &&
+        data.gameId == gameId &&
+        isValidLeague(data.league) &&
+        data.isSanDiegoEvent is bool &&
+        data.isNational is bool &&
+        data.eventName is string && data.eventName.size() <= 100 &&
+        isValidStatus(data.status) &&
+        data.statusText is string && data.statusText.size() >= 1 && data.statusText.size() <= 100 &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+        data.timeLabel is string && data.timeLabel.size() >= 1 && data.timeLabel.size() <= 40 &&
+        data.isoDate is string && data.isoDate.size() >= 10 && data.isoDate.size() <= 40 &&
+        data.venueName is string && data.venueName.size() >= 1 && data.venueName.size() <= 120 &&
+        data.network is string && data.network.size() <= 60 &&
+        data.headlineNote is string && data.headlineNote.size() <= 500 &&
+        data.awayCode is string && data.awayCode.size() >= 1 && data.awayCode.size() <= 10 &&
+        data.awayName is string && data.awayName.size() >= 1 && data.awayName.size() <= 80 &&
+        data.awayRecord is string && data.awayRecord.size() <= 40 &&
+        isValidScore(data.awayScore) &&
+        data.awayColor is string && data.awayColor.size() <= 16 &&
+        data.homeCode is string && data.homeCode.size() >= 1 && data.homeCode.size() <= 10 &&
+        data.homeName is string && data.homeName.size() >= 1 && data.homeName.size() <= 80 &&
+        data.homeRecord is string && data.homeRecord.size() <= 40 &&
+        isValidScore(data.homeScore) &&
+        data.homeColor is string && data.homeColor.size() <= 16 &&
+        isValidId(data.createdBy) &&
+        isValidId(data.updatedBy) &&
+        data.updatedBy == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    // 4. Scoreboard overrides (public non-PII read, verified admin write)
+    match /scoreOverrides/{gameId} {
+      allow get: if isValidId(gameId);
+      allow list: if request.query.limit <= 250;
+
+      allow create: if isSignedIn() &&
+        isValidId(gameId) &&
+        isValidScoreOverride(incoming(), gameId) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(gameId) &&
+        isValidScoreOverride(incoming(), gameId) &&
+        incoming().gameId == existing().gameId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'statusText', 'timeLabel',
+          'awayScore', 'homeScore', 'awayRecord', 'homeRecord',
+          'network', 'headlineNote', 'updatedBy', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() &&
+        isValidId(gameId) &&
+        isAdmin();
+    }
+
+    // 5. Custom games added via Score Manager (public non-PII read, verified admin write)
+    match /customGames/{gameId} {
+      allow get: if isValidId(gameId);
+      allow list: if request.query.limit <= 250;
+
+      allow create: if isSignedIn() &&
+        isValidId(gameId) &&
+        isValidCustomGame(incoming(), gameId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(gameId) &&
+        isValidCustomGame(incoming(), gameId) &&
+        incoming().gameId == existing().gameId &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'league', 'isSanDiegoEvent', 'isNational', 'eventName',
+          'status', 'statusText', 'dateLabel', 'timeLabel', 'isoDate',
+          'venueName', 'network', 'headlineNote',
+          'awayCode', 'awayName', 'awayRecord', 'awayScore', 'awayColor',
+          'homeCode', 'homeName', 'homeRecord', 'homeScore', 'homeColor',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() &&
+        isValidId(gameId) &&
+        isAdmin();
+    }
+
+    // 6. Admin allowlist (read own or admin; zero client writes)
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // 7. Connection probe doc (read-only health check; zero writes)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}

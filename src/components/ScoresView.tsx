@@ -15,6 +15,7 @@ interface ScoresViewProps {
   teams: Team[];
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
+  onOpenManage?: () => void;
 }
 
 interface ScoreSectionBlock {
@@ -160,7 +161,13 @@ function GameScoreCard({
   );
 }
 
-export function ScoresView({ games, teams, onSelectGame, onSelectTeam }: ScoresViewProps) {
+export function ScoresView({
+  games,
+  teams,
+  onSelectGame,
+  onSelectTeam,
+  onOpenManage,
+}: ScoresViewProps) {
   const [sectionFilter, setSectionFilter] = useState<ScoreSectionFilter>('ALL');
   const [ncaaDivision, setNcaaDivision] = useState<'ALL' | 'FBS' | 'FCS'>('ALL');
   const [teamId, setTeamId] = useState<TeamId | 'ALL'>('ALL');
@@ -275,27 +282,39 @@ export function ScoresView({ games, teams, onSelectGame, onSelectTeam }: ScoresV
             </p>
           </div>
 
-          <label className="block sm:w-[240px] shrink-0">
-            <span className="text-[11px] font-semibold text-[#595c60]">Filter by Team</span>
-            <select
-              value={teamId}
-              onChange={(e) => {
-                setTeamId(e.target.value as TeamId | 'ALL');
-                if (e.target.value !== 'ALL') {
-                  setSectionFilter('ALL');
-                  setNcaaDivision('ALL');
-                }
-              }}
-              className="mt-1 w-full rounded-md border border-[#dcdee0] bg-white px-3 py-1.5 text-xs font-medium text-[#151617] focus:outline-none focus:ring-2 focus:ring-[#663333]/30 cursor-pointer"
-            >
-              <option value="ALL">All San Diego Teams</option>
-              {teams.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name} ({t.record})
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="flex flex-wrap items-end gap-2.5 shrink-0">
+            <label className="block sm:w-[220px] shrink-0">
+              <span className="text-[11px] font-semibold text-[#595c60]">Filter by Team</span>
+              <select
+                value={teamId}
+                onChange={(e) => {
+                  setTeamId(e.target.value as TeamId | 'ALL');
+                  if (e.target.value !== 'ALL') {
+                    setSectionFilter('ALL');
+                    setNcaaDivision('ALL');
+                  }
+                }}
+                className="mt-1 w-full rounded-md border border-[#dcdee0] bg-white px-3 py-1.5 text-xs font-medium text-[#151617] focus:outline-none focus:ring-2 focus:ring-[#663333]/30 cursor-pointer"
+              >
+                <option value="ALL">All San Diego Teams</option>
+                {teams.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} ({t.record})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {onOpenManage && (
+              <button
+                type="button"
+                onClick={onOpenManage}
+                className="px-3.5 py-1.5 rounded-md bg-[#663333] hover:bg-[#4f2525] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Manage Scores
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#e9eaec]">

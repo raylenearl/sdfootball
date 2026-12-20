@@ -48,7 +48,7 @@ const SLUG_TO_ARTICLE_ID: Record<string, string> = Object.entries(ARTICLE_SLUGS)
   {} as Record<string, string>
 );
 
-const VALID_TABS = new Set<NavTab>(['home', 'scores', 'teams', 'standings', 'schedule']);
+const VALID_TABS = new Set<NavTab>(['home', 'scores', 'teams', 'standings', 'schedule', 'manage']);
 const VALID_TEAM_SUBTABS = new Set<TeamSubTab>(['home', 'schedule', 'roster', 'stats', 'news']);
 
 export function getTeamSlug(teamId: TeamId): string {
@@ -283,6 +283,10 @@ export function getRouteMeta(
     schedule: {
       title: 'San Diego Football Schedule & Venues | San Diego Football Network',
       description: 'Upcoming bowl games, 2026 results, and San Diego County football venue schedules.',
+    },
+    manage: {
+      title: 'Score Manager | San Diego Football Network',
+      description: 'Live NFL & NCAA auto-sync controls and admin score editor for San Diego Football Network.',
     },
   };
 

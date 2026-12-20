@@ -1,0 +1,311 @@
+{
+  "entities": {
+    "ScoreOverride": {
+      "title": "ScoreOverride",
+      "description": "Admin-managed score, status, record, broadcast, and recap override for any existing San Diego or national football game.",
+      "type": "object",
+      "properties": {
+        "gameId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier matching a base game ID in the scoreboard."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "final", "upcoming"],
+          "description": "Current game status."
+        },
+        "statusText": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1,
+          "description": "Short status label such as Final, 7:44 - 1st, or Sun, Dec 20 · 1:25 PM PT."
+        },
+        "timeLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "description": "Compact clock or kickoff label displayed on scoreboard cards."
+        },
+        "awayScore": {
+          "type": "number",
+          "description": "Away team score (0–250) or null if game has not started."
+        },
+        "homeScore": {
+          "type": "number",
+          "description": "Home team score (0–250) or null if game has not started."
+        },
+        "awayRecord": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional updated away team W-L record label."
+        },
+        "homeRecord": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional updated home team W-L record label."
+        },
+        "network": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Broadcast network or streaming service."
+        },
+        "headlineNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Brief game recap or preview line shown on cards."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who saved this override."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the override document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the override document was last updated."
+        }
+      },
+      "required": [
+        "gameId",
+        "status",
+        "statusText",
+        "timeLabel",
+        "awayScore",
+        "homeScore",
+        "awayRecord",
+        "homeRecord",
+        "network",
+        "headlineNote",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomGame": {
+      "title": "CustomGame",
+      "description": "Admin-created football matchup added via the Score Manager for any local San Diego or national league.",
+      "type": "object",
+      "properties": {
+        "gameId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier for the custom game."
+        },
+        "league": {
+          "type": "string",
+          "enum": ["NCAAF", "FCS", "NFL", "IFL", "WNFC", "JUCO", "CIFSDS"],
+          "description": "League classification for the game."
+        },
+        "isSanDiegoEvent": {
+          "type": "boolean",
+          "description": "Whether this game appears inside the Football in San Diego section."
+        },
+        "isNational": {
+          "type": "boolean",
+          "description": "Whether this game is classified as a national matchup."
+        },
+        "eventName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional bowl, playoff round, or rivalry title."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "final", "upcoming"],
+          "description": "Current game status."
+        },
+        "statusText": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1,
+          "description": "Status line displayed on scoreboard cards."
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "description": "Display date label such as Fri, Dec 25."
+        },
+        "timeLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "description": "Display kickoff time or clock label."
+        },
+        "isoDate": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 10,
+          "description": "ISO-8601 date string used for sorting."
+        },
+        "venueName": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1,
+          "description": "Stadium or arena name."
+        },
+        "network": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Broadcast network."
+        },
+        "headlineNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Brief game recap or preview line."
+        },
+        "awayCode": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 1,
+          "description": "Away team abbreviation."
+        },
+        "awayName": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1,
+          "description": "Away team full name."
+        },
+        "awayRecord": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Away team record label."
+        },
+        "awayScore": {
+          "type": "number",
+          "description": "Away team score (0–250) or null."
+        },
+        "awayColor": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Away team hex brand color."
+        },
+        "homeCode": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 1,
+          "description": "Home team abbreviation."
+        },
+        "homeName": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1,
+          "description": "Home team full name."
+        },
+        "homeRecord": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Home team record label."
+        },
+        "homeScore": {
+          "type": "number",
+          "description": "Home team score (0–250) or null."
+        },
+        "homeColor": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Home team hex brand color."
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who created this game."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who last updated this game."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "gameId",
+        "league",
+        "isSanDiegoEvent",
+        "isNational",
+        "eventName",
+        "status",
+        "statusText",
+        "dateLabel",
+        "timeLabel",
+        "isoDate",
+        "venueName",
+        "network",
+        "headlineNote",
+        "awayCode",
+        "awayName",
+        "awayRecord",
+        "awayScore",
+        "awayColor",
+        "homeCode",
+        "homeName",
+        "homeRecord",
+        "homeScore",
+        "homeColor",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Optional allowlist document granting Score Manager write access to an additional admin UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the admin."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role granted to the user."
+        }
+      },
+      "required": ["uid", "role"]
+    }
+  },
+  "firestore": {
+    "/scoreOverrides/{gameId}": {
+      "schema": { "$ref": "#/entities/ScoreOverride" },
+      "description": "Publicly readable, admin-editable score overrides for existing scoreboard games."
+    },
+    "/customGames/{gameId}": {
+      "schema": { "$ref": "#/entities/CustomGame" },
+      "description": "Publicly readable, admin-managed custom games added through the Score Manager."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Server-managed admin allowlist (no client writes allowed; owner/admin read only)."
+    }
+  }
+}

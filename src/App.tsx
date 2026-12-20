@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth';
 import {
   DEFAULT_FOLLOWED_TEAM_IDS,
   SD_ARTICLES,
@@ -18,6 +24,24 @@ import type {
   TeamSubTab,
 } from './types';
 import {
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  auth,
+  googleProvider,
+  testConnection,
+} from './lib/firebase';
+import {
+  checkAdminAllowlist,
+  subscribeCustomGames,
+  subscribeScoreOverrides,
+} from './services/scoreStore';
+import {
+  fetchLiveScores,
+  mergeGamesWithUpdates,
+  type CustomGameDoc,
+  type LiveScorePatch,
+  type ScoreOverrideDoc,
+} from './utils/liveScoreSync';
+import {
   getCanonicalUrl,
   getRouteMeta,
   parseAppRoute,
@@ -25,6 +49,7 @@ import {
 import {
   filterArticles,
   getRelatedArticles,
+  isSanDiegoGame,
   matchesScoreSection,
   safeReadStorage,
   safeWriteStorage,
@@ -37,6 +62,7 @@ import { LeftRail } from './components/LeftRail';
 import { MyTeamsModal } from './components/MyTeamsModal';
 import { RightRail } from './components/RightRail';
 import { ScheduleView } from './components/ScheduleView';
+import { ScoreManagerView } from './components/ScoreManagerView';
 import { ScoreboardStrip } from './components/ScoreboardStrip';
 import { ScoresView } from './components/ScoresView';
 import { SearchModal } from './components/SearchModal';
@@ -48,16 +74,17 @@ import { TopNav } from './components/TopNav';
 
 const FOLLOWED_STORAGE_KEY = 'sdfn-followed-teams-v2';
 const SAVED_STORAGE_KEY = 'sdfn-saved-articles-v1';
+const AUTOSYNC_STORAGE_KEY = 'sdfn-live-autosync-v1';
 
 const VALID_TEAM_IDS = new Set<TeamId>(SD_TEAMS.map((t) => t.id));
 const VALID_ARTICLE_IDS = new Set<string>(SD_ARTICLES.map((a) => a.id));
 
-const ALL_GAMES: Game[] = [...SD_GAMES, ...NATIONAL_GAMES];
+const BASE_GAMES: Game[] = [...SD_GAMES, ...NATIONAL_GAMES];
 
-const ROUTE_LOOKUP = {
+const BASE_ROUTE_LOOKUP = {
   teams: SD_TEAMS,
   articles: SD_ARTICLES,
-  games: ALL_GAMES,
+  games: BASE_GAMES,
   venues: SD_VENUES,
 };
 
@@ -68,9 +95,9 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
 
 function getInitialRoute() {
   if (typeof window === 'undefined') {
-    return parseAppRoute('/', ROUTE_LOOKUP);
+    return parseAppRoute('/', BASE_ROUTE_LOOKUP);
   }
-  return parseAppRoute(window.location.pathname, ROUTE_LOOKUP);
+  return parseAppRoute(window.location.pathname, BASE_ROUTE_LOOKUP);
 }
 
 export default function App() {
@@ -98,11 +125,28 @@ export default function App() {
     )
   );
 
-  const [activeGame, setActiveGame] = useState<Game | null>(() =>
-    initialRoute.gameId
-      ? ALL_GAMES.find((g) => g.id === initialRoute.gameId) ?? null
-      : null
+  // Firebase Auth & Firestore state
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [overrides, setOverrides] = useState<Record<string, ScoreOverrideDoc>>({});
+  const [customGames, setCustomGames] = useState<CustomGameDoc[]>([]);
+
+  // Live NFL & NCAA auto-sync state
+  const [autoSyncEnabled, setAutoSyncEnabled] = useState<boolean>(() =>
+    safeReadStorage<boolean>(AUTOSYNC_STORAGE_KEY, true)
   );
+  const [livePatches, setLivePatches] = useState<Record<string, LiveScorePatch>>({});
+  const [isSyncingLive, setIsSyncingLive] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [liveSyncError, setLiveSyncError] = useState<string | null>(null);
+  const [liveSyncSummary, setLiveSyncSummary] = useState<{
+    count: number;
+    liveCount: number;
+  } | null>(null);
+  const syncingRef = useRef(false);
+
+  const [activeGameId, setActiveGameId] = useState<string | null>(initialRoute.gameId);
   const [activeArticle, setActiveArticle] = useState<Article | null>(() =>
     initialRoute.articleId
       ? SD_ARTICLES.find((a) => a.id === initialRoute.articleId) ?? null
@@ -110,6 +154,112 @@ export default function App() {
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [myTeamsOpen, setMyTeamsOpen] = useState(false);
+
+  // Merged games: Base -> Live ESPN Feed -> Admin Firestore Overrides
+  const allGames = useMemo(
+    () => mergeGamesWithUpdates(BASE_GAMES, customGames, livePatches, overrides),
+    [customGames, livePatches, overrides]
+  );
+
+  const sanDiegoGames = useMemo(
+    () => allGames.filter((g) => isSanDiegoGame(g)),
+    [allGames]
+  );
+
+  const activeGame = useMemo(
+    () => (activeGameId ? allGames.find((g) => g.id === activeGameId) ?? null : null),
+    [activeGameId, allGames]
+  );
+
+  const routeLookup = useMemo(
+    () => ({
+      teams: SD_TEAMS,
+      articles: SD_ARTICLES,
+      games: allGames,
+      venues: SD_VENUES,
+    }),
+    [allGames]
+  );
+
+  // Startup connection check & auth listener
+  useEffect(() => {
+    void testConnection();
+    const unsubAuth = onAuthStateChanged(auth, async (nextUser) => {
+      setUser(nextUser);
+      if (nextUser) {
+        const isBootstrapped =
+          Boolean(nextUser.emailVerified) &&
+          nextUser.email === BOOTSTRAPPED_ADMIN_EMAIL;
+        if (isBootstrapped) {
+          setIsAdmin(true);
+        } else {
+          const allowed = await checkAdminAllowlist(nextUser.uid);
+          setIsAdmin(Boolean(nextUser.emailVerified) && allowed);
+        }
+      } else {
+        setIsAdmin(false);
+      }
+      setAuthReady(true);
+    });
+    return () => unsubAuth();
+  }, []);
+
+  // Real-time public scoreboard overrides & custom games
+  useEffect(() => {
+    const unsubOverrides = subscribeScoreOverrides(
+      (data) => setOverrides(data),
+      () => {
+        // Error already logged by handleFirestoreError
+      }
+    );
+    const unsubCustom = subscribeCustomGames(
+      (data) => setCustomGames(data),
+      () => {
+        // Error already logged by handleFirestoreError
+      }
+    );
+    return () => {
+      unsubOverrides();
+      unsubCustom();
+    };
+  }, []);
+
+  const refreshLiveScores = useCallback(async (force = false) => {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    setIsSyncingLive(true);
+    setLiveSyncError(null);
+    try {
+      const res = await fetchLiveScores(force);
+      if (res.count === 0) {
+        setLiveSyncError('Live scoreboard feed returned no matchups right now.');
+        return;
+      }
+      setLivePatches(res.patches);
+      setLastSyncedAt(res.syncedAt);
+      setLiveSyncSummary({ count: res.count, liveCount: res.liveCount });
+    } catch (err) {
+      setLiveSyncError(
+        err instanceof Error ? err.message : 'Unable to reach live scoreboard feed.'
+      );
+    } finally {
+      syncingRef.current = false;
+      setIsSyncingLive(false);
+    }
+  }, []);
+
+  // Auto-sync live NFL & NCAA scoreboard every 60s when enabled & visible
+  useEffect(() => {
+    safeWriteStorage(AUTOSYNC_STORAGE_KEY, autoSyncEnabled);
+    if (!autoSyncEnabled) return;
+    void refreshLiveScores(false);
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refreshLiveScores(false);
+      }
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, [autoSyncEnabled, refreshLiveScores]);
 
   useEffect(() => {
     safeWriteStorage(FOLLOWED_STORAGE_KEY, followedIds);
@@ -131,8 +281,8 @@ export default function App() {
   }, []);
 
   const scoreboardGames = useMemo(
-    () => ALL_GAMES.filter((g) => matchesScoreSection(g, scoreboardLeague)),
-    [scoreboardLeague]
+    () => allGames.filter((g) => matchesScoreSection(g, scoreboardLeague)),
+    [allGames, scoreboardLeague]
   );
 
   const homeArticles = useMemo(
@@ -141,16 +291,16 @@ export default function App() {
   );
 
   const liveGames = useMemo(
-    () => SD_GAMES.filter((g) => g.status === 'live'),
-    []
+    () => sanDiegoGames.filter((g) => g.status === 'live'),
+    [sanDiegoGames]
   );
 
   const upcomingGames = useMemo(
     () =>
-      SD_GAMES.filter((g) => g.status === 'upcoming').sort((a, b) =>
-        a.isoDate.localeCompare(b.isoDate)
-      ),
-    []
+      sanDiegoGames
+        .filter((g) => g.status === 'upcoming')
+        .sort((a, b) => a.isoDate.localeCompare(b.isoDate)),
+    [sanDiegoGames]
   );
 
   const selectedTeam = selectedTeamId
@@ -175,7 +325,6 @@ export default function App() {
     [activeTab, selectedTeam, teamSubTab, selectedVenue, activeArticle, activeGame]
   );
 
-  // Sync browser URL, page title, meta description, and canonical link
   useEffect(() => {
     document.title = routeMeta.title;
     setMetaTag('name', 'description', routeMeta.description);
@@ -192,10 +341,9 @@ export default function App() {
     }
   }, [routeMeta]);
 
-  // Handle browser Back / Forward navigation
   useEffect(() => {
     const onPopState = () => {
-      const next = parseAppRoute(window.location.pathname, ROUTE_LOOKUP);
+      const next = parseAppRoute(window.location.pathname, routeLookup);
       setActiveTab(next.tab);
       setSelectedTeamId(next.teamId);
       setTeamSubTab(next.teamSubTab);
@@ -207,13 +355,11 @@ export default function App() {
       setActiveArticle(
         next.articleId ? SD_ARTICLES.find((a) => a.id === next.articleId) ?? null : null
       );
-      setActiveGame(
-        next.gameId ? ALL_GAMES.find((g) => g.id === next.gameId) ?? null : null
-      );
+      setActiveGameId(next.gameId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [routeLookup]);
 
   const handleToggleFollow = (teamId: TeamId) => {
     setFollowedIds((prev) => toggleIdInList(prev, teamId) as TeamId[]);
@@ -225,7 +371,7 @@ export default function App() {
 
   const handleSelectNavTab = (tab: NavTab) => {
     setActiveArticle(null);
-    setActiveGame(null);
+    setActiveGameId(null);
     setSelectedTeamId(null);
     setTeamSubTab('home');
     if (tab !== 'schedule') {
@@ -237,7 +383,7 @@ export default function App() {
 
   const handleSelectTeam = (teamId: TeamId) => {
     setActiveArticle(null);
-    setActiveGame(null);
+    setActiveGameId(null);
     setSelectedTeamId(teamId);
     setTeamSubTab('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -245,7 +391,7 @@ export default function App() {
 
   const handleSelectVenue = (venueName: string) => {
     setActiveArticle(null);
-    setActiveGame(null);
+    setActiveGameId(null);
     setSelectedTeamId(null);
     setTeamSubTab('home');
     setScheduleVenue(venueName);
@@ -254,13 +400,21 @@ export default function App() {
   };
 
   const handleSelectArticle = (article: Article) => {
-    setActiveGame(null);
+    setActiveGameId(null);
     setActiveArticle(article);
   };
 
   const handleSelectGame = (game: Game) => {
     setActiveArticle(null);
-    setActiveGame(game);
+    setActiveGameId(game.id);
+  };
+
+  const handleSignIn = async () => {
+    await signInWithPopup(auth, googleProvider);
+  };
+
+  const handleSignOut = async () => {
+    await signOut(auth);
   };
 
   const relatedArticles = useMemo(
@@ -303,7 +457,7 @@ export default function App() {
             <div className="flex-1 min-w-0 w-full">
               <TeamHubView
                 team={selectedTeam}
-                allGames={SD_GAMES}
+                allGames={sanDiegoGames}
                 allArticles={SD_ARTICLES}
                 activeSubTab={teamSubTab}
                 onSubTabChange={setTeamSubTab}
@@ -371,10 +525,11 @@ export default function App() {
           </div>
         ) : activeTab === 'scores' ? (
           <ScoresView
-            games={ALL_GAMES}
+            games={allGames}
             teams={SD_TEAMS}
             onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}
+            onOpenManage={() => handleSelectNavTab('manage')}
           />
         ) : activeTab === 'teams' ? (
           <TeamsView
@@ -388,9 +543,28 @@ export default function App() {
             standings={SD_STANDINGS}
             onSelectTeam={handleSelectTeam}
           />
+        ) : activeTab === 'manage' ? (
+          <ScoreManagerView
+            games={allGames}
+            user={user}
+            isAdmin={isAdmin}
+            authReady={authReady}
+            onSignIn={handleSignIn}
+            onSignOut={handleSignOut}
+            overrides={overrides}
+            customGames={customGames}
+            livePatches={livePatches}
+            autoSyncEnabled={autoSyncEnabled}
+            onToggleAutoSync={setAutoSyncEnabled}
+            isSyncingLive={isSyncingLive}
+            lastSyncedAt={lastSyncedAt}
+            liveSyncError={liveSyncError}
+            liveSyncSummary={liveSyncSummary}
+            onRefreshLive={() => refreshLiveScores(true)}
+          />
         ) : (
           <ScheduleView
-            games={ALL_GAMES}
+            games={allGames}
             teams={SD_TEAMS}
             venues={SD_VENUES}
             initialVenueFilter={scheduleVenue}
@@ -452,6 +626,13 @@ export default function App() {
               </button>
               <button
                 type="button"
+                onClick={() => handleSelectNavTab('manage')}
+                className="hover:text-white cursor-pointer"
+              >
+                Score Manager
+              </button>
+              <button
+                type="button"
                 onClick={() => setMyTeamsOpen(true)}
                 className="hover:text-white cursor-pointer"
               >
@@ -494,7 +675,7 @@ export default function App() {
         <GamecastModal
           game={activeGame}
           shareUrl={routeMeta.canonicalUrl}
-          onClose={() => setActiveGame(null)}
+          onClose={() => setActiveGameId(null)}
           onSelectTeam={handleSelectTeam}
         />
       )}
@@ -518,7 +699,7 @@ export default function App() {
         <SearchModal
           teams={SD_TEAMS}
           articles={SD_ARTICLES}
-          games={ALL_GAMES}
+          games={allGames}
           venues={SD_VENUES}
           onSelectTeam={handleSelectTeam}
           onSelectArticle={handleSelectArticle}
