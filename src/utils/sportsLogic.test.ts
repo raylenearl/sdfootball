@@ -28,6 +28,7 @@ import {
   groupGamesByStatus,
   isSanDiegoGame,
   matchesScoreSection,
+  orderScoreTickerGames,
   searchSanDiegoSports,
   toggleIdInList,
 } from './sportsLogic';
@@ -441,4 +442,22 @@ test('score sections include Football in San Diego, Prep, NFL, NCAA, IFL, WNFC, 
   assert.equal(getLeagueBadgeLabel(NATIONAL_GAMES.find((g) => g.league === 'NFL')!, true), 'NFL');
   assert.equal(getLeagueBadgeLabel(NATIONAL_GAMES.find((g) => g.league === 'FCS')!, true), 'NCAA FCS');
 });
+
+test('orderScoreTickerGames keeps completed games immediately after live games and before upcoming schedules', () => {
+  const base = NATIONAL_GAMES[0];
+  const sample: Game[] = [
+    { ...base, id: 'upcoming-1', status: 'upcoming', isoDate: '2026-12-21T18:00:00-08:00' },
+    { ...base, id: 'final-old', status: 'final', isoDate: '2026-12-18T18:00:00-08:00' },
+    { ...base, id: 'live-1', status: 'live', isoDate: '2026-12-20T13:00:00-08:00' },
+    { ...base, id: 'final-just-ended', status: 'final', isoDate: '2026-12-20T10:00:00-08:00' },
+    { ...base, id: 'upcoming-2', status: 'upcoming', isoDate: '2026-12-25T10:00:00-08:00' },
+  ];
+
+  const ordered = orderScoreTickerGames(sample, 30);
+  assert.deepEqual(
+    ordered.map((g) => g.id),
+    ['live-1', 'final-just-ended', 'final-old', 'upcoming-1', 'upcoming-2']
+  );
+});
+
 

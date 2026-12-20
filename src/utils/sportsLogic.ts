@@ -266,6 +266,14 @@ export function formatScoreboardOrder(games: Game[]): Game[] {
   });
 }
 
+export function orderScoreTickerGames(games: Game[], maxFinals = 30): Game[] {
+  const allOrdered = formatScoreboardOrder(games);
+  const liveGames = allOrdered.filter((g) => g.status === 'live');
+  const recentFinals = allOrdered.filter((g) => g.status === 'final').slice(0, maxFinals);
+  const upcomingGames = allOrdered.filter((g) => g.status === 'upcoming');
+  return [...liveGames, ...recentFinals, ...upcomingGames];
+}
+
 export function getRelatedArticles(articles: Article[], current: Article, limit = 3): Article[] {
   const sameTeam = current.teamId
     ? articles.filter((a) => a.id !== current.id && a.teamId === current.teamId)

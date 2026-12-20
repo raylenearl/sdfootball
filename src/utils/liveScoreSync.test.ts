@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildFallbackGameRecap,
   buildLiveStoryline,
   buildMatchupKey,
   customGameDocToGame,
+  extractRecapParagraphs,
   mergeGamesWithUpdates,
   normalizeMatchupCode,
   parseEspnGameSummary,
@@ -434,4 +436,104 @@ test('parseEspnGameSummary parses team stats (including 3rd down & inverted turn
   assert.equal(summary.teamLeaders[0].leaders[0].name, 'Bryce Young');
   assert.equal(summary.headline, 'Panthers dominate Bengals in Week 15');
 });
+
+test('extractRecapParagraphs strips HTML links, fixes datelines, decodes entities, and returns up to 2 paragraphs', () => {
+  const story =
+    'CHARLOTTE, N.C. -- — <a href="http://example.com">Bryce Young</a> threw for 340 yards &amp; four TDs as Carolina beat Cincinnati 45-20 on Sunday.\n\n\r\n' +
+    '              <a href="http://example.com">Chuba Hubbard</a> ran for 100 yards and two touchdowns to give him 19 for the season.\n\n\r\n' +
+    '              A third paragraph that should not be included when maxParagraphs is 2.';
+
+  const paragraphs = extractRecapParagraphs(story, 2);
+  assert.equal(paragraphs.length, 2);
+  assert.equal(
+    paragraphs[0],
+    'CHARLOTTE, N.C. — Bryce Young threw for 340 yards & four TDs as Carolina beat Cincinnati 45-20 on Sunday.'
+  );
+  assert.equal(
+    paragraphs[1],
+    'Chuba Hubbard ran for 100 yards and two touchdowns to give him 19 for the season.'
+  );
+  assert.ok(!paragraphs.join(' ').includes('<a'));
+});
+
+test('parseEspnGameSummary parses recap paragraphs, attendance, red zone, and penalties', () => {
+  const summary = parseEspnGameSummary(
+    {
+      boxscore: {
+        teams: [
+          {
+            team: { abbreviation: 'CIN' },
+            statistics: [
+              { name: 'totalYards', displayValue: '369' },
+              { name: 'redZoneAttempts', displayValue: '0-3' },
+              { name: 'totalPenaltiesYards', displayValue: '7-44' },
+            ],
+          },
+          {
+            team: { abbreviation: 'CAR' },
+            statistics: [
+              { name: 'totalYards', displayValue: '458' },
+              { name: 'redZoneAttempts', displayValue: '4-4' },
+              { name: 'totalPenaltiesYards', displayValue: '3-25' },
+            ],
+          },
+        ],
+      },
+      article: {
+        headline: 'Panthers clobber Bengals 45-20',
+        story:
+          'CHARLOTTE, N.C. -- — Bryce Young threw four touchdown passes in a 45-20 rout over Cincinnati on Sunday.\n\n' +
+          'Chuba Hubbard added 100 rushing yards and two scores as Carolina clinched the NFC South.',
+      },
+      gameInfo: { attendance: 73585 },
+    },
+    'CIN',
+    'CAR'
+  );
+
+  assert.equal(summary.recapParagraphs.length, 2);
+  assert.equal(summary.attendance, '73,585');
+  assert.ok(summary.statComparison.some((s) => s.label === 'Red Zone'));
+  assert.ok(summary.statComparison.some((s) => s.label === 'Penalties'));
+});
+
+test('buildFallbackGameRecap builds a 2-paragraph recap from game stats and leaders when no wire story is available', () => {
+  const balPit = {
+    ...NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-bal-pit-2026')!,
+    status: 'final' as const,
+    timeLabel: 'Final · OT',
+    periodHeaders: ['1', '2', '3', '4', 'OT'],
+    away: {
+      ...NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-bal-pit-2026')!.away,
+      score: 13,
+      lineScores: [0, 7, 0, 6, 0],
+    },
+    home: {
+      ...NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-bal-pit-2026')!.home,
+      score: 13,
+      lineScores: [0, 10, 0, 3, 0],
+    },
+    liveLeaders: [
+      { category: 'Passing', name: 'Mason Rudolph', teamCode: 'PIT', line: '22/35, 198 YDS' },
+      { category: 'Rushing', name: 'Derrick Henry', teamCode: 'BAL', line: '18 CAR, 82 YDS, 1 TD' },
+    ],
+  };
+
+  const recap = buildFallbackGameRecap(balPit, {
+    statComparison: [
+      { label: 'Total Yards', awayValue: '312', homeValue: '295', awayShare: 51 },
+      { label: 'Passing Yards', awayValue: '184', homeValue: '198', awayShare: 48 },
+      { label: 'Rushing Yards', awayValue: '128', homeValue: '97', awayShare: 57 },
+      { label: 'Turnovers', awayValue: '1', homeValue: '2', awayShare: 67 },
+    ],
+    scoringPlays: [],
+    teamLeaders: [],
+    recapParagraphs: [],
+  });
+
+  assert.equal(recap.length, 2);
+  assert.ok(recap[0].includes('13–13') && recap[0].includes('overtime'));
+  assert.ok(recap[1].includes('Mason Rudolph') && recap[1].includes('312'));
+});
+
 

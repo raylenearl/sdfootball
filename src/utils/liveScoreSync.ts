@@ -84,6 +84,8 @@ export interface LiveGameSummary {
     leaders: LiveLeader[];
   }[];
   headline?: string;
+  recapParagraphs: string[];
+  attendance?: string;
 }
 
 interface EspnLineScore {
@@ -593,6 +595,11 @@ interface EspnSummaryPayload {
   }[];
   article?: {
     headline?: string;
+    description?: string;
+    story?: string;
+  };
+  gameInfo?: {
+    attendance?: number;
   };
 }
 
@@ -604,6 +611,200 @@ function parseFirstNumber(val: string): number | null {
   }
   const m = val.match(/-?\d+(?:\.\d+)?/);
   return m ? Number(m[0]) : null;
+}
+
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
+}
+
+export function extractRecapParagraphs(
+  rawStory?: string,
+  maxParagraphs = 2
+): string[] {
+  if (!rawStory) return [];
+  const normalized = rawStory
+    .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '');
+
+  const chunks = decodeHtmlEntities(normalized)
+    .split(/\r?\n\s*\r?\n+/)
+    .map((p) =>
+      p
+        .replace(/\s+/g, ' ')
+        .replace(/\s*--\s*—\s*/g, ' — ')
+        .replace(/^—\s*/, '')
+        .trim()
+    )
+    .filter((p) => p.length >= 35);
+
+  return chunks.slice(0, maxParagraphs);
+}
+
+export function buildFallbackGameRecap(
+  game: Game,
+  summary?: LiveGameSummary | null
+): string[] {
+  if (game.status !== 'final' || game.away.score === null || game.home.score === null) {
+    return [];
+  }
+
+  const awayName = game.away.name.replace(/^#\d+\s+/, '');
+  const homeName = game.home.name.replace(/^#\d+\s+/, '');
+  const awayScore = game.away.score;
+  const homeScore = game.home.score;
+  const isOT = game.timeLabel.includes('OT') || game.periodHeaders.some((p) => p.includes('OT'));
+  const venuePhrase = game.venueName ? ` at ${game.venueName}` : '';
+  const eventPhrase = game.eventName ? ` in ${game.eventName}` : '';
+
+  let leadSentence: string;
+  if (awayScore === homeScore) {
+    leadSentence = `The ${awayName} and ${homeName} finished in a ${awayScore}–${homeScore}${isOT ? ' overtime' : ''} tie${eventPhrase}${venuePhrase}.`;
+  } else {
+    const awayWon = awayScore > homeScore;
+    const winner = awayWon ? awayName : homeName;
+    const loser = awayWon ? homeName : awayName;
+    const hi = Math.max(awayScore, homeScore);
+    const lo = Math.min(awayScore, homeScore);
+    const margin = hi - lo;
+    const verb =
+      margin >= 21 ? 'rolled past' : margin >= 10 ? 'defeated' : isOT ? 'edged' : 'topped';
+    leadSentence = `The ${winner} ${verb} the ${loser} ${hi}–${lo}${isOT ? ' in overtime' : ''}${eventPhrase}${venuePhrase}.`;
+  }
+
+  // Add quarter breakdown or existing editorial headline note to Paragraph 1
+  const p1Sentences: string[] = [];
+  const note = game.headlineNote?.trim();
+  const noteAddsContext =
+    note &&
+    note.length > 20 &&
+    !note.toLowerCase().startsWith('final:') &&
+    !note.toLowerCase().includes('leads ');
+
+  if (noteAddsContext) {
+    const punctuated = /[.!?]$/.test(note) ? note : `${note}.`;
+    if (
+      punctuated.toLowerCase().includes(String(awayScore)) &&
+      punctuated.toLowerCase().includes(String(homeScore))
+    ) {
+      p1Sentences.push(punctuated);
+    } else {
+      p1Sentences.push(leadSentence, punctuated);
+    }
+  } else {
+    p1Sentences.push(leadSentence);
+  }
+
+  if (
+    game.away.lineScores &&
+    game.home.lineScores &&
+    game.away.lineScores.length >= 4 &&
+    game.home.lineScores.length >= 4
+  ) {
+    const awayHalf = Number(game.away.lineScores[0]) + Number(game.away.lineScores[1]);
+    const homeHalf = Number(game.home.lineScores[0]) + Number(game.home.lineScores[1]);
+    if (Number.isFinite(awayHalf) && Number.isFinite(homeHalf)) {
+      const awaySecond = awayScore - awayHalf;
+      const homeSecond = homeScore - homeHalf;
+      if (awayHalf === homeHalf) {
+        p1Sentences.push(
+          `The two sides went into halftime knotted at ${awayHalf}–${homeHalf} before ${
+            awaySecond === homeSecond
+              ? `matching each other with ${awaySecond} points apiece the rest of the way.`
+              : awaySecond > homeSecond
+                ? `${awayName} outscored ${homeName} ${awaySecond}–${homeSecond} after the break.`
+                : `${homeName} outscored ${awayName} ${homeSecond}–${awaySecond} after the break.`
+          }`
+        );
+      } else {
+        const halfLeader = awayHalf > homeHalf ? awayName : homeName;
+        const halfHi = Math.max(awayHalf, homeHalf);
+        const halfLo = Math.min(awayHalf, homeHalf);
+        p1Sentences.push(
+          `${halfLeader} held a ${halfHi}–${halfLo} halftime edge before the game closed with a ${awaySecond}–${homeSecond} second-half${isOT ? ' and overtime' : ''} split.`
+        );
+      }
+    }
+  }
+
+  // Paragraph 2: Statistical leaders + team box score highlights
+  const p2Parts: string[] = [];
+  const allLeaders: LiveLeader[] = [];
+  if (summary && summary.teamLeaders.length > 0) {
+    for (const group of summary.teamLeaders) {
+      const top = group.leaders.slice(0, 2);
+      allLeaders.push(...top);
+    }
+  } else if (game.liveLeaders && game.liveLeaders.length > 0) {
+    allLeaders.push(...game.liveLeaders.slice(0, 3));
+  }
+
+  if (allLeaders.length > 0) {
+    const formatted = allLeaders
+      .slice(0, 3)
+      .map((l) => `${l.name} (${l.teamCode}, ${l.line})`);
+    const joined =
+      formatted.length === 1
+        ? formatted[0]
+        : formatted.length === 2
+          ? `${formatted[0]} and ${formatted[1]}`
+          : `${formatted[0]}, ${formatted[1]}, and ${formatted[2]}`;
+    p2Parts.push(`Top individual performances came from ${joined}.`);
+  } else if (
+    game.topPerformer?.name &&
+    game.topPerformer.line &&
+    !/^(live action|game update|late afternoon)/i.test(game.topPerformer.name)
+  ) {
+    p2Parts.push(
+      `${game.topPerformer.name} (${game.topPerformer.teamCode}) paced the box score with ${game.topPerformer.line}.`
+    );
+  }
+
+  const stats = summary?.statComparison.length ? summary.statComparison : game.statComparison;
+  const totalYds = stats.find((s) => s.label === 'Total Yards');
+  const passYds = stats.find((s) => s.label === 'Passing Yards');
+  const rushYds = stats.find((s) => s.label === 'Rushing Yards');
+  const turnovers = stats.find((s) => s.label === 'Turnovers');
+
+  if (totalYds) {
+    const detailBits: string[] = [];
+    if (passYds && rushYds) {
+      detailBits.push(
+        `${game.away.code} tallied ${passYds.awayValue} passing and ${rushYds.awayValue} rushing yards compared to ${passYds.homeValue} through the air and ${rushYds.homeValue} on the ground for ${game.home.code}`
+      );
+    }
+    if (turnovers) {
+      detailBits.push(
+        `turnovers finished ${turnovers.awayValue}–${turnovers.homeValue}`
+      );
+    }
+    p2Parts.push(
+      `In total offense, ${game.away.code} recorded ${totalYds.awayValue} yards to ${game.home.code}'s ${totalYds.homeValue}${
+        detailBits.length > 0 ? `, as ${detailBits.join(' while ')}` : ''
+      }.`
+    );
+  } else if (/^\d+-\d+/.test(game.away.record) && /^\d+-\d+/.test(game.home.record)) {
+    p2Parts.push(
+      `With the result, the ${awayName} stand at ${game.away.record} and the ${homeName} sit at ${game.home.record}.`
+    );
+  }
+
+  const paragraphs = [p1Sentences.join(' ')];
+  if (p2Parts.length > 0) {
+    paragraphs.push(p2Parts.join(' '));
+  }
+  return paragraphs;
 }
 
 export function parseEspnGameSummary(
@@ -630,13 +831,16 @@ export function parseEspnGameSummary(
     return found?.displayValue?.trim() || null;
   };
 
-  const statDefs: { name: string; label: string; invertShare?: boolean }[] = [
+  const statDefs: { name: string; label: string; invertShare?: boolean; ratioStat?: boolean }[] = [
     { name: 'totalYards', label: 'Total Yards' },
     { name: 'netPassingYards', label: 'Passing Yards' },
     { name: 'rushingYards', label: 'Rushing Yards' },
+    { name: 'yardsPerPlay', label: 'Yards / Play' },
     { name: 'firstDowns', label: '1st Downs' },
-    { name: 'thirdDownEff', label: '3rd Down Conv.' },
+    { name: 'thirdDownEff', label: '3rd Down Conv.', ratioStat: true },
+    { name: 'redZoneAttempts', label: 'Red Zone', ratioStat: true },
     { name: 'turnovers', label: 'Turnovers', invertShare: true },
+    { name: 'totalPenaltiesYards', label: 'Penalties', invertShare: true },
     { name: 'possessionTime', label: 'Time of Possession' },
   ];
 
@@ -647,7 +851,7 @@ export function parseEspnGameSummary(
       const hVal = getStat(homeTeam.statistics, def.name);
       if (!aVal || !hVal) continue;
       let awayShare = 50;
-      if (def.name === 'thirdDownEff') {
+      if (def.ratioStat) {
         const [aM, aA] = aVal.split('-').map(Number);
         const [hM, hA] = hVal.split('-').map(Number);
         const aPct = aA > 0 ? aM / aA : 0;
@@ -702,11 +906,20 @@ export function parseEspnGameSummary(
     })
     .filter((t) => t.teamCode && t.leaders.length > 0);
 
+  const recapParagraphs = extractRecapParagraphs(data.article?.story, 2);
+  const rawAttendance = data.gameInfo?.attendance;
+  const attendance =
+    typeof rawAttendance === 'number' && rawAttendance > 0
+      ? rawAttendance.toLocaleString('en-US')
+      : undefined;
+
   return {
     statComparison,
     scoringPlays,
     teamLeaders,
     headline: data.article?.headline?.trim() || undefined,
+    recapParagraphs,
+    attendance,
   };
 }
 

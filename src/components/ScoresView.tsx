@@ -25,14 +25,23 @@ interface ScoreSectionBlock {
   previewLimit: number;
 }
 
+function isRecentFinal(game: Game): boolean {
+  if (game.status !== 'final') return false;
+  const gameTime = Date.parse(game.isoDate);
+  if (Number.isNaN(gameTime)) return false;
+  const ageDays = (Date.now() - gameTime) / (1000 * 60 * 60 * 24);
+  return ageDays <= 4;
+}
+
 function sortSectionGames(items: Game[]): Game[] {
-  const rank: Record<Game['status'], number> = {
-    live: 0,
-    upcoming: 1,
-    final: 2,
+  const getRank = (g: Game): number => {
+    if (g.status === 'live') return 0;
+    if (isRecentFinal(g)) return 1;
+    if (g.status === 'upcoming') return 2;
+    return 3;
   };
   return [...items].sort((a, b) => {
-    const diff = rank[a.status] - rank[b.status];
+    const diff = getRank(a) - getRank(b);
     if (diff !== 0) return diff;
     if (a.status === 'upcoming') return a.isoDate.localeCompare(b.isoDate);
     return b.isoDate.localeCompare(a.isoDate);
@@ -153,7 +162,11 @@ function GameScoreCard({
           onClick={() => onSelectGame(game)}
           className="px-3 py-1.5 rounded-md bg-[#f2f3f5] hover:bg-[#663333] hover:text-white text-[#151617] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          {game.status === 'upcoming' ? 'Game Preview' : 'Box Score'}
+          {game.status === 'upcoming'
+            ? 'Game Preview'
+            : game.status === 'final'
+              ? 'Recap & Box Score'
+              : 'Box Score'}
         </button>
       </div>
     </div>
@@ -254,14 +267,14 @@ export function ScoresView({
   const statusSections = [
     { key: 'live', title: 'Live Now', items: groupedFiltered.live },
     {
+      key: 'final',
+      title: `Completed & Final Results (${groupedFiltered.final.length})`,
+      items: groupedFiltered.final,
+    },
+    {
       key: 'upcoming',
       title: `Upcoming Matchups (${groupedFiltered.upcoming.length})`,
       items: groupedFiltered.upcoming,
-    },
-    {
-      key: 'final',
-      title: `2026 Final Results (${groupedFiltered.final.length})`,
-      items: groupedFiltered.final,
     },
   ].filter((section) => section.items.length > 0);
 

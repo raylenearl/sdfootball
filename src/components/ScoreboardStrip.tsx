@@ -3,8 +3,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Game, ScoreSectionFilter } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
-  formatScoreboardOrder,
   getLeagueBadgeLabel,
+  orderScoreTickerGames,
 } from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
@@ -24,11 +24,7 @@ export function ScoreboardStrip({
   onOpenScores,
 }: ScoreboardStripProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const allOrdered = formatScoreboardOrder(games);
-  const liveGames = allOrdered.filter((g) => g.status === 'live');
-  const upcomingGames = allOrdered.filter((g) => g.status === 'upcoming');
-  const recentFinals = allOrdered.filter((g) => g.status === 'final').slice(0, 30);
-  const ordered = [...liveGames, ...upcomingGames, ...recentFinals];
+  const ordered = orderScoreTickerGames(games, 30);
 
   const scrollBy = (dir: number) => {
     scrollRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
@@ -108,10 +104,20 @@ export function ScoreboardStrip({
                   <div className="flex items-center justify-between gap-1 text-[10px] font-semibold tracking-tight leading-tight">
                     <span
                       className={
-                        isLive ? 'text-[#663333]' : 'text-[#595c60]'
+                        isLive
+                          ? 'text-[#663333]'
+                          : game.status === 'final'
+                            ? 'text-[#151617] font-bold'
+                            : 'text-[#595c60]'
                       }
                     >
-                      {isLive ? `LIVE · ${game.statusText.split('·')[0].trim()}` : game.status === 'final' ? 'FINAL' : game.dateLabel}
+                      {isLive
+                        ? `LIVE · ${game.statusText.split('·')[0].trim()}`
+                        : game.status === 'final'
+                          ? game.timeLabel.includes('OT')
+                            ? 'FINAL · OT'
+                            : 'FINAL'
+                          : game.dateLabel}
                     </span>
                     <span className="text-[#767a80] shrink-0">{leagueShort}</span>
                   </div>

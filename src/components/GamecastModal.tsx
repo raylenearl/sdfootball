@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
 import { getLeagueBadgeLabel } from '../utils/sportsLogic';
-import { fetchGameSummary, type LiveGameSummary } from '../utils/liveScoreSync';
+import {
+  buildFallbackGameRecap,
+  fetchGameSummary,
+  type LiveGameSummary,
+} from '../utils/liveScoreSync';
 import { TeamLogo } from './TeamLogo';
 import { CopyLinkButton } from './CopyLinkButton';
 
@@ -46,6 +50,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
   }, [game.id, game.espnEventId, game.league, game.away.code, game.home.code, game.status]);
 
   const isLive = game.status === 'live';
+  const isFinal = game.status === 'final';
   const statRows =
     summary && summary.statComparison.length > 0
       ? summary.statComparison
@@ -54,8 +59,14 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
     summary && summary.scoringPlays.length > 0
       ? summary.scoringPlays
       : game.scoringPlays;
-  const storyline =
-    game.status === 'final' && summary?.headline ? summary.headline : game.headlineNote;
+  const recapHeadline = isFinal ? summary?.headline : undefined;
+  const recapParagraphs = isFinal
+    ? summary && summary.recapParagraphs.length > 0
+      ? summary.recapParagraphs
+      : buildFallbackGameRecap(game, summary)
+    : [];
+  const attendanceLabel = game.attendance || summary?.attendance;
+  const storyline = !isFinal ? game.headlineNote : undefined;
 
   return (
     <div
@@ -136,7 +147,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
               <div className="text-[11px] text-[#767a80] mt-1.5">{game.venueName}</div>
               <div className="text-[11px] text-[#767a80]">
                 {game.network}
-                {game.attendance ? ` · Att. ${game.attendance}` : ''}
+                {attendanceLabel ? ` · Att. ${attendanceLabel}` : ''}
               </div>
             </div>
 
@@ -247,6 +258,32 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                 </table>
               </div>
             </div>
+          )}
+
+          {isFinal && recapParagraphs.length > 0 && (
+            <section
+              aria-label="Game Recap"
+              className="rounded-lg border border-[#e9eaec] bg-[#fafafa] p-4 space-y-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-bold text-[#663333] font-body uppercase tracking-wide">
+                  Game Recap
+                </h3>
+                {loadingSummary && (
+                  <span className="text-[11px] text-[#767a80]">Updating recap…</span>
+                )}
+              </div>
+              {recapHeadline && (
+                <h4 className="text-sm font-bold text-[#151617] leading-snug">
+                  {recapHeadline}
+                </h4>
+              )}
+              <div className="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[#34373b]">
+                {recapParagraphs.map((para, idx) => (
+                  <p key={`recap-${idx}`}>{para}</p>
+                ))}
+              </div>
+            </section>
           )}
 
           {storyline && (
