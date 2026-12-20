@@ -11,7 +11,7 @@ import {
   SD_VENUES,
   TEAM_CODE_LOGO_PATHS,
 } from '../data/sdSportsData';
-import { SDFN_SOCIALS } from '../components/SocialLinks';
+import { SDFN_ARCHIVES_URL, SDFN_SOCIALS } from '../components/SocialLinks';
 import type { Game } from '../types';
 import {
   filterArticles,
@@ -65,6 +65,35 @@ test('SDFN social profiles include Instagram, X, and YouTube with exact handles 
   assert.equal(byId.x.href, 'https://x.com/sdfootball');
   assert.equal(byId.youtube.handle, '@sdfootball');
   assert.equal(byId.youtube.href, 'https://www.youtube.com/@sdfootball');
+  assert.equal(SDFN_ARCHIVES_URL, 'https://sdfnarchives.blogspot.com/');
+});
+
+test('favicon files exist in valid ICO and PNG formats rather than raw JPEG bytes', () => {
+  const icoPaths = ['public/favicon.ico', 'favicon.ico'];
+  for (const relPath of icoPaths) {
+    const buf = fs.readFileSync(path.join(process.cwd(), relPath));
+    assert.ok(buf.length > 500, `Expected non-empty ${relPath}`);
+    assert.deepEqual(
+      [buf[0], buf[1], buf[2], buf[3]],
+      [0x00, 0x00, 0x01, 0x00],
+      `Expected valid ICO header in ${relPath}`
+    );
+  }
+
+  const pngPaths = [
+    'public/favicon-32x32.png',
+    'public/favicon-192x192.png',
+    'public/apple-touch-icon.png',
+  ];
+  for (const relPath of pngPaths) {
+    const buf = fs.readFileSync(path.join(process.cwd(), relPath));
+    assert.ok(buf.length > 500, `Expected non-empty ${relPath}`);
+    assert.deepEqual(
+      [buf[0], buf[1], buf[2], buf[3]],
+      [0x89, 0x50, 0x4e, 0x47],
+      `Expected valid PNG header in ${relPath}`
+    );
+  }
 });
 
 test('every single San Diego football team has its complete 2026 results matching its official W-L record', () => {

@@ -26,6 +26,8 @@ export const SDFN_SOCIALS: SocialProfile[] = [
   },
 ];
 
+export const SDFN_ARCHIVES_URL = 'https://sdfnarchives.blogspot.com/';
+
 export function SocialIcon({
   id,
   className = 'w-4 h-4',

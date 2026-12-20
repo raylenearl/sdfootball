@@ -33,7 +33,7 @@ import { ScheduleView } from './components/ScheduleView';
 import { ScoreboardStrip } from './components/ScoreboardStrip';
 import { ScoresView } from './components/ScoresView';
 import { SearchModal } from './components/SearchModal';
-import { SDFN_SOCIALS, SocialIcon } from './components/SocialLinks';
+import { SDFN_ARCHIVES_URL, SDFN_SOCIALS, SocialIcon } from './components/SocialLinks';
 import { StandingsView } from './components/StandingsView';
 import { TeamHubView } from './components/TeamHubView';
 import { TeamsView } from './components/TeamsView';
@@ -320,6 +320,14 @@ export default function App() {
               >
                 My Football Teams
               </button>
+              <a
+                href={SDFN_ARCHIVES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white inline-flex items-center gap-1"
+              >
+                <span>Archives</span>
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

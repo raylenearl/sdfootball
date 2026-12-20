@@ -1,6 +1,6 @@
-import { Bookmark, MapPin, Plus, Star } from 'lucide-react';
+import { Archive, Bookmark, ExternalLink, MapPin, Plus, Star } from 'lucide-react';
 import type { Team, TeamId, Venue } from '../types';
-import { SDFN_SOCIALS, SocialIcon } from './SocialLinks';
+import { SDFN_ARCHIVES_URL, SDFN_SOCIALS, SocialIcon } from './SocialLinks';
 import { TeamLogo } from './TeamLogo';
 
 interface LeftRailProps {
@@ -174,6 +174,27 @@ export function LeftRail({
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href={SDFN_ARCHIVES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full px-4 py-2.5 flex items-center gap-2.5 text-left hover:bg-[#f7f8f9] transition-colors group"
+            >
+              <span className="w-7 h-7 rounded-md bg-[#f2f3f5] group-hover:bg-[#663333] text-[#45484c] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <Archive className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] font-semibold text-[#595c60] flex items-center gap-1">
+                  <span>Blogger Site</span>
+                  <ExternalLink className="w-2.5 h-2.5 opacity-70" aria-hidden="true" />
+                </div>
+                <div className="text-[12px] font-medium text-[#151617] group-hover:text-[#663333] truncate">
+                  SDFN Archives
+                </div>
+              </div>
+            </a>
+          </li>
         </ul>
       </div>
     </aside>

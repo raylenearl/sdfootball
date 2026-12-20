@@ -1,6 +1,6 @@
-import { Search } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import type { NavTab } from '../types';
-import { SDFN_SOCIALS, SocialIcon } from './SocialLinks';
+import { SDFN_ARCHIVES_URL, SDFN_SOCIALS, SocialIcon } from './SocialLinks';
 
 interface TopNavProps {
   activeTab: NavTab;
@@ -54,6 +54,15 @@ export function TopNav({ activeTab, onSelectTab, onOpenSearch }: TopNavProps) {
               </button>
             );
           })}
+          <a
+            href={SDFN_ARCHIVES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative h-full px-3 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1 text-[#c9cccf] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60"
+          >
+            <span>Archives</span>
+            <ExternalLink className="w-3 h-3 opacity-75" aria-hidden="true" />
+          </a>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -87,7 +96,7 @@ export function TopNav({ activeTab, onSelectTab, onOpenSearch }: TopNavProps) {
 
       <nav
         aria-label="Mobile navigation"
-        className="flex md:hidden items-center border-t border-white/10 bg-[#232425] px-1"
+        className="flex md:hidden items-center border-t border-white/10 bg-[#232425] px-1 overflow-x-auto no-scrollbar"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
@@ -96,7 +105,7 @@ export function TopNav({ activeTab, onSelectTab, onOpenSearch }: TopNavProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`relative flex-1 py-2.5 text-[12px] font-semibold whitespace-nowrap text-center transition-colors cursor-pointer ${
+              className={`relative flex-1 py-2.5 px-1.5 text-[11px] sm:text-[12px] font-semibold whitespace-nowrap text-center transition-colors cursor-pointer ${
                 isActive ? 'text-white' : 'text-[#c9cccf]'
               }`}
             >
@@ -110,6 +119,15 @@ export function TopNav({ activeTab, onSelectTab, onOpenSearch }: TopNavProps) {
             </button>
           );
         })}
+        <a
+          href={SDFN_ARCHIVES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative flex-1 py-2.5 px-1.5 text-[11px] sm:text-[12px] font-semibold whitespace-nowrap text-center transition-colors text-[#c9cccf] hover:text-white inline-flex items-center justify-center gap-1"
+        >
+          <span>Archives</span>
+          <ExternalLink className="w-2.5 h-2.5 opacity-75 shrink-0" aria-hidden="true" />
+        </a>
       </nav>
     </header>
   );
