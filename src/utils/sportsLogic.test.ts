@@ -249,6 +249,14 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
     const keys = new Set(story.honorees?.items.map((p) => `${p.name}-${p.school}`));
     assert.equal(keys.size, 26, `Expected 26 unique honorees on ${id}`);
   }
+  const jucoRoundup = SD_ARTICLES.find((a) => a.id === 'a-sd-juco-fb-roundup');
+  assert.ok(jucoRoundup, 'Expected a-sd-juco-fb-roundup in SD_ARTICLES');
+  assert.equal(jucoRoundup.imageUrl, '/assets/aistudio/565A4468_125b22ed.jpg');
+  const jucoDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/565A4468_125b22ed.jpg');
+  assert.ok(fs.existsSync(jucoDiskPath), `Expected JuCo photo on disk: ${jucoDiskPath}`);
+  assert.ok(fs.statSync(jucoDiskPath).size > 10000);
+  assert.ok(jucoRoundup.caption.includes('Bobby Cameron'));
+  assert.ok(jucoRoundup.caption.includes('Photo Credit: Nicole Noel Photography'));
 });
 
 test('2026 Poinsettia Bowl and Holiday Bowl are scheduled at Snapdragon Stadium without polluting SDSU Football', () => {

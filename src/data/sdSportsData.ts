@@ -2877,8 +2877,10 @@ export const SD_ARTICLES: Article[] = [
     publishedAgo: 'Dec 2026',
     readTime: '4 min read',
     visualKey: 'juco-fb-night',
-    imageAlt: 'San Diego County 3C2A JuCo football playoffs editorial graphic for Southwestern, Mesa, and Grossmont',
-    caption: 'Three San Diego County JuCo football programs — Southwestern (10-3), San Diego Mesa (9-3), and Grossmont (7-4) — reached the 2026 3C2A playoffs.',
+    imageUrl: '/assets/aistudio/565A4468_125b22ed.jpg',
+    imageObjectPosition: 'object-center',
+    imageAlt: 'Southwestern Jaguars wide receiver Bobby Cameron (#12) breaking past San Diego Mesa defenders (Photo Credit: Nicole Noel Photography)',
+    caption: 'Southwestern Jaguars WR Bobby Cameron (#12) battles San Diego Mesa defenders in 2026 county rivalry action. Photo Credit: Nicole Noel Photography.',
     body: [
       'San Diego County’s 3C2A community college football programs turned heads statewide throughout Fall 2026. In Chula Vista, Southwestern College head coach Oscar Rodriguez Jr. led the Jaguars to a 10-3 season, sweeping all three county rivals — Grossmont (52-10), San Diego Mesa (44-42 in triple overtime), and Palomar (24-10) — before upsetting #2 Riverside City 31-24 in overtime on November 21 and pushing top-seeded Saddleback to overtime (24-17) in the Southern California Regional Championship Game on November 28.',
       'In Kearny Mesa, Gary Watkins’ San Diego Mesa Olympians (9-3, 5-2 SCFA National Southern) featured Helix alum Ryland Jessee at quarterback, Monte Vista product Alex Villanueva at running back, and 6-foot-5 wideout Maclane Watkins — knocking off Mt. SAC 20-19, routing Palomar 48-14, and outlasting Riverside City 45-42 to earn the #4 SoCal regional seed.',
