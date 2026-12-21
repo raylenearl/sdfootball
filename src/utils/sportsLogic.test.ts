@@ -233,6 +233,22 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   ]) {
     assert.ok(rebText.includes(phrase), `Expected Rebellion story to include "${phrase}"`);
   }
+
+  for (const [id, expectedImage] of [
+    ['a-sdfn-top26-qbs-2026', '/assets/aistudio/565A5199-XL_9e1990ea.jpg'],
+    ['a-sdfn-top26-dl-2026', '/assets/aistudio/565A3910-XL_0c867c63.jpg'],
+  ] as const) {
+    const story = SD_ARTICLES.find((a) => a.id === id);
+    assert.ok(story, `Expected ${id} in SD_ARTICLES`);
+    assert.equal(story.imageUrl, expectedImage);
+    const diskPath = path.join(process.cwd(), 'public', expectedImage.replace(/^\//, ''));
+    assert.ok(fs.existsSync(diskPath), `Expected Top 26 photo on disk: ${diskPath}`);
+    assert.ok(fs.statSync(diskPath).size > 10000);
+    assert.ok(story.caption.includes('Photo Credit: Nicole Noel Photography'));
+    assert.equal(story.honorees?.items.length, 26);
+    const keys = new Set(story.honorees?.items.map((p) => `${p.name}-${p.school}`));
+    assert.equal(keys.size, 26, `Expected 26 unique honorees on ${id}`);
+  }
 });
 
 test('2026 Poinsettia Bowl and Holiday Bowl are scheduled at Snapdragon Stadium without polluting SDSU Football', () => {

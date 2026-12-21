@@ -125,13 +125,21 @@ export function ArticleModal({
           </div>
 
           <figure className="mt-5">
-            <div className="rounded-lg overflow-hidden">
-              <EditorialVisual
-                article={article}
-                team={team}
-                aspectClass={article.imageUrl ? 'aspect-[16/9] max-h-[480px]' : 'aspect-[24/9]'}
+            {article.imageUrl ? (
+              <img
+                src={article.imageUrl}
+                alt={article.imageAlt}
+                className="block w-auto max-w-full h-auto max-h-[720px] mx-auto rounded-lg"
               />
-            </div>
+            ) : (
+              <div className="rounded-lg overflow-hidden">
+                <EditorialVisual
+                  article={article}
+                  team={team}
+                  aspectClass="aspect-[24/9]"
+                />
+              </div>
+            )}
             <figcaption className="mt-2 text-xs text-[#767a80]">{article.caption}</figcaption>
           </figure>
 
@@ -212,6 +220,35 @@ export function ArticleModal({
                   );
                 })}
               </ul>
+            </section>
+          )}
+
+          {article.honorees && article.honorees.items.length > 0 && (
+            <section className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden w-full">
+              <div className="bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 border-b border-[#663333] flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-sm sm:text-[15px] font-bold tracking-tight font-body">
+                  {article.honorees.title}
+                </h2>
+                {article.honorees.subtitle && (
+                  <span className="text-xs text-white/75">{article.honorees.subtitle}</span>
+                )}
+              </div>
+              <ol className="grid grid-cols-1 md:grid-cols-2 bg-white">
+                {article.honorees.items.map((player) => (
+                  <li
+                    key={`${player.name}-${player.school}`}
+                    className="px-4 sm:px-5 py-2.5 flex items-baseline justify-between gap-3 text-sm border-b border-[#e4e6e8] last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0 md:odd:border-r md:odd:border-[#e4e6e8]"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-semibold text-[#151617]">{player.name}</span>
+                      <span className="text-[#595c60] ml-1.5">({player.school})</span>
+                    </div>
+                    <span className="text-xs font-semibold text-[#663333] tabular-nums shrink-0">
+                      {player.classYear}
+                    </span>
+                  </li>
+                ))}
+              </ol>
             </section>
           )}
 

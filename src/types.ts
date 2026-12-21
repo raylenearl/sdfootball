@@ -200,6 +200,11 @@ export interface Article {
     title: string;
     items: { week: string; date: string; matchup: string; note?: string }[];
   };
+  honorees?: {
+    title: string;
+    subtitle?: string;
+    items: { name: string; school: string; classYear: string }[];
+  };
   pullQuote?: string;
   keyNumbers?: { label: string; value: string }[];
 }
