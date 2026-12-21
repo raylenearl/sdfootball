@@ -2345,7 +2345,9 @@ export const SD_ARTICLES: Article[] = [
     readTime: '7 min read',
     sourceName: 'San Diego Football Network',
     visualKey: 'nfl-week15-recap',
-    imageAlt: 'NFL Week 15 Recap editorial graphic highlighting Carolina Panthers, Buffalo Bills, Detroit Lions, and San Francisco 49ers',
+    imageUrl: '/assets/aistudio/IMG_0282_ab435472.JPG',
+    imageObjectPosition: 'object-center',
+    imageAlt: 'NFL shield painted at the 50-yard line on a football field',
     caption: 'Week 15 delivered three division clinchers (Buffalo, Carolina, Jacksonville), an NFC North tie atop the standings after Detroit’s Sunday night road win, and a Monday night finale between New England and Kansas City.',
     isLead: true,
     body: [
@@ -2510,8 +2512,10 @@ export const SD_ARTICLES: Article[] = [
     publishedAgo: 'Dec 19, 2026',
     readTime: '4 min read',
     visualKey: 'hero-sd-bowls',
-    imageAlt: 'San Diego Bowl Week editorial graphic for Poinsettia Bowl and Holiday Bowl at Snapdragon Stadium',
-    caption: 'Snapdragon Stadium hosts both the revived SDCCU Poinsettia Bowl (Dec. 23, 4:30 PM PT) and The Onion Holiday Bowl (Dec. 28, 2:00 PM PT), both airing on The CW.',
+    imageUrl: '/assets/aistudio/image1_c75c4cde.jpeg',
+    imageObjectPosition: 'object-top',
+    imageAlt: 'Arizona Wildcats #12 wearing a Holiday Bowl jersey patch standing on the field as a referee raises both arms (Photo Credit: Nicole Noel Photography)',
+    caption: 'Arizona (#12) takes the field in Holiday Bowl action at Snapdragon Stadium, which hosts both the revived SDCCU Poinsettia Bowl (Dec. 23, 4:30 PM PT) and The Onion Holiday Bowl (Dec. 28, 2:00 PM PT) on The CW. Photo Credit: Nicole Noel Photography.',
     isSecondary: true,
     body: [
       'For the first time since 2016, San Diego is a two-bowl town again. The San Diego Bowl Game Association officially revived the SDCCU Poinsettia Bowl at Snapdragon Stadium for 2026, kicking off a doubleheader week that pairs the returning Pac-12 bowl on Wednesday, December 23 (4:30 PM PT, The CW) with the 47th annual The Onion Holiday Bowl on Monday, December 28 (2:00 PM PT, The CW).',

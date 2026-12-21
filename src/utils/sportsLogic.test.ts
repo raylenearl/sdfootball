@@ -335,6 +335,18 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
   assert.ok(article, 'Expected NFL Week 15 recap article in SD_ARTICLES');
   assert.equal(article?.league, 'NFL');
   assert.equal(article?.visualKey, 'nfl-week15-recap');
+  assert.equal(article?.imageUrl, '/assets/aistudio/IMG_0282_ab435472.JPG');
+  const nflPhotoDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/IMG_0282_ab435472.JPG');
+  assert.ok(fs.existsSync(nflPhotoDiskPath), `Expected NFL photo on disk: ${nflPhotoDiskPath}`);
+  assert.ok(fs.statSync(nflPhotoDiskPath).size > 10000);
+
+  const bowlWeek = SD_ARTICLES.find((a) => a.id === 'a-sd-bowl-week');
+  assert.ok(bowlWeek, 'Expected a-sd-bowl-week in SD_ARTICLES');
+  assert.equal(bowlWeek?.imageUrl, '/assets/aistudio/image1_c75c4cde.jpeg');
+  const holidayPhotoDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/image1_c75c4cde.jpeg');
+  assert.ok(fs.existsSync(holidayPhotoDiskPath), `Expected Holiday Bowl photo on disk: ${holidayPhotoDiskPath}`);
+  assert.ok(fs.statSync(holidayPhotoDiskPath).size > 10000);
+  assert.ok(bowlWeek?.caption.includes('Photo Credit: Nicole Noel Photography'));
   assert.ok(article?.sections && article.sections.length >= 4);
   assert.ok(
     article?.sections?.some((s) => /Players of the Week/i.test(s.heading ?? '')),
