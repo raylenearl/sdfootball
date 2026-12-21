@@ -2514,8 +2514,8 @@ export const SD_ARTICLES: Article[] = [
     visualKey: 'hero-sd-bowls',
     imageUrl: '/assets/aistudio/image1_c75c4cde.jpeg',
     imageObjectPosition: 'object-top',
-    imageAlt: 'Arizona Wildcats #12 wearing a Holiday Bowl jersey patch standing on the field as a referee raises both arms (Photo Credit: Nicole Noel Photography)',
-    caption: 'Arizona (#12) takes the field in Holiday Bowl action at Snapdragon Stadium, which hosts both the revived SDCCU Poinsettia Bowl (Dec. 23, 4:30 PM PT) and The Onion Holiday Bowl (Dec. 28, 2:00 PM PT) on The CW. Photo Credit: Nicole Noel Photography.',
+    imageAlt: 'Arizona Wildcats #12 Tré Spivey wearing a Holiday Bowl jersey patch standing on the field as a referee raises both arms (Photo Credit: Nicole Noel Photography)',
+    caption: 'Arizona’s Tré Spivey (#12) takes the field in Holiday Bowl action at Snapdragon Stadium, which hosts both the revived SDCCU Poinsettia Bowl (Dec. 23, 4:30 PM PT) and The Onion Holiday Bowl (Dec. 28, 2:00 PM PT) on The CW. Photo Credit: Nicole Noel Photography.',
     isSecondary: true,
     body: [
       'For the first time since 2016, San Diego is a two-bowl town again. The San Diego Bowl Game Association officially revived the SDCCU Poinsettia Bowl at Snapdragon Stadium for 2026, kicking off a doubleheader week that pairs the returning Pac-12 bowl on Wednesday, December 23 (4:30 PM PT, The CW) with the 47th annual The Onion Holiday Bowl on Monday, December 28 (2:00 PM PT, The CW).',

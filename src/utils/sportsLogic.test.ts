@@ -346,6 +346,7 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
   const holidayPhotoDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/image1_c75c4cde.jpeg');
   assert.ok(fs.existsSync(holidayPhotoDiskPath), `Expected Holiday Bowl photo on disk: ${holidayPhotoDiskPath}`);
   assert.ok(fs.statSync(holidayPhotoDiskPath).size > 10000);
+  assert.ok(bowlWeek?.caption.includes('Tré Spivey'));
   assert.ok(bowlWeek?.caption.includes('Photo Credit: Nicole Noel Photography'));
   assert.ok(article?.sections && article.sections.length >= 4);
   assert.ok(
