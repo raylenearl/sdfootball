@@ -395,17 +395,39 @@ test('search matches updated 2026 players, December sdfootball.net stories, coac
   const riveraSearch = searchSanDiegoSports('Ethan Rivera', data);
   assert.ok(riveraSearch.articles.some((a) => a.id === 'a-sdfn-top26-dl-2026'));
 
-  const mesaQbSearch = searchSanDiegoSports('Ryland Jessee', data);
+  const mesaQbSearch = searchSanDiegoSports('Ryland Jesee', data);
   assert.ok(mesaQbSearch.players.some((p) => p.team.id === 'mesa-fb'));
 
-  const grossmontQbSearch = searchSanDiegoSports('Antonio Meza', data);
+  const grossmontQbSearch = searchSanDiegoSports('Melvin Spicer', data);
   assert.ok(grossmontQbSearch.players.some((p) => p.team.id === 'grossmont-fb'));
+
+  const swcWrSearch = searchSanDiegoSports('Bobby Cameron', data);
+  assert.ok(swcWrSearch.players.some((p) => p.team.id === 'swc-fb'));
 
   const usdRbSearch = searchSanDiegoSports('Omar Mbakwe', data);
   assert.ok(usdRbSearch.players.some((p) => p.team.id === 'usd-fb'));
 
   const palomarQbSearch = searchSanDiegoSports('CarMyne Garcia', data);
   assert.ok(palomarQbSearch.players.some((p) => p.team.id === 'palomar-fb'));
+});
+
+test('all eight San Diego County football teams carry their complete official PDF rosters', () => {
+  const expectedCounts = {
+    'sdsu-fb': 108,
+    'usd-fb': 106,
+    'strike-force': 28,
+    'rebellion': 56,
+    'swc-fb': 103,
+    'mesa-fb': 95,
+    'grossmont-fb': 95,
+    'palomar-fb': 98,
+  } as const;
+  for (const [id, count] of Object.entries(expectedCounts)) {
+    const team = SD_TEAMS.find((t) => t.id === id);
+    assert.ok(team, `Expected ${id} in SD_TEAMS`);
+    assert.equal(team.roster.length, count, `${id} roster count mismatch`);
+    assert.ok(team.roster.every((p) => p.number && p.name && p.position));
+  }
 });
 
 test('toggleIdInList adds and removes football team ids idempotently', () => {

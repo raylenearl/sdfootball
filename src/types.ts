@@ -42,6 +42,10 @@ export interface Player {
   number: string;
   name: string;
   position: string;
+  height?: string;
+  weight?: string;
+  classYear?: string;
+  highSchool?: string;
   keyStatLabel: string;
   keyStatValue: string;
   secondaryStatLabel: string;

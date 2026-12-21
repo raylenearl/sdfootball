@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowLeft, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Search, Star } from 'lucide-react';
 import type { Article, Game, Team, TeamSubTab } from '../types';
 import { getSanDiegoOutcome } from '../utils/sportsLogic';
 import { EditorialVisual } from './EditorialVisual';
@@ -28,6 +28,20 @@ const SUB_TABS: { id: TeamSubTab; label: string }[] = [
   { id: 'news', label: 'News' },
 ];
 
+const ROSTER_POS_FILTERS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'DB', 'ST'] as const;
+type RosterPosFilter = (typeof ROSTER_POS_FILTERS)[number];
+
+function matchesRosterPosition(pos: string, filter: RosterPosFilter): boolean {
+  if (filter === 'ALL') return true;
+  const p = pos.toUpperCase();
+  if (filter === 'DL') return p.includes('DL') || p.includes('DE') || p.includes('DT') || p.includes('EDGE') || p === 'NT' || p === 'NG';
+  if (filter === 'DB') return p.includes('DB') || p === 'CB' || p === 'S' || p === 'FS' || p === 'SS';
+  if (filter === 'ST') return p === 'K' || p === 'P' || p.includes('K/P') || p.includes('P/K') || p.includes('LS');
+  if (filter === 'LB') return p.includes('LB');
+  if (filter === 'OL') return p.includes('OL') || p.includes('OT') || p.includes('OG') || p === 'C';
+  return p.split(/[\/\s·]+/).includes(filter);
+}
+
 export function TeamHubView({
   team,
   allGames,
@@ -42,11 +56,45 @@ export function TeamHubView({
   onSelectArticle,
 }: TeamHubViewProps) {
   const [internalSubTab, setInternalSubTab] = useState<TeamSubTab>('home');
+  const [rosterPos, setRosterPos] = useState<RosterPosFilter>('ALL');
+  const [rosterQuery, setRosterQuery] = useState('');
   const subTab = activeSubTab ?? internalSubTab;
   const setSubTab = (next: TeamSubTab) => {
     setInternalSubTab(next);
     onSubTabChange?.(next);
   };
+
+  useEffect(() => {
+    setRosterPos('ALL');
+    setRosterQuery('');
+  }, [team.id]);
+
+  const hasFullRoster = team.roster.some(
+    (p) => Boolean(p.height || p.weight || p.classYear || p.highSchool)
+  );
+  const hasClassYear = team.roster.some((p) => Boolean(p.classYear));
+  const yearColumnLabel = team.league === 'IFL' ? 'Exp' : 'Yr';
+  const schoolColumnLabel =
+    team.league === 'IFL'
+      ? 'Hometown'
+      : team.league === 'JUCO'
+        ? 'Hometown / High School'
+        : 'Hometown / School';
+  const rosterHeading = hasFullRoster
+    ? `${team.name} ${team.league === 'JUCO' ? '2026–27' : '2026'} Official Roster`
+    : `${team.name} Key Roster`;
+  const normalizedQuery = rosterQuery.trim().toLowerCase();
+  const filteredRoster = team.roster.filter((p) => {
+    if (!matchesRosterPosition(p.position, rosterPos)) return false;
+    if (!normalizedQuery) return true;
+    return (
+      p.name.toLowerCase().includes(normalizedQuery) ||
+      p.number.toLowerCase().includes(normalizedQuery) ||
+      p.position.toLowerCase().includes(normalizedQuery) ||
+      p.hometown.toLowerCase().includes(normalizedQuery) ||
+      (p.highSchool ?? '').toLowerCase().includes(normalizedQuery)
+    );
+  });
 
   const teamGamesDesc = allGames
     .filter(
@@ -414,38 +462,160 @@ export function TeamHubView({
 
       {subTab === 'roster' && (
         <div className="espn-card overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#e9eaec]">
-            <h2 className="text-base font-bold text-[#151617] font-body">{team.name} Key Roster</h2>
+          <div className="px-5 py-3.5 border-b border-[#e9eaec] space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-[#151617] font-body">
+                  {rosterHeading}
+                </h2>
+                {hasFullRoster && (
+                  <p className="text-xs text-[#595c60] mt-0.5 tabular-nums">
+                    Showing {filteredRoster.length} of {team.roster.length} players
+                  </p>
+                )}
+              </div>
+              {hasFullRoster && (
+                <div className="relative w-full sm:w-64">
+                  <Search
+                    className="w-3.5 h-3.5 text-[#767a80] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={rosterQuery}
+                    onChange={(e) => setRosterQuery(e.target.value)}
+                    placeholder="Filter name, #, or school..."
+                    aria-label={`Filter ${team.name} roster`}
+                    className="w-full pl-8 pr-3 py-1.5 rounded-md border border-[#dcdee0] bg-[#f8f9fa] text-xs text-[#151617] placeholder:text-[#767a80] focus:outline-none focus:ring-2 focus:ring-[#663333]/25 focus:border-[#663333]"
+                  />
+                </div>
+              )}
+            </div>
+            {hasFullRoster && (
+              <div
+                className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+                role="group"
+                aria-label="Filter roster by position"
+              >
+                {ROSTER_POS_FILTERS.map((pos) => {
+                  const active = rosterPos === pos;
+                  return (
+                    <button
+                      key={pos}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setRosterPos(pos)}
+                      className={`px-2.5 py-1 rounded text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[#663333] text-white'
+                          : 'bg-[#f1f2f4] text-[#45484c] hover:bg-[#e4e6e8]'
+                      }`}
+                    >
+                      {pos === 'ALL' ? 'All' : pos}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-[#fafafa] border-b border-[#e9eaec] text-[11px] text-[#595c60]">
-                <tr>
-                  <th className="text-left px-5 py-2.5 font-semibold">#</th>
-                  <th className="text-left px-4 py-2.5 font-semibold">Player</th>
-                  <th className="text-left px-4 py-2.5 font-semibold">Pos</th>
-                  <th className="text-right px-4 py-2.5 font-semibold">Primary Stat</th>
-                  <th className="text-right px-4 py-2.5 font-semibold">Secondary</th>
-                  <th className="text-left px-5 py-2.5 font-semibold">Hometown</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e9eaec]">
-                {team.roster.map((player) => (
-                  <tr key={player.name} className="hover:bg-[#fafafa]">
-                    <td className="px-5 py-3 font-mono-num text-xs text-[#767a80]">{player.number}</td>
-                    <td className="px-4 py-3 font-semibold text-[#151617]">{player.name}</td>
-                    <td className="px-4 py-3 text-xs text-[#595c60]">{player.position}</td>
-                    <td className="px-4 py-3 text-right font-mono-num text-xs font-semibold text-[#151617] whitespace-nowrap">
-                      {player.keyStatValue} {player.keyStatLabel}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono-num text-xs text-[#595c60] whitespace-nowrap">
-                      {player.secondaryStatValue} {player.secondaryStatLabel}
-                    </td>
-                    <td className="px-5 py-3 text-xs text-[#595c60]">{player.hometown}</td>
+            {hasFullRoster ? (
+              <table className="w-full text-sm">
+                <thead className="bg-[#fafafa] border-b border-[#e9eaec] text-[11px] text-[#595c60]">
+                  <tr>
+                    <th className="text-left px-5 py-2.5 font-semibold w-16">#</th>
+                    <th className="text-left px-4 py-2.5 font-semibold">Player</th>
+                    <th className="text-left px-3 py-2.5 font-semibold w-16">Pos</th>
+                    {hasClassYear && (
+                      <th className="text-left px-3 py-2.5 font-semibold w-16">{yearColumnLabel}</th>
+                    )}
+                    <th className="text-right px-3 py-2.5 font-semibold w-20">Ht</th>
+                    <th className="text-right px-3 py-2.5 font-semibold w-20">Wt</th>
+                    <th className="text-left px-5 py-2.5 font-semibold">{schoolColumnLabel}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#e9eaec]">
+                  {filteredRoster.length === 0 ? (
+                    <tr>
+                      <td colSpan={hasClassYear ? 7 : 6} className="px-5 py-8 text-center text-xs text-[#595c60]">
+                        No players match this position or search filter.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredRoster.map((player, idx) => {
+                      const hometownDiffers =
+                        player.hometown && player.hometown !== player.highSchool;
+                      return (
+                        <tr
+                          key={`${player.number}-${player.name}-${idx}`}
+                          className="hover:bg-[#fafafa]"
+                        >
+                          <td className="px-5 py-2.5 font-mono-num text-xs font-semibold text-[#663333] tabular-nums whitespace-nowrap">
+                            {player.number}
+                          </td>
+                          <td className="px-4 py-2.5 font-semibold text-[#151617] whitespace-nowrap">
+                            {player.name}
+                          </td>
+                          <td className="px-3 py-2.5 text-xs font-semibold text-[#45484c] whitespace-nowrap">
+                            {player.position}
+                          </td>
+                          {hasClassYear && (
+                            <td className="px-3 py-2.5 text-xs text-[#595c60] whitespace-nowrap">
+                              {player.classYear ?? '—'}
+                            </td>
+                          )}
+                          <td className="px-3 py-2.5 text-right font-mono-num text-xs text-[#151617] tabular-nums whitespace-nowrap">
+                            {player.height ?? '—'}
+                          </td>
+                          <td className="px-3 py-2.5 text-right font-mono-num text-xs text-[#151617] tabular-nums whitespace-nowrap">
+                            {player.weight ? `${player.weight}` : '—'}
+                          </td>
+                          <td className="px-5 py-2.5 text-xs text-[#595c60]">
+                            {hometownDiffers && player.highSchool ? (
+                              <>
+                                <span className="text-[#151617] font-medium">{player.hometown}</span>
+                                <span className="text-[#767a80]"> · {player.highSchool}</span>
+                              </>
+                            ) : (
+                              <span>{player.highSchool || player.hometown || '—'}</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            ) : (
+              <table className="w-full text-sm">
+                <thead className="bg-[#fafafa] border-b border-[#e9eaec] text-[11px] text-[#595c60]">
+                  <tr>
+                    <th className="text-left px-5 py-2.5 font-semibold">#</th>
+                    <th className="text-left px-4 py-2.5 font-semibold">Player</th>
+                    <th className="text-left px-4 py-2.5 font-semibold">Pos</th>
+                    <th className="text-right px-4 py-2.5 font-semibold">Primary Stat</th>
+                    <th className="text-right px-4 py-2.5 font-semibold">Secondary</th>
+                    <th className="text-left px-5 py-2.5 font-semibold">Hometown</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e9eaec]">
+                  {team.roster.map((player, idx) => (
+                    <tr key={`${player.number}-${player.name}-${idx}`} className="hover:bg-[#fafafa]">
+                      <td className="px-5 py-3 font-mono-num text-xs text-[#767a80]">{player.number}</td>
+                      <td className="px-4 py-3 font-semibold text-[#151617]">{player.name}</td>
+                      <td className="px-4 py-3 text-xs text-[#595c60]">{player.position}</td>
+                      <td className="px-4 py-3 text-right font-mono-num text-xs font-semibold text-[#151617] whitespace-nowrap">
+                        {player.keyStatValue} {player.keyStatLabel}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono-num text-xs text-[#595c60] whitespace-nowrap">
+                        {player.secondaryStatValue} {player.secondaryStatLabel}
+                      </td>
+                      <td className="px-5 py-3 text-xs text-[#595c60]">{player.hometown}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
         </div>
       )}

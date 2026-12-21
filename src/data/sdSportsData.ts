@@ -7,6 +7,8 @@ import type {
   Venue,
 } from '../types';
 import { ADDITIONAL_2026_GAMES } from './season2026Results';
+import { JUCO_ROSTERS } from './jucoRostersData';
+import { TEAM_ROSTERS } from './teamRostersData';
 
 export const TEAM_LOGO_PATHS: Record<TeamId, string> = {
   'sdsu-fb': '/assets/aistudio/San_Diego_State_Aztecs_f3d7544b.png',
@@ -250,17 +252,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'San Diego State went 5-1 at Snapdragon Stadium and 5-2 in its inaugural Pac-12 football slate — highlighted by a 22-20 upset at Boise State on Nov. 21 — to reach the Pac-12 Championship Game (falling 28-17 at Boise State). Now 6-7, Sean Lewis’ Aztecs face UNLV (8-4) in the Sheraton Hawaiʻi Bowl on December 24.',
-    roster: [
-      { number: '1', name: 'Stone Saunders', position: 'QB · Fr.', keyStatLabel: 'PASS', keyStatValue: '1,206', secondaryStatLabel: 'CMP / TD', secondaryStatValue: '95-190 · 4 TD', hometown: 'Harrisburg, PA' },
-      { number: '7', name: 'Jayden Denegal', position: 'QB · Sr.', keyStatLabel: 'PASS', keyStatValue: '899', secondaryStatLabel: 'CMP / TD', secondaryStatValue: '83-151 · 7 TD', hometown: 'Apple Valley, CA' },
-      { number: '5', name: 'Javion Kinnard', position: 'RB · So.', keyStatLabel: 'RUSH', keyStatValue: '930', secondaryStatLabel: 'CAR / YPC', secondaryStatValue: '154 · 6.0', hometown: 'San Diego, CA' },
-      { number: '23', name: 'Lucky Sutton', position: 'RB · Sr.', keyStatLabel: 'RUSH', keyStatValue: '711', secondaryStatLabel: 'CAR / TD', secondaryStatValue: '168 · 4 TD', hometown: 'San Diego, CA' },
-      { number: '28', name: 'Josiah Lucas', position: 'RB · Fr.', keyStatLabel: 'RUSH', keyStatValue: '169', secondaryStatLabel: 'CAR / YPC', secondaryStatValue: '42 · 4.0', hometown: 'San Diego, CA' },
-      { number: '11', name: 'Jaylon Hawkins', position: 'WR · So.', keyStatLabel: 'YDS', keyStatValue: '560', secondaryStatLabel: 'REC / AVG', secondaryStatValue: '33 · 17.0', hometown: 'Compton, CA' },
-      { number: '81', name: 'Nathan Acevedo', position: 'WR · Sr.', keyStatLabel: 'REC', keyStatValue: '40', secondaryStatLabel: 'YDS / AVG', secondaryStatValue: '470 · 11.8', hometown: 'San Diego, CA' },
-      { number: '19', name: 'Jordan Napier', position: 'WR · Jr.', keyStatLabel: 'REC', keyStatValue: '24', secondaryStatLabel: 'YDS', secondaryStatValue: '213', hometown: 'Fontana, CA' },
-      { number: '15', name: 'Bert Emanuel Jr.', position: 'WR/ATH · Sr.', keyStatLabel: 'REC', keyStatValue: '15', secondaryStatLabel: 'YDS / AVG', secondaryStatValue: '190 · 12.7', hometown: 'Houston, TX' },
-    ],
+    roster: TEAM_ROSTERS['sdsu-fb'] ?? [],
     teamStats: [
       { label: 'Pac-12 Record', value: '5-2', rank: '2nd Pac-12' },
       { label: 'Home Record', value: '5-1', rank: 'Snapdragon' },
@@ -295,16 +287,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'In Brandon Moore’s fourth season at Torero Stadium, USD closed 2026 on a three-game tear — beating Marist 41-40 in overtime, Drake 40-17 on the road, and Stetson 59-21 — to finish 6-5 (5-3 PFL) behind All-PFL senior quarterback Dom Nankil (2,717 passing yards, 17 passing TDs, 5 rushing TDs).',
-    roster: [
-      { number: '9', name: 'Dom Nankil', position: 'QB · Sr.', keyStatLabel: 'Pass Yds', keyStatValue: '2,717', secondaryStatLabel: 'TD / Comp', secondaryStatValue: '17 Pass · 5 Rush', hometown: 'Chula Vista, CA (Mater Dei)' },
-      { number: '22', name: 'Omar Mbakwe', position: 'RB', keyStatLabel: 'Role', keyStatValue: 'Lead Back', secondaryStatLabel: 'Conf.', secondaryStatValue: '5-3 PFL', hometown: 'San Diego, CA' },
-      { number: '8', name: 'Elijah Taylor', position: 'WR', keyStatLabel: 'Role', keyStatValue: 'Primary WR', secondaryStatLabel: 'Offense', secondaryStatValue: '271.7 Pass YPG', hometown: 'San Diego, CA' },
-      { number: '11', name: 'Christopher Hall', position: 'WR', keyStatLabel: 'Role', keyStatValue: 'Wideout', secondaryStatLabel: 'Finish', secondaryStatValue: 'W3 Streak', hometown: 'San Diego, CA' },
-      { number: '15', name: 'Cole Monach', position: 'WR', keyStatLabel: 'Role', keyStatValue: 'Slot WR', secondaryStatLabel: 'League', secondaryStatValue: 'PFL', hometown: 'San Diego, CA' },
-      { number: '84', name: 'Luke Morgan', position: 'WR', keyStatLabel: 'Role', keyStatValue: 'Receiver', secondaryStatLabel: 'League', secondaryStatValue: 'PFL', hometown: 'San Diego, CA' },
-      { number: '44', name: 'Jaden Williams', position: 'LB / ST', keyStatLabel: 'Honor', keyStatValue: 'PFL POTW', secondaryStatLabel: 'Unit', secondaryStatValue: 'Def. / ST', hometown: 'San Diego, CA' },
-      { number: '29', name: 'Emiliano Salazar', position: 'K', keyStatLabel: 'Unit', keyStatValue: 'Kicker', secondaryStatLabel: 'Record', secondaryStatValue: '6-5 (2026)', hometown: 'San Diego, CA' },
-    ],
+    roster: TEAM_ROSTERS['usd-fb'] ?? [],
     teamStats: [
       { label: '2026 Record', value: '6-5', rank: '5-3 PFL (T-4th)' },
       { label: 'Finish Streak', value: 'W3', rank: '140-78 Last 3' },
@@ -337,18 +320,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'San Diego Strike Force captured the 2026 IFL Western Conference regular-season crown at 14-4 (12-3 West) under head coach Taylor Genuser, earning the #1 West seed at Frontwave Arena. After outlasting Tucson 54-47 in the opening round, San Diego fell 43-37 to Arizona in the Western Conference Championship on August 9.',
-    roster: [
-      { number: '0', name: 'Kiael Kelly', position: 'QB', keyStatLabel: 'Role', keyStatValue: 'Dual-Threat', secondaryStatLabel: 'Record', secondaryStatValue: '14-4 (#1 West)', hometown: 'Tampa, FL' },
-      { number: '8', name: 'Nate Davis', position: 'QB', keyStatLabel: 'Role', keyStatValue: 'Vet QB', secondaryStatLabel: 'Conf.', secondaryStatValue: '12-3 West', hometown: 'Bellaire, OH' },
-      { number: '1', name: 'Edward Vander', position: 'RB', keyStatLabel: 'POS', keyStatValue: 'Lead RB', secondaryStatLabel: 'Venue', secondaryStatValue: 'Frontwave', hometown: 'Long Beach, CA' },
-      { number: '2', name: 'Shane Hooks', position: 'WR', keyStatLabel: 'POS', keyStatValue: 'WR', secondaryStatLabel: 'Playoffs', secondaryStatValue: 'West Final', hometown: 'Orlando, FL' },
-      { number: '4', name: 'Dallas Daniels', position: 'WR', keyStatLabel: 'POS', keyStatValue: 'WR', secondaryStatLabel: 'Playoffs', secondaryStatValue: 'West Final', hometown: 'Jackson, MS' },
-      { number: '9', name: 'Jalen Sample', position: 'WR', keyStatLabel: 'POS', keyStatValue: 'WR', secondaryStatLabel: 'Unit', secondaryStatValue: 'Receiving', hometown: 'San Diego, CA' },
-      { number: '14', name: 'Cole Blackman', position: 'WR', keyStatLabel: 'POS', keyStatValue: 'WR', secondaryStatLabel: 'Unit', secondaryStatValue: 'Receiving', hometown: 'Glen Allen, VA' },
-      { number: '3', name: 'Devin Hafford', position: 'DB', keyStatLabel: 'POS', keyStatValue: 'DB', secondaryStatLabel: 'Defense', secondaryStatValue: 'Ballhawk', hometown: 'Atascocita, TX' },
-      { number: '10', name: 'Royce See', position: 'LB', keyStatLabel: 'POS', keyStatValue: 'LB', secondaryStatLabel: 'Unit', secondaryStatValue: 'Defense', hometown: 'Shepherd, TX' },
-      { number: '13', name: 'Sidney Houston Jr.', position: 'DL', keyStatLabel: 'POS', keyStatValue: 'DL', secondaryStatLabel: 'Unit', secondaryStatValue: 'Pass Rush', hometown: 'Cahokia, IL' },
-    ],
+    roster: TEAM_ROSTERS['strike-force'] ?? [],
     teamStats: [
       { label: '2026 Record', value: '14-4', rank: '.778 Win%' },
       { label: 'IFL West Finish', value: '1st', rank: '12-3 West (#1 Seed)' },
@@ -383,16 +355,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'San Diego Rebellion won the 2026 WNFC Western Conference and Pacific Division under head coach Knengi Martin, posting five shutouts en route to their second IX Cup appearance (7-2 overall). Their 2027 schedule opens March 27 with a championship rematch at Texas Elite before the April 3 home opener vs. Los Angeles.',
-    roster: [
-      { number: '17', name: 'Danny Trainor', position: 'QB/WR', keyStatLabel: 'Pass Yds', keyStatValue: '449', secondaryStatLabel: 'Pass TD', secondaryStatValue: '5', hometown: 'San Diego, CA' },
-      { number: '8', name: 'Alia Karmali', position: 'QB/ATH', keyStatLabel: 'Role', keyStatValue: 'Dual-Threat', secondaryStatLabel: 'Record', secondaryStatValue: '7-2', hometown: 'San Diego, CA' },
-      { number: '1', name: 'Brittani Lusain', position: 'OLB', keyStatLabel: 'Role', keyStatValue: 'Edge Anchor', secondaryStatLabel: 'Shutouts', secondaryStatValue: '5 in 2026', hometown: 'San Diego, CA' },
-      { number: '84', name: 'Jocelyn Charette', position: 'P', keyStatLabel: 'Honor', keyStatValue: 'ST POY', secondaryStatLabel: 'League', secondaryStatValue: 'WNFC', hometown: 'San Diego, CA' },
-      { number: '10', name: 'Katie Claxton', position: 'SB/OLB', keyStatLabel: 'Role', keyStatValue: 'Two-Way', secondaryStatLabel: 'Div.', secondaryStatValue: '1st Pacific', hometown: 'San Diego, CA' },
-      { number: '12', name: 'Kesz Wesley', position: 'WR/ATH', keyStatLabel: 'Role', keyStatValue: 'Playmaker', secondaryStatLabel: 'Finish', secondaryStatValue: 'IX Cup Final', hometown: 'San Diego, CA' },
-      { number: '75', name: 'Regina Escoto Macias', position: 'OL/DL', keyStatLabel: 'Role', keyStatValue: 'Trenches', secondaryStatLabel: 'Team', secondaryStatValue: '238-73 Diff', hometown: 'San Diego, CA' },
-      { number: '47', name: 'Knengi Martin', position: 'HC/TE', keyStatLabel: 'Role', keyStatValue: 'Head Coach', secondaryStatLabel: 'Postseason', secondaryStatValue: '2-1 (2026)', hometown: 'San Diego, CA' },
-    ],
+    roster: TEAM_ROSTERS['rebellion'] ?? [],
     teamStats: [
       { label: '2026 Overall', value: '7-2', rank: '5 Shutouts' },
       { label: 'Division Finish', value: '1st', rank: 'WNFC West Champs' },
@@ -427,15 +390,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'Southwestern College delivered a historic 10-3 campaign under head coach Oscar Rodriguez Jr. — sweeping county rivals Grossmont (52-10), San Diego Mesa (44-42, 3OT), and Palomar (24-10), upsetting #2 Riverside City 31-24 in OT in the SCFA semifinals, and pushing #1 Saddleback to overtime (24-17) in the 3C2A SoCal Championship on November 28.',
-    roster: [
-      { number: '4', name: 'Caleb Blocker', position: 'RB', keyStatLabel: 'Honor', keyStatValue: '1st Team All-NSL', secondaryStatLabel: 'Milestone', secondaryStatValue: '1,000+ Yds', hometown: 'South Bay, CA' },
-      { number: '11', name: 'Brady Eads', position: 'LB', keyStatLabel: 'POS', keyStatValue: 'LB', secondaryStatLabel: 'Recruiting', secondaryStatValue: 'FBS/FCS Offers', hometown: 'San Diego, CA' },
-      { number: '7', name: 'Niko Ta’a', position: 'LB', keyStatLabel: 'POS', keyStatValue: 'LB', secondaryStatLabel: 'Profile', secondaryStatValue: 'D1 Prospect', hometown: 'Chula Vista, CA' },
-      { number: '99', name: 'Damarrion White', position: 'DL', keyStatLabel: 'POS', keyStatValue: 'DL', secondaryStatLabel: 'Origin', secondaryStatValue: 'Ex-Fresno St', hometown: 'San Diego, CA' },
-      { number: '91', name: 'David Peevy', position: 'DL', keyStatLabel: 'POS', keyStatValue: 'DL', secondaryStatLabel: 'Origin', secondaryStatValue: 'Ex-USC', hometown: 'San Diego, CA' },
-      { number: '55', name: 'Malik Brooks', position: 'DL', keyStatLabel: 'POS', keyStatValue: 'DL', secondaryStatLabel: 'Origin', secondaryStatValue: 'Ex-USC / KU', hometown: 'Chula Vista, CA' },
-      { number: '72', name: 'Robert Martinez', position: 'OL', keyStatLabel: 'Commit', keyStatValue: 'North Texas', secondaryStatLabel: 'Team', secondaryStatValue: '10-3', hometown: 'Chula Vista, CA' },
-    ],
+    roster: JUCO_ROSTERS['swc-fb'] ?? [],
     teamStats: [
       { label: '2026 Record', value: '10-3', rank: '.769 Win%' },
       { label: 'San Diego County Derbies', value: '3-0', rank: 'GRMT · MESA · PAL' },
@@ -470,14 +425,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'Head coach Gary Watkins guided San Diego Mesa College to a stellar 9-3 season (5-2 SCFA National Southern) and the No. 4 seed in the 3C2A SoCal playoffs — highlighted by a 45-42 win over Riverside City, a 48-14 county win over Palomar, and a 20-19 thriller over Mt. SAC before falling at #1 Saddleback.',
-    roster: [
-      { number: '12', name: 'Ryland Jessee', position: 'QB · RS-So.', keyStatLabel: 'High School', keyStatValue: 'Helix HS', secondaryStatLabel: 'Team', secondaryStatValue: '9-3 (#4 Seed)', hometown: 'La Mesa, CA' },
-      { number: '2', name: 'Alex Villanueva', position: 'RB · So.', keyStatLabel: 'High School', keyStatValue: 'Monte Vista', secondaryStatLabel: 'Conf.', secondaryStatValue: '5-2 SCFA', hometown: 'Spring Valley, CA' },
-      { number: '81', name: 'Maclane Watkins', position: 'WR · 6-5', keyStatLabel: 'Profile', keyStatValue: '6-5 Target', secondaryStatLabel: 'Playoffs', secondaryStatValue: 'SoCal Semi', hometown: 'San Diego, CA' },
-      { number: '64', name: 'Alejandro Tejada', position: 'IOL · So.', keyStatLabel: 'High School', keyStatValue: 'Granite Hills', secondaryStatLabel: 'Unit', secondaryStatValue: 'O-Line', hometown: 'El Cajon, CA' },
-      { number: '77', name: 'Geovanni Paulsen', position: 'OT · So.', keyStatLabel: 'High School', keyStatValue: 'Mira Mesa', secondaryStatLabel: 'Unit', secondaryStatValue: 'O-Line', hometown: 'San Diego, CA' },
-      { number: '9', name: 'Jack Metzler', position: 'EDGE · RS-So.', keyStatLabel: 'High School', keyStatValue: 'Horizon HS', secondaryStatLabel: 'Unit', secondaryStatValue: 'Pass Rush', hometown: 'San Diego, CA' },
-    ],
+    roster: JUCO_ROSTERS['mesa-fb'] ?? [],
     teamStats: [
       { label: '2026 Record', value: '9-3', rank: '.750 Win%' },
       { label: 'SCFA National South', value: '5-2', rank: 'T-3rd Conf.' },
@@ -512,18 +460,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'Under head coach Mason Mitchell, East County’s Grossmont College Griffins went 7-4 (4-1 SCFA American Pacific) in 2026 — opening 57-6 over Compton and averaging 30.4 points and 377.1 yards per game to earn a berth in the inaugural SCFA American Division playoffs.',
-    roster: [
-      { number: '7', name: 'Antonio Meza', position: 'QB · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Pass Off.', secondaryStatLabel: 'Team Pass', secondaryStatValue: '195.6 YPG', hometown: 'East County, San Diego' },
-      { number: '12', name: 'Melvin Spicer IV', position: 'QB · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Quarterback', secondaryStatLabel: 'Team PPG', secondaryStatValue: '30.4 PPG', hometown: 'San Diego, CA' },
-      { number: '1', name: 'Jordan Benton', position: 'WR · So.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'Conf.', secondaryStatValue: '4-1 SCFA', hometown: 'El Cajon, CA' },
-      { number: '4', name: 'Ayden Billups', position: 'WR · So.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'Team', secondaryStatValue: '7-4 Playoffs', hometown: 'San Diego, CA' },
-      { number: '8', name: 'Jaden Moore', position: 'WR · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'Offense', secondaryStatValue: '377.1 YPG', hometown: 'East County, San Diego' },
-      { number: '15', name: 'Hayden Clark', position: 'WR · So.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'League', secondaryStatValue: 'SCFA Am.', hometown: 'El Cajon, CA' },
-      { number: '2', name: 'Casjuan Mason', position: 'DB · So.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Finish', secondaryStatValue: '2nd SCFA', hometown: 'San Diego, CA' },
-      { number: '21', name: 'Jaiden Vaquera', position: 'DB · So.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Team', secondaryStatValue: '7-4 (2026)', hometown: 'El Cajon, CA' },
-      { number: '24', name: 'Jonathan Smith', position: 'DB · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Team', secondaryStatValue: 'Playoffs', hometown: 'San Diego, CA' },
-      { number: '29', name: 'Titus Toilolo', position: 'DB · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Venue', secondaryStatValue: 'Mashin-Roth', hometown: 'East County, San Diego' },
-    ],
+    roster: JUCO_ROSTERS['grossmont-fb'] ?? [],
     teamStats: [
       { label: '2026 Record', value: '7-4', rank: '4-1 Conf.' },
       { label: 'Points Per Game', value: '30.4', rank: '2nd Conf.' },
@@ -556,18 +493,7 @@ export const SD_TEAMS: Team[] = [
     textOnPrimary: '#FFFFFF',
     summary:
       'In head coach Thom Kaumeyer’s first season at Palomar College in San Marcos, the Comets started 2-0 — opening with a 19-6 road upset at Ventura and a 26-7 home win over East LA — and later stunned No. 20 El Camino 24-21 in overtime inside the grueling SCFA National Southern.',
-    roster: [
-      { number: '12', name: 'Noah Schubach', position: 'QB · Fr.', keyStatLabel: 'Highlight', keyStatValue: '19-6 @ Vent.', secondaryStatLabel: 'League Win', secondaryStatValue: '24-21 OT ECC', hometown: 'San Marcos, CA' },
-      { number: '7', name: 'CarMyne Garcia', position: 'QB · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Quarterback', secondaryStatLabel: 'Class', secondaryStatValue: 'Freshman', hometown: 'North County, San Diego' },
-      { number: '1', name: 'Dominic Hawk', position: 'WR · So.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'Class', secondaryStatValue: 'Sophomore', hometown: 'San Diego, CA' },
-      { number: '8', name: 'Princeton Anderson', position: 'WR · So.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'Class', secondaryStatValue: 'Sophomore', hometown: 'North County, San Diego' },
-      { number: '14', name: 'Phoenix Johnson', position: 'WR · Fr.', keyStatLabel: 'Unit', keyStatValue: 'Receiver', secondaryStatLabel: 'Class', secondaryStatValue: 'Freshman', hometown: 'San Marcos, CA' },
-      { number: '9', name: 'Jonathan Class', position: 'DE · So.', keyStatLabel: 'Unit', keyStatValue: 'D-Line', secondaryStatLabel: 'League', secondaryStatValue: 'SCFA Nat.', hometown: 'North County, San Diego' },
-      { number: '44', name: 'Matthew Gutierrez', position: 'LB · So.', keyStatLabel: 'Unit', keyStatValue: 'Linebacker', secondaryStatLabel: 'Class', secondaryStatValue: 'Sophomore', hometown: 'San Diego, CA' },
-      { number: '2', name: 'Bubba Garcia', position: 'DB · So.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Class', secondaryStatValue: 'Sophomore', hometown: 'San Marcos, CA' },
-      { number: '4', name: 'Kameron Betts', position: 'DB · So.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Class', secondaryStatValue: 'Sophomore', hometown: 'San Diego, CA' },
-      { number: '23', name: 'Caden McDonald', position: 'DB · So.', keyStatLabel: 'Unit', keyStatValue: 'Secondary', secondaryStatLabel: 'Class', secondaryStatValue: 'Sophomore', hometown: 'North County, San Diego' },
-    ],
+    roster: JUCO_ROSTERS['palomar-fb'] ?? [],
     teamStats: [
       { label: '2026 Record', value: '3-7', rank: '1-6 SCFA' },
       { label: 'Home Record', value: '2-3', rank: 'San Marcos' },
