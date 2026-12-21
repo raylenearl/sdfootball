@@ -259,6 +259,22 @@ export function getStandingsHighlight(group: StandingsGroup) {
   return group.rows.find((row) => row.isSanDiego) ?? null;
 }
 
+export function getGameTimestampMs(isoDate: string): number {
+  const trimmed = isoDate.trim();
+  const hasTimezone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed);
+  const parsed = Date.parse(hasTimezone ? trimmed : `${trimmed}-08:00`);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function compareGamesChronologicalAsc(a: Game, b: Game): number {
+  const timeDiff = getGameTimestampMs(a.isoDate) - getGameTimestampMs(b.isoDate);
+  if (timeDiff !== 0) return timeDiff;
+  const rank: Record<Game['status'], number> = { final: 0, live: 1, upcoming: 2 };
+  const statusDiff = rank[a.status] - rank[b.status];
+  if (statusDiff !== 0) return statusDiff;
+  return a.id.localeCompare(b.id);
+}
+
 export function formatScoreboardOrder(games: Game[]): Game[] {
   const rank: Record<Game['status'], number> = {
     live: 0,
@@ -268,17 +284,73 @@ export function formatScoreboardOrder(games: Game[]): Game[] {
   return [...games].sort((a, b) => {
     const statusDiff = rank[a.status] - rank[b.status];
     if (statusDiff !== 0) return statusDiff;
-    if (a.status === 'upcoming') return a.isoDate.localeCompare(b.isoDate);
-    return b.isoDate.localeCompare(a.isoDate);
+    if (a.status === 'upcoming') {
+      return getGameTimestampMs(a.isoDate) - getGameTimestampMs(b.isoDate);
+    }
+    return getGameTimestampMs(b.isoDate) - getGameTimestampMs(a.isoDate);
   });
 }
 
 export function orderScoreTickerGames(games: Game[], maxFinals = 30): Game[] {
-  const allOrdered = formatScoreboardOrder(games);
-  const liveGames = allOrdered.filter((g) => g.status === 'live');
-  const recentFinals = allOrdered.filter((g) => g.status === 'final').slice(0, maxFinals);
-  const upcomingGames = allOrdered.filter((g) => g.status === 'upcoming');
-  return [...liveGames, ...recentFinals, ...upcomingGames];
+  const recentFinalsAsc = games
+    .filter((g) => g.status === 'final')
+    .sort((a, b) => getGameTimestampMs(b.isoDate) - getGameTimestampMs(a.isoDate))
+    .slice(0, maxFinals)
+    .sort(compareGamesChronologicalAsc);
+  const liveAsc = games
+    .filter((g) => g.status === 'live')
+    .sort(compareGamesChronologicalAsc);
+  const upcomingAsc = games
+    .filter((g) => g.status === 'upcoming')
+    .sort(compareGamesChronologicalAsc);
+  return [...recentFinalsAsc, ...liveAsc, ...upcomingAsc];
+}
+
+export function getScoreTickerTimeline(
+  games: Game[],
+  statusFilter: ScoreStatusFilter = 'all',
+  maxFinals = 50
+): { games: Game[]; anchorIndex: number } {
+  if (statusFilter === 'final') {
+    return {
+      games: games
+        .filter((g) => g.status === 'final')
+        .sort((a, b) => getGameTimestampMs(b.isoDate) - getGameTimestampMs(a.isoDate))
+        .slice(0, maxFinals),
+      anchorIndex: 0,
+    };
+  }
+  if (statusFilter === 'upcoming') {
+    return {
+      games: games
+        .filter((g) => g.status === 'upcoming')
+        .sort(compareGamesChronologicalAsc),
+      anchorIndex: 0,
+    };
+  }
+
+  const timeline = orderScoreTickerGames(games, Math.min(maxFinals, 30));
+  if (timeline.length === 0) {
+    return { games: [], anchorIndex: 0 };
+  }
+
+  const firstLiveIdx = timeline.findIndex((g) => g.status === 'live');
+  if (firstLiveIdx !== -1) {
+    return { games: timeline, anchorIndex: firstLiveIdx };
+  }
+
+  let lastFinalIdx = -1;
+  for (let i = timeline.length - 1; i >= 0; i -= 1) {
+    if (timeline[i].status === 'final') {
+      lastFinalIdx = i;
+      break;
+    }
+  }
+  if (lastFinalIdx !== -1) {
+    return { games: timeline, anchorIndex: lastFinalIdx };
+  }
+
+  return { games: timeline, anchorIndex: 0 };
 }
 
 export function filterAndOrderScoreTickerGames(
@@ -286,18 +358,7 @@ export function filterAndOrderScoreTickerGames(
   statusFilter: ScoreStatusFilter = 'all',
   maxFinals = 50
 ): Game[] {
-  if (statusFilter === 'final') {
-    return games
-      .filter((g) => g.status === 'final')
-      .sort((a, b) => b.isoDate.localeCompare(a.isoDate))
-      .slice(0, maxFinals);
-  }
-  if (statusFilter === 'upcoming') {
-    return games
-      .filter((g) => g.status === 'upcoming')
-      .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
-  }
-  return orderScoreTickerGames(games, Math.min(maxFinals, 30));
+  return getScoreTickerTimeline(games, statusFilter, maxFinals).games;
 }
 
 export function isCollegeBowlGame(game: Game): boolean {

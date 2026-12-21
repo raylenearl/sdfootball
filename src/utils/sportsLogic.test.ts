@@ -34,6 +34,7 @@ import {
   getLeagueBadgeLabel,
   getRelatedArticles,
   getSanDiegoOutcome,
+  getScoreTickerTimeline,
   getStandingsHighlight,
   groupGamesByStatus,
   isSanDiegoGame,
@@ -469,21 +470,38 @@ test('score sections include Football in San Diego, Prep, NFL, NCAA, IFL, WNFC, 
   assert.equal(getLeagueBadgeLabel(NATIONAL_GAMES.find((g) => g.league === 'FCS')!, true), 'NCAA FCS');
 });
 
-test('orderScoreTickerGames keeps completed games immediately after live games and before upcoming schedules', () => {
+test('orderScoreTickerGames arranges games chronologically so past games scroll left and future games scroll right', () => {
   const base = NATIONAL_GAMES[0];
   const sample: Game[] = [
-    { ...base, id: 'upcoming-1', status: 'upcoming', isoDate: '2026-12-21T18:00:00-08:00' },
+    { ...base, id: 'upcoming-2', status: 'upcoming', isoDate: '2026-12-25T10:00:00-08:00' },
     { ...base, id: 'final-old', status: 'final', isoDate: '2026-12-18T18:00:00-08:00' },
     { ...base, id: 'live-1', status: 'live', isoDate: '2026-12-20T13:00:00-08:00' },
     { ...base, id: 'final-just-ended', status: 'final', isoDate: '2026-12-20T10:00:00-08:00' },
-    { ...base, id: 'upcoming-2', status: 'upcoming', isoDate: '2026-12-25T10:00:00-08:00' },
+    { ...base, id: 'upcoming-1', status: 'upcoming', isoDate: '2026-12-21T18:00:00-08:00' },
   ];
 
   const ordered = orderScoreTickerGames(sample, 30);
   assert.deepEqual(
     ordered.map((g) => g.id),
-    ['live-1', 'final-just-ended', 'final-old', 'upcoming-1', 'upcoming-2']
+    ['final-old', 'final-just-ended', 'live-1', 'upcoming-1', 'upcoming-2']
   );
+
+  // When a live game is active, timeline anchors on the first live game
+  const liveTimeline = getScoreTickerTimeline(sample, 'all');
+  assert.equal(liveTimeline.anchorIndex, 2);
+  assert.equal(liveTimeline.games[liveTimeline.anchorIndex].id, 'live-1');
+
+  // When no live game is active, timeline anchors on the latest completed game
+  const noLiveTimeline = getScoreTickerTimeline(
+    sample.filter((g) => g.status !== 'live'),
+    'all'
+  );
+  assert.deepEqual(
+    noLiveTimeline.games.map((g) => g.id),
+    ['final-old', 'final-just-ended', 'upcoming-1', 'upcoming-2']
+  );
+  assert.equal(noLiveTimeline.anchorIndex, 1);
+  assert.equal(noLiveTimeline.games[noLiveTimeline.anchorIndex].id, 'final-just-ended');
 });
 
 test('filterUpcomingBowlGames includes Poinsettia, Hawaii, and Holiday Bowls and excludes high school all-star games', () => {
@@ -624,11 +642,25 @@ test('scoreboard status filters expose FINAL and UPCOMING and order each list ac
   );
   assert.ok(onlyUpcoming.every((g) => g.status === 'upcoming'));
 
-  const allCombined = filterAndOrderScoreTickerGames(sample, 'all');
+  const allTimeline = getScoreTickerTimeline(sample, 'all');
   assert.deepEqual(
-    allCombined.map((g) => g.id),
-    ['live-now', 'final-new', 'final-old', 'upcoming-soon', 'upcoming-late']
+    allTimeline.games.map((g) => g.id),
+    ['final-old', 'final-new', 'live-now', 'upcoming-soon', 'upcoming-late']
   );
+  assert.equal(allTimeline.anchorIndex, 2);
+
+  const upcomingOnlyTimeline = getScoreTickerTimeline(
+    sample.filter((g) => g.status === 'upcoming'),
+    'all'
+  );
+  assert.equal(upcomingOnlyTimeline.anchorIndex, 0);
+
+  const finalOnlyTimeline = getScoreTickerTimeline(
+    sample.filter((g) => g.status === 'final'),
+    'all'
+  );
+  assert.equal(finalOnlyTimeline.anchorIndex, 1);
+  assert.equal(finalOnlyTimeline.games[finalOnlyTimeline.anchorIndex].id, 'final-new');
 });
 
 

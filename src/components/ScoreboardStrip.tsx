@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Game, ScoreSectionFilter, ScoreStatusFilter } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
   SCORE_STATUS_OPTIONS,
-  filterAndOrderScoreTickerGames,
   formatTickerFooter,
   getLeagueBadgeLabel,
+  getScoreTickerTimeline,
 } from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
@@ -32,14 +32,28 @@ export function ScoreboardStrip({
   onOpenScores,
 }: ScoreboardStripProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const ordered = filterAndOrderScoreTickerGames(games, statusFilter, 50);
+  const { games: ordered, anchorIndex } = useMemo(
+    () => getScoreTickerTimeline(games, statusFilter, 50),
+    [games, statusFilter]
+  );
+  const anchorGameId = ordered[anchorIndex]?.id ?? null;
 
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
-  }, [leagueFilter, statusFilter]);
+  useLayoutEffect(() => {
+    if (isHydrating) return;
+    const container = scrollRef.current;
+    if (!container) return;
+    if (anchorIndex <= 0) {
+      container.scrollLeft = 0;
+      return;
+    }
+    const targetCard = container.children[anchorIndex] as HTMLElement | undefined;
+    if (!targetCard) return;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    container.scrollLeft = Math.min(targetCard.offsetLeft, maxScroll);
+  }, [leagueFilter, statusFilter, isHydrating, anchorIndex, anchorGameId]);
 
   const scrollBy = (dir: number) => {
-    scrollRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    scrollRef.current?.scrollBy({ left: dir * 360, behavior: 'smooth' });
   };
 
   return (
@@ -105,6 +119,7 @@ export function ScoreboardStrip({
           type="button"
           onClick={() => scrollBy(-1)}
           aria-label="Scroll scoreboard left"
+          title={statusFilter === 'all' ? 'Earlier games' : 'Scroll left'}
           className="hidden md:flex items-center justify-center w-8 shrink-0 border-r border-[#e9eaec] text-[#595c60] hover:text-[#151617] hover:bg-[#f4f5f6] transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -112,7 +127,7 @@ export function ScoreboardStrip({
 
         <div
           ref={scrollRef}
-          className="flex-1 min-w-0 flex items-stretch overflow-x-auto no-scrollbar divide-x divide-[#e9eaec]"
+          className="relative flex-1 min-w-0 flex items-stretch overflow-x-auto no-scrollbar divide-x divide-[#e9eaec]"
         >
           {isHydrating ? (
             Array.from({ length: 8 }).map((_, idx) => (
@@ -260,6 +275,7 @@ export function ScoreboardStrip({
           type="button"
           onClick={() => scrollBy(1)}
           aria-label="Scroll scoreboard right"
+          title={statusFilter === 'all' ? 'Future games' : 'Scroll right'}
           className="hidden md:flex items-center justify-center w-8 shrink-0 border-l border-[#e9eaec] text-[#595c60] hover:text-[#151617] hover:bg-[#f4f5f6] transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
