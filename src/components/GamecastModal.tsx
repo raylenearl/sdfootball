@@ -130,12 +130,12 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
               <div className="text-xs text-[#767a80] tabular-nums">{game.away.record}</div>
             </div>
 
-            <div className="text-center px-2">
+            <div className="flex flex-col items-center text-center px-2">
               {game.away.score !== null && game.home.score !== null ? (
-                <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums text-[#151617] leading-none flex items-center gap-3">
-                  <span>{game.away.score}</span>
+                <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums text-[#151617] leading-none grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                  <span className="text-right">{game.away.score}</span>
                   <span className="text-xl text-[#9ca0a6]">–</span>
-                  <span>{game.home.score}</span>
+                  <span className="text-left">{game.home.score}</span>
                 </div>
               ) : (
                 <div className="text-sm font-bold text-[#151617]">{game.timeLabel}</div>
