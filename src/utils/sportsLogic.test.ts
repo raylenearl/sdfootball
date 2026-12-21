@@ -162,6 +162,8 @@ test('every single San Diego football team has its complete 2026 results matchin
   assert.equal(spanos?.venueName, 'Mira Mesa H.S.');
 
   const makasi = cifGames.find((g) => g.id === 'g-makasi-bowl-2026');
+  assert.equal(makasi?.home.name, 'Makasi SD');
+  assert.equal(makasi?.away.name, 'Premium LA');
   assert.equal(makasi?.home.score, 38);
   assert.equal(makasi?.away.score, 35);
   assert.equal(makasi?.venueName, 'SD Mesa College');
