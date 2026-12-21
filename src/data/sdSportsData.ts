@@ -2424,7 +2424,7 @@ export const SD_ARTICLES: Article[] = [
     isLead: true,
     body: [
       'Week 15 of the 2026 NFL season reshaped the playoff bracket across four dramatic days. Buffalo erased a 14-0 deficit behind Josh Allen’s four touchdown passes to defeat 11-3 Chicago 34-28 and clinch the AFC East; Bryce Young threw for 340 yards and four scores as Carolina routed Cincinnati 45-20 to lock up its second straight NFC South crown; and Jacksonville’s opportunistic defense picked off C.J. Stroud twice in a 16-10 road victory at Houston to repeat as AFC South champions.',
-      'Sunday night belonged to the Detroit Lions, who sacked Kirk Cousins seven times and turned D.J. Reed’s 32-yard pick-six and Jahmyr Gibbs’ 133 rushing yards and two touchdowns into a 27-24 win at Minnesota — pulling Detroit (11-3) into a first-place tie with Chicago atop the NFC North. Earlier in the week, San Francisco climbed to a league-best 13-1 with a 31-21 Thursday night win over the Chargers behind Brock Purdy (327 yards, 3 TDs) and Christian McCaffrey (113 receiving yards, 50-yard TD).',
+      'Sunday night belonged to the Detroit Lions, who sacked Kirk Cousins seven times and turned D.J. Reed’s 32-yard pick-six and Jahmyr Gibbs’ 133 rushing yards and two touchdowns into a 27-24 win at Minnesota — pulling Detroit (11-3) even with Chicago atop the NFC North. Earlier in the week, San Francisco climbed to a league-best 13-1 with a 31-21 Thursday night win over the Chargers behind Brock Purdy (327 yards, 3 TDs) and Christian McCaffrey (113 receiving yards, 50-yard TD).',
       'Based strictly on Week 15 boxscore production, our Players of the Week are Carolina QB Bryce Young (NFC Offense), Buffalo QB Josh Allen (AFC Offense), Detroit CB D.J. Reed (NFC Defense), Pittsburgh OLB T.J. Watt (AFC Defense), and Seattle kicker Jason Myers (Special Teams), with Monday Night Football still ahead as 7-6 New England visits 9-4 Kansas City.',
     ],
     keyNumbers: [
@@ -2562,7 +2562,7 @@ export const SD_ARTICLES: Article[] = [
           week: 'SNF',
           date: 'Dec 20',
           matchup: 'Detroit 27 (11-3) at Minnesota 24 (10-4)',
-          note: 'DET ties CHI for 1st · Gibbs 133 yds, 2 TD · Reed pick-six · 7 sacks',
+          note: 'DET pulls even atop NFC North · Gibbs 133 yds, 2 TD · Reed pick-six · 7 sacks',
         },
         {
           week: 'MNF',

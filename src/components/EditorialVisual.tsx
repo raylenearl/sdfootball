@@ -123,7 +123,7 @@ const GRAPHIC_META: Record<
     accent: '#f5c542',
     label: 'NFL WEEK 15 RECAP & HONORS',
     bigStat: 'WEEK 15',
-    statLabel: 'Bills, Panthers & Jaguars Clinch Divisions · Lions Tie Bears · Players of the Week',
+    statLabel: 'Bills, Panthers & Jaguars Clinch · Lions Beat Vikings on SNF · Players of the Week',
     venue: 'Dec. 17–21, 2026',
   },
 };

@@ -836,7 +836,7 @@ const CORE_NATIONAL_GAMES: Game[] = [
     isHome: false,
     network: 'NBC / Peacock',
     headlineNote:
-      'Detroit sacked Kirk Cousins seven times and turned D.J. Reed’s 32-yard pick-six and Jahmyr Gibbs’ 133 rushing yards and 2 TDs into a 27–24 primetime win to tie Chicago atop the NFC North.',
+      'Detroit sacked Kirk Cousins seven times and turned D.J. Reed’s 32-yard pick-six and Jahmyr Gibbs’ 133 rushing yards and 2 TDs into a 27–24 primetime win to pull even with Chicago atop the NFC North.',
     away: {
       code: 'DET',
       name: 'Detroit Lions',
