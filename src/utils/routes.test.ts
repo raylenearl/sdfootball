@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { SD_ARTICLES, SD_GAMES, SD_TEAMS, SD_VENUES } from '../data/sdSportsData';
 import {
   SITE_ORIGIN,
+  SITE_TITLE,
   getArticlePath,
   getCanonicalUrl,
   getGamePath,
@@ -156,4 +157,15 @@ test('getRouteMeta returns canonical sdfootball.net URL and dynamic title for ar
     activeGame: null,
   });
   assert.equal(venueMeta.canonicalUrl, 'https://www.sdfootball.net/venues/snapdragon-stadium');
+
+  assert.equal(SITE_TITLE, 'San Diego Football Network');
+  const homeMeta = getRouteMeta({
+    activeTab: 'home',
+    selectedTeam: null,
+    teamSubTab: 'home',
+    selectedVenue: null,
+    activeArticle: null,
+    activeGame: null,
+  });
+  assert.equal(homeMeta.title, 'San Diego Football Network');
 });

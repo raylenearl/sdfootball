@@ -8,6 +8,7 @@ import {
   extractRecapParagraphs,
   mergeGamesWithUpdates,
   normalizeMatchupCode,
+  parseCachedLiveBundle,
   parseEspnGameSummary,
   parseEspnScoreboardEvents,
   slugifyGameId,
@@ -502,6 +503,7 @@ test('buildFallbackGameRecap builds a 2-paragraph recap from game stats and lead
     ...NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-bal-pit-2026')!,
     status: 'final' as const,
     timeLabel: 'Final · OT',
+    headlineNote: '',
     periodHeaders: ['1', '2', '3', '4', 'OT'],
     away: {
       ...NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-bal-pit-2026')!.away,
@@ -535,5 +537,64 @@ test('buildFallbackGameRecap builds a 2-paragraph recap from game stats and lead
   assert.ok(recap[0].includes('13–13') && recap[0].includes('overtime'));
   assert.ok(recap[1].includes('Mason Rudolph') && recap[1].includes('312'));
 });
+
+test('parseCachedLiveBundle hydrates fresh cached scores and rejects expired or empty cache payloads', () => {
+  const now = 1_766_300_000_000;
+  const fresh = parseCachedLiveBundle(
+    {
+      cachedAtMs: now - 60_000,
+      syncedAt: '2026-12-21T02:00:00.000Z',
+      count: 1,
+      liveCount: 1,
+      patches: {
+        'NFL:DET@MIN': {
+          league: 'NFL',
+          awayCode: 'DET',
+          homeCode: 'MIN',
+          status: 'live',
+          statusText: '11:20 - 2nd · NFL',
+          timeLabel: '11:20 - 2nd',
+          awayScore: 10,
+          homeScore: 7,
+          awayRecord: '10-3',
+          homeRecord: '10-3',
+        },
+      },
+    },
+    now
+  );
+  assert.ok(fresh);
+  assert.equal(fresh.count, 1);
+  assert.equal(fresh.liveCount, 1);
+  assert.equal(fresh.patches['NFL:DET@MIN'].awayScore, 10);
+
+  const expired = parseCachedLiveBundle(
+    {
+      cachedAtMs: now - 13 * 60 * 60 * 1000,
+      patches: fresh.patches,
+    },
+    now
+  );
+  assert.equal(expired, null);
+
+  const empty = parseCachedLiveBundle(
+    {
+      cachedAtMs: now - 1000,
+      patches: {},
+    },
+    now
+  );
+  assert.equal(empty, null);
+});
+
+test('bundled national seed games contain no stale pre-sync live 1st-quarter scores', () => {
+  const staleLive = NATIONAL_GAMES.filter((g) => g.status === 'live');
+  assert.deepEqual(
+    staleLive.map((g) => g.id),
+    [],
+    'Static NATIONAL_GAMES should not ship stale live scores that flash before live auto-sync'
+  );
+});
+
 
 

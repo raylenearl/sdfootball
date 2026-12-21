@@ -1,8 +1,9 @@
 import type { Article, Game, NavTab, Team, TeamId, TeamSubTab, Venue } from '../types';
 
 export const SITE_ORIGIN = 'https://www.sdfootball.net';
+export const SITE_TITLE = 'San Diego Football Network';
 
-const DEFAULT_TITLE = 'San Diego Football Network — Local Scores, News & Football Teams';
+const DEFAULT_TITLE = SITE_TITLE;
 const DEFAULT_DESCRIPTION =
   'Live scores, game recaps, breaking news, standings, and schedules for San Diego County high school (CIF-SDS), college, indoor pro, women’s tackle, and JuCo football.';
 

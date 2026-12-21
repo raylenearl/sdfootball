@@ -10,295 +10,316 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
   {
     "id": "g-nat-nfl-w15-mia-gb-2026",
     "isNational": true,
+    "espnEventId": "401873133",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "live",
-    "statusText": "5:59 - 1st · NFL Wk 15",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "5:59 - 1st",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T10:00:00-08:00",
     "venueName": "Lambeau Field (Green Bay, WI)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Live NFL Week 15 matchup from Lambeau Field (Green Bay, WI).",
+    "headlineNote": "Jordan Love accounts for 3 TDs as the Packers beat the Dolphins 28-7",
     "away": {
       "code": "MIA",
       "name": "Miami Dolphins",
-      "record": "1-12",
-      "score": 0,
+      "record": "1-13",
+      "score": 7,
       "color": "#008E97",
-      "logoUrl": "/assets/logos/nfl_mia.png"
+      "logoUrl": "/assets/logos/nfl_mia.png",
+      "lineScores": [0, 7, 0, 0]
     },
     "home": {
       "code": "GB",
       "name": "Green Bay Packers",
-      "record": "7-6",
-      "score": 0,
+      "record": "8-6",
+      "score": 28,
       "color": "#204E32",
-      "logoUrl": "/assets/logos/nfl_gb.png"
+      "logoUrl": "/assets/logos/nfl_gb.png",
+      "lineScores": [0, 14, 0, 14]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Live Action",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 5:59 - 1st · FOX"
+      "name": "Jordan Love",
+      "teamCode": "GB",
+      "line": "21/31, 215 YDS, 2 TD"
     }
   },
   {
     "id": "g-nat-nfl-w15-ind-ten-2026",
     "isNational": true,
+    "espnEventId": "401873131",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "live",
-    "statusText": "8:11 - 1st · NFL Wk 15",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "8:11 - 1st",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T10:00:00-08:00",
     "venueName": "Nissan Stadium (Nashville, TN)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Live NFL Week 15 matchup from Nissan Stadium (Nashville, TN).",
+    "headlineNote": "Titans hold off a late Colts rally for a 20-14 win and rare AFC South sweep of division rival",
     "away": {
       "code": "IND",
       "name": "Indianapolis Colts",
-      "record": "4-9",
-      "score": 0,
+      "record": "4-10",
+      "score": 14,
       "color": "#003B75",
-      "logoUrl": "/assets/logos/nfl_ind.png"
+      "logoUrl": "/assets/logos/nfl_ind.png",
+      "lineScores": [0, 7, 7, 0]
     },
     "home": {
       "code": "TEN",
       "name": "Tennessee Titans",
-      "record": "2-11",
-      "score": 14,
+      "record": "3-11",
+      "score": 20,
       "color": "#4495D2",
-      "logoUrl": "/assets/logos/nfl_ten.png"
+      "logoUrl": "/assets/logos/nfl_ten.png",
+      "lineScores": [14, 6, 0, 0]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Live Action",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 8:11 - 1st · CBS"
+      "name": "Cam Ward",
+      "teamCode": "TEN",
+      "line": "25/37, 249 YDS, 2 TD"
     }
   },
   {
     "id": "g-nat-nfl-w15-cle-nyg-2026",
     "isNational": true,
+    "espnEventId": "401873130",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "live",
-    "statusText": "6:12 - 1st · NFL Wk 15",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "6:12 - 1st",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T10:00:00-08:00",
     "venueName": "MetLife Stadium (East Rutherford, NJ)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Live NFL Week 15 matchup from MetLife Stadium (East Rutherford, NJ).",
+    "headlineNote": "Abdul Carter and Malik Nabers take over as the Giants rally to beat the Browns 21-13",
     "away": {
       "code": "CLE",
       "name": "Cleveland Browns",
-      "record": "8-5",
-      "score": 3,
+      "record": "8-6",
+      "score": 13,
       "color": "#472A08",
-      "logoUrl": "/assets/logos/nfl_cle.png"
+      "logoUrl": "/assets/logos/nfl_cle.png",
+      "lineScores": [3, 7, 0, 3]
     },
     "home": {
       "code": "NYG",
       "name": "New York Giants",
-      "record": "7-5-1",
-      "score": 0,
+      "record": "8-5-1",
+      "score": 21,
       "color": "#003C7F",
-      "logoUrl": "/assets/logos/nfl_nyg.png"
+      "logoUrl": "/assets/logos/nfl_nyg.png",
+      "lineScores": [0, 0, 7, 14]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Live Action",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 6:12 - 1st · CBS"
+      "name": "Cam Skattebo",
+      "teamCode": "NYG",
+      "line": "18 CAR, 117 YDS, 1 TD"
     }
   },
   {
     "id": "g-nat-nfl-w15-no-tb-2026",
     "isNational": true,
+    "espnEventId": "401873134",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "live",
-    "statusText": "8:19 - 1st · NFL Wk 15",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "8:19 - 1st",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T10:00:00-08:00",
     "venueName": "Raymond James Stadium (Tampa, FL)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Live NFL Week 15 matchup from Raymond James Stadium (Tampa, FL).",
+    "headlineNote": "Spencer Rattler throws for 241 yards and a touchdown as the Saints rally past the Buccaneers 32-20",
     "away": {
       "code": "NO",
       "name": "New Orleans Saints",
-      "record": "3-10",
-      "score": 0,
+      "record": "4-10",
+      "score": 32,
       "color": "#D3BC8D",
-      "logoUrl": "/assets/logos/nfl_no.png"
+      "logoUrl": "/assets/logos/nfl_no.png",
+      "lineScores": [3, 0, 22, 7]
     },
     "home": {
       "code": "TB",
       "name": "Tampa Bay Buccaneers",
-      "record": "5-8",
-      "score": 0,
+      "record": "5-9",
+      "score": 20,
       "color": "#BD1C36",
-      "logoUrl": "/assets/logos/nfl_tb.png"
+      "logoUrl": "/assets/logos/nfl_tb.png",
+      "lineScores": [0, 10, 7, 3]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Live Action",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 8:19 - 1st · FOX"
+      "name": "Spencer Rattler",
+      "teamCode": "NO",
+      "line": "24/35, 241 YDS, 1 TD, 1 INT"
     }
   },
   {
     "id": "g-nat-nfl-w15-atl-wsh-2026",
     "isNational": true,
+    "espnEventId": "401873127",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "live",
-    "statusText": "6:45 - 1st · NFL Wk 15",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "6:45 - 1st",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T10:00:00-08:00",
     "venueName": "Northwest Stadium (Landover, MD)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Live NFL Week 15 matchup from Northwest Stadium (Landover, MD).",
+    "headlineNote": "Andy Dalton leads Falcons rally with late touchdown, 2-point conversion to stun Commanders 22-21",
     "away": {
       "code": "ATL",
       "name": "Atlanta Falcons",
-      "record": "3-10",
-      "score": 0,
+      "record": "4-10",
+      "score": 22,
       "color": "#A71930",
-      "logoUrl": "/assets/logos/nfl_atl.png"
+      "logoUrl": "/assets/logos/nfl_atl.png",
+      "lineScores": [0, 0, 14, 8]
     },
     "home": {
       "code": "WSH",
       "name": "Washington Commanders",
-      "record": "6-6-1",
-      "score": 0,
+      "record": "6-7-1",
+      "score": 21,
       "color": "#5A1414",
-      "logoUrl": "/assets/logos/nfl_wsh.png"
+      "logoUrl": "/assets/logos/nfl_wsh.png",
+      "lineScores": [0, 7, 7, 7]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Live Action",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 6:45 - 1st · FOX"
+      "name": "Andy Dalton",
+      "teamCode": "ATL",
+      "line": "24/37, 309 YDS, 3 TD, 1 INT"
     }
   },
   {
     "id": "g-nat-nfl-w15-jax-hou-2026",
     "isNational": true,
+    "espnEventId": "401873132",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "live",
-    "statusText": "6:10 - 1st · NFL Wk 15",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "6:10 - 1st",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T10:00:00-08:00",
     "venueName": "Reliant Stadium (Houston, TX)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Live NFL Week 15 matchup from Reliant Stadium (Houston, TX).",
+    "headlineNote": "Jaguars grind out a gritty 16-10 win over the Texans to clinch a second straight AFC South title",
     "away": {
       "code": "JAX",
       "name": "Jacksonville Jaguars",
-      "record": "9-4",
-      "score": 3,
+      "record": "10-4",
+      "score": 16,
       "color": "#007487",
-      "logoUrl": "/assets/logos/nfl_jax.png"
+      "logoUrl": "/assets/logos/nfl_jax.png",
+      "lineScores": [3, 10, 3, 0]
     },
     "home": {
       "code": "HOU",
       "name": "Houston Texans",
-      "record": "5-8",
-      "score": 0,
+      "record": "5-9",
+      "score": 10,
       "color": "#021018",
-      "logoUrl": "/assets/logos/nfl_hou.png"
+      "logoUrl": "/assets/logos/nfl_hou.png",
+      "lineScores": [0, 3, 7, 0]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Live Action",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 6:10 - 1st · CBS"
+      "name": "Bhayshul Tuten",
+      "teamCode": "JAX",
+      "line": "21 CAR, 70 YDS, 1 TD"
     }
   },
   {
     "id": "g-nat-nfl-w15-nyj-ari-2026",
     "isNational": true,
+    "espnEventId": "401873135",
     "eventName": "NFL Week 15",
     "league": "NFL",
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 20 · 1:05 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 20",
-    "timeLabel": "1:05 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-20T13:05:00-08:00",
     "venueName": "State Farm Stadium (Glendale, AZ)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Jets (4-9) visit Cardinals (4-9) in NFL Week 15.",
+    "headlineNote": "Geno Smith throws 2 TDs and Jets top Cardinals 35-14 in their highest-scoring game of the season",
     "away": {
       "code": "NYJ",
       "name": "New York Jets",
-      "record": "4-9",
-      "score": null,
+      "record": "5-9",
+      "score": 35,
       "color": "#115740",
-      "logoUrl": "/assets/logos/nfl_nyj.png"
+      "logoUrl": "/assets/logos/nfl_nyj.png",
+      "lineScores": [7, 10, 10, 8]
     },
     "home": {
       "code": "ARI",
       "name": "Arizona Cardinals",
-      "record": "4-9",
-      "score": null,
+      "record": "4-10",
+      "score": 14,
       "color": "#A40227",
-      "logoUrl": "/assets/logos/nfl_ari.png"
+      "logoUrl": "/assets/logos/nfl_ari.png",
+      "lineScores": [0, 0, 7, 7]
     },
-    "periodHeaders": [],
+    "periodHeaders": ["1", "2", "3", "4"],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 15",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 20 · 1:05 PM PT · FOX"
+      "name": "Geno Smith",
+      "teamCode": "NYJ",
+      "line": "18/23, 261 YDS, 2 TD, 1 INT"
     }
   },
   {

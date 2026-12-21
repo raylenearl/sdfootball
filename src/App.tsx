@@ -36,11 +36,14 @@ import {
 import {
   fetchLiveScores,
   mergeGamesWithUpdates,
+  readCachedLiveScores,
+  writeCachedLiveScores,
   type CustomGameDoc,
   type LiveScorePatch,
   type ScoreOverrideDoc,
 } from './utils/liveScoreSync';
 import {
+  SITE_TITLE,
   getCanonicalUrl,
   getRouteMeta,
   parseAppRoute,
@@ -74,6 +77,8 @@ import { TopNav } from './components/TopNav';
 const FOLLOWED_STORAGE_KEY = 'sdfn-followed-teams-v2';
 const SAVED_STORAGE_KEY = 'sdfn-saved-articles-v1';
 const AUTOSYNC_STORAGE_KEY = 'sdfn-live-autosync-v1';
+const OVERRIDES_CACHE_KEY = 'sdfn-score-overrides-cache-v1';
+const CUSTOM_GAMES_CACHE_KEY = 'sdfn-custom-games-cache-v1';
 
 const VALID_TEAM_IDS = new Set<TeamId>(SD_TEAMS.map((t) => t.id));
 const VALID_ARTICLE_IDS = new Set<string>(SD_ARTICLES.map((a) => a.id));
@@ -129,21 +134,37 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [authAccessError, setAuthAccessError] = useState<string | null>(null);
-  const [overrides, setOverrides] = useState<Record<string, ScoreOverrideDoc>>({});
-  const [customGames, setCustomGames] = useState<CustomGameDoc[]>([]);
+  const [overrides, setOverrides] = useState<Record<string, ScoreOverrideDoc>>(() =>
+    safeReadStorage<Record<string, ScoreOverrideDoc>>(OVERRIDES_CACHE_KEY, {})
+  );
+  const [customGames, setCustomGames] = useState<CustomGameDoc[]>(() =>
+    safeReadStorage<CustomGameDoc[]>(CUSTOM_GAMES_CACHE_KEY, [])
+  );
 
-  // Live NFL & NCAA auto-sync state
+  // Live NFL & NCAA auto-sync state (hydrated immediately from cache when available)
+  const [initialLiveCache] = useState(() => readCachedLiveScores());
   const [autoSyncEnabled, setAutoSyncEnabled] = useState<boolean>(() =>
     safeReadStorage<boolean>(AUTOSYNC_STORAGE_KEY, true)
   );
-  const [livePatches, setLivePatches] = useState<Record<string, LiveScorePatch>>({});
+  const [livePatches, setLivePatches] = useState<Record<string, LiveScorePatch>>(
+    () => initialLiveCache?.patches ?? {}
+  );
+  const [initialLiveSyncSettled, setInitialLiveSyncSettled] = useState<boolean>(
+    () => Boolean(initialLiveCache)
+  );
   const [isSyncingLive, setIsSyncingLive] = useState(false);
-  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(
+    () => initialLiveCache?.syncedAt ?? null
+  );
   const [liveSyncError, setLiveSyncError] = useState<string | null>(null);
   const [liveSyncSummary, setLiveSyncSummary] = useState<{
     count: number;
     liveCount: number;
-  } | null>(null);
+  } | null>(() =>
+    initialLiveCache
+      ? { count: initialLiveCache.count, liveCount: initialLiveCache.liveCount }
+      : null
+  );
   const syncingRef = useRef(false);
 
   const [activeGameId, setActiveGameId] = useState<string | null>(initialRoute.gameId);
@@ -211,13 +232,19 @@ export default function App() {
   // Real-time public scoreboard overrides & custom games
   useEffect(() => {
     const unsubOverrides = subscribeScoreOverrides(
-      (data) => setOverrides(data),
+      (data) => {
+        setOverrides(data);
+        safeWriteStorage(OVERRIDES_CACHE_KEY, data);
+      },
       () => {
         // Error already logged by handleFirestoreError
       }
     );
     const unsubCustom = subscribeCustomGames(
-      (data) => setCustomGames(data),
+      (data) => {
+        setCustomGames(data);
+        safeWriteStorage(CUSTOM_GAMES_CACHE_KEY, data);
+      },
       () => {
         // Error already logged by handleFirestoreError
       }
@@ -242,6 +269,7 @@ export default function App() {
       setLivePatches(res.patches);
       setLastSyncedAt(res.syncedAt);
       setLiveSyncSummary({ count: res.count, liveCount: res.liveCount });
+      writeCachedLiveScores(res);
     } catch (err) {
       setLiveSyncError(
         err instanceof Error ? err.message : 'Unable to reach live scoreboard feed.'
@@ -249,21 +277,33 @@ export default function App() {
     } finally {
       syncingRef.current = false;
       setIsSyncingLive(false);
+      setInitialLiveSyncSettled(true);
     }
   }, []);
 
   // Auto-sync live NFL & NCAA scoreboard every 60s when enabled & visible
   useEffect(() => {
     safeWriteStorage(AUTOSYNC_STORAGE_KEY, autoSyncEnabled);
-    if (!autoSyncEnabled) return;
+    if (!autoSyncEnabled) {
+      setInitialLiveSyncSettled(true);
+      return;
+    }
+    const fallbackTimer = window.setTimeout(() => {
+      setInitialLiveSyncSettled(true);
+    }, 1200);
     void refreshLiveScores(false);
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         void refreshLiveScores(false);
       }
     }, 60_000);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      window.clearInterval(id);
+    };
   }, [autoSyncEnabled, refreshLiveScores]);
+
+  const isHydratingScores = autoSyncEnabled && !initialLiveSyncSettled;
 
   useEffect(() => {
     safeWriteStorage(FOLLOWED_STORAGE_KEY, followedIds);
@@ -330,7 +370,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    document.title = routeMeta.title;
+    document.title = SITE_TITLE;
     setMetaTag('name', 'description', routeMeta.description);
     setMetaTag('property', 'og:title', routeMeta.title);
     setMetaTag('property', 'og:description', routeMeta.description);
@@ -443,6 +483,7 @@ export default function App() {
       <ScoreboardStrip
         games={scoreboardGames}
         leagueFilter={scoreboardLeague}
+        isHydrating={isHydratingScores}
         onLeagueFilterChange={setScoreboardLeague}
         onSelectGame={handleSelectGame}
         onOpenScores={() => handleSelectNavTab('scores')}
@@ -543,6 +584,7 @@ export default function App() {
           <ScoresView
             games={allGames}
             teams={SD_TEAMS}
+            isHydrating={isHydratingScores}
             onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}
           />

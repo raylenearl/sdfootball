@@ -12,6 +12,7 @@ import { TeamLogo } from './TeamLogo';
 interface ScoreboardStripProps {
   games: Game[];
   leagueFilter: ScoreSectionFilter;
+  isHydrating?: boolean;
   onLeagueFilterChange: (league: ScoreSectionFilter) => void;
   onSelectGame: (game: Game) => void;
   onOpenScores: () => void;
@@ -20,6 +21,7 @@ interface ScoreboardStripProps {
 export function ScoreboardStrip({
   games,
   leagueFilter,
+  isHydrating = false,
   onLeagueFilterChange,
   onSelectGame,
   onOpenScores,
@@ -75,7 +77,31 @@ export function ScoreboardStrip({
           ref={scrollRef}
           className="flex-1 min-w-0 flex items-stretch overflow-x-auto no-scrollbar divide-x divide-[#e9eaec]"
         >
-          {ordered.length === 0 ? (
+          {isHydrating ? (
+            Array.from({ length: 8 }).map((_, idx) => (
+              <div
+                key={`ticker-skeleton-${idx}`}
+                aria-hidden="true"
+                className="shrink-0 w-[166px] sm:w-[180px] px-3 py-2.5 flex flex-col justify-between gap-2 animate-pulse"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="h-2.5 w-16 rounded bg-[#e6e8eb]" />
+                  <div className="h-2.5 w-8 rounded bg-[#eff0f2]" />
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="h-3.5 w-20 rounded bg-[#e6e8eb]" />
+                    <div className="h-3.5 w-6 rounded bg-[#e6e8eb]" />
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="h-3.5 w-20 rounded bg-[#e6e8eb]" />
+                    <div className="h-3.5 w-6 rounded bg-[#e6e8eb]" />
+                  </div>
+                </div>
+                <div className="h-2.5 w-24 rounded bg-[#eff0f2]" />
+              </div>
+            ))
+          ) : ordered.length === 0 ? (
             <div className="flex items-center justify-center px-6 text-xs text-[#595c60] w-full">
               No football games match this league filter right now.
             </div>

@@ -474,19 +474,85 @@ export function buildLiveStoryline(game: Game, patch: LiveScorePatch): string | 
   return parts.join(' ');
 }
 
+export interface LiveScoresResult {
+  patches: Record<string, LiveScorePatch>;
+  syncedAt: string;
+  count: number;
+  liveCount: number;
+}
+
+export interface CachedLiveScoreBundle extends LiveScoresResult {
+  cachedAtMs: number;
+}
+
+export const LIVE_PATCHES_CACHE_KEY = 'sdfn-live-patches-cache-v1';
+export const LIVE_PATCHES_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+
+export function parseCachedLiveBundle(
+  raw: unknown,
+  nowMs = Date.now(),
+  maxAgeMs = LIVE_PATCHES_MAX_AGE_MS
+): CachedLiveScoreBundle | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const candidate = raw as Partial<CachedLiveScoreBundle>;
+  if (
+    typeof candidate.cachedAtMs !== 'number' ||
+    !Number.isFinite(candidate.cachedAtMs) ||
+    nowMs - candidate.cachedAtMs > maxAgeMs
+  ) {
+    return null;
+  }
+  if (!candidate.patches || typeof candidate.patches !== 'object') return null;
+  const count = Object.keys(candidate.patches).length;
+  if (count === 0) return null;
+  return {
+    patches: candidate.patches,
+    syncedAt: typeof candidate.syncedAt === 'string' ? candidate.syncedAt : new Date(candidate.cachedAtMs).toISOString(),
+    count,
+    liveCount:
+      typeof candidate.liveCount === 'number'
+        ? candidate.liveCount
+        : Object.values(candidate.patches).filter((p) => p.status === 'live').length,
+    cachedAtMs: candidate.cachedAtMs,
+  };
+}
+
+export function readCachedLiveScores(
+  maxAgeMs = LIVE_PATCHES_MAX_AGE_MS
+): CachedLiveScoreBundle | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(LIVE_PATCHES_CACHE_KEY);
+    if (!raw) return null;
+    return parseCachedLiveBundle(JSON.parse(raw), Date.now(), maxAgeMs);
+  } catch {
+    return null;
+  }
+}
+
+export function writeCachedLiveScores(result: LiveScoresResult): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    if (result.count <= 0) return;
+    const bundle: CachedLiveScoreBundle = {
+      ...result,
+      cachedAtMs: Date.now(),
+    };
+    window.localStorage.setItem(LIVE_PATCHES_CACHE_KEY, JSON.stringify(bundle));
+  } catch {
+    // Ignore storage quota or sandbox errors
+  }
+}
+
 let apiProxyUnavailable = false;
+let inFlightLiveScores: Promise<LiveScoresResult> | null = null;
 
 function isStaticGitHubHost(): boolean {
   if (typeof window === 'undefined') return false;
   return /(^|\.)sdfootball\.net$|\.github\.io$/i.test(window.location.hostname);
 }
 
-async function fetchDirectFromEspn(): Promise<{
-  patches: Record<string, LiveScorePatch>;
-  syncedAt: string;
-  count: number;
-  liveCount: number;
-}> {
+async function fetchDirectFromEspn(): Promise<LiveScoresResult> {
   const patches: Record<string, LiveScorePatch> = {};
   const results = await Promise.allSettled(
     ESPN_ENDPOINTS.map(async (ep) => {
@@ -516,12 +582,7 @@ async function fetchDirectFromEspn(): Promise<{
   };
 }
 
-export async function fetchLiveScores(force = false): Promise<{
-  patches: Record<string, LiveScorePatch>;
-  syncedAt: string;
-  count: number;
-  liveCount: number;
-}> {
+async function performLiveScoresFetch(force: boolean): Promise<LiveScoresResult> {
   if (isStaticGitHubHost() || apiProxyUnavailable) {
     return fetchDirectFromEspn();
   }
@@ -566,6 +627,38 @@ export async function fetchLiveScores(force = false): Promise<{
     }
     throw err;
   }
+}
+
+export function fetchLiveScores(force = false): Promise<LiveScoresResult> {
+  if (!force && inFlightLiveScores) {
+    return inFlightLiveScores;
+  }
+  const promise = performLiveScoresFetch(force).finally(() => {
+    if (inFlightLiveScores === promise) {
+      inFlightLiveScores = null;
+    }
+  });
+  if (!force) {
+    inFlightLiveScores = promise;
+  }
+  return promise;
+}
+
+export function prefetchLiveScores(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const stored = window.localStorage?.getItem('sdfn-live-autosync-v1');
+    if (stored === 'false') return;
+  } catch {
+    // Proceed with prefetch if storage is unavailable
+  }
+  void fetchLiveScores(false)
+    .then((res) => {
+      if (res.count > 0) writeCachedLiveScores(res);
+    })
+    .catch(() => {
+      // Handled gracefully when App invokes refreshLiveScores
+    });
 }
 
 interface EspnSummaryStat {

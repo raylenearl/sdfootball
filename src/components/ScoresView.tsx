@@ -15,6 +15,7 @@ import { TeamLogo } from './TeamLogo';
 interface ScoresViewProps {
   games: Game[];
   teams: Team[];
+  isHydrating?: boolean;
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
 }
@@ -178,6 +179,7 @@ function GameScoreCard({
 export function ScoresView({
   games,
   teams,
+  isHydrating = false,
   onSelectGame,
   onSelectTeam,
 }: ScoresViewProps) {
@@ -370,7 +372,36 @@ export function ScoresView({
         )}
       </div>
 
-      {showSectionedOverview ? (
+      {isHydrating ? (
+        <div
+          aria-label="Loading updated scores"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-4"
+        >
+          {Array.from({ length: 4 }).map((_, idx) => (
+            <div
+              key={`score-card-skeleton-${idx}`}
+              aria-hidden="true"
+              className="espn-card p-4 space-y-4 animate-pulse"
+            >
+              <div className="flex items-center justify-between border-b border-[#e9eaec] pb-2.5">
+                <div className="h-3.5 w-36 rounded bg-[#e6e8eb]" />
+                <div className="h-3.5 w-16 rounded bg-[#eff0f2]" />
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="h-5 w-44 rounded bg-[#e6e8eb]" />
+                  <div className="h-7 w-10 rounded bg-[#e6e8eb]" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="h-5 w-44 rounded bg-[#e6e8eb]" />
+                  <div className="h-7 w-10 rounded bg-[#e6e8eb]" />
+                </div>
+              </div>
+              <div className="h-3 w-3/4 rounded bg-[#eff0f2] pt-2" />
+            </div>
+          ))}
+        </div>
+      ) : showSectionedOverview ? (
         overviewSections.map((block) => {
           const visible = block.games.slice(0, block.previewLimit);
           const hasMore = block.games.length > block.previewLimit;
