@@ -300,8 +300,39 @@ test('category and league filters narrow football teams, articles, and games cor
   assert.ok(jucoGames.every((g) => g.league === 'JUCO'));
 
   const proArticles = filterArticles(SD_ARTICLES, { category: 'pro' });
-  assert.equal(proArticles.length, 3);
+  assert.equal(proArticles.length, 4);
   assert.ok(proArticles.every((a) => a.categories.includes('pro')));
+});
+
+test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and resolves cleanly via routes', () => {
+  assert.equal(SD_ARTICLES[0]?.id, 'a-nfl-week15-recap-2026');
+  assert.equal(SD_ARTICLES[1]?.id, 'a-sd-bowl-week');
+  const article = SD_ARTICLES.find((a) => a.id === 'a-nfl-week15-recap-2026');
+  assert.ok(article, 'Expected NFL Week 15 recap article in SD_ARTICLES');
+  assert.equal(article?.league, 'NFL');
+  assert.equal(article?.visualKey, 'nfl-week15-recap');
+  assert.ok(article?.sections && article.sections.length >= 4);
+  assert.ok(
+    article?.sections?.some((s) => /Players of the Week/i.test(s.heading ?? '')),
+    'Expected a dedicated Players of the Week section'
+  );
+  assert.equal(article?.schedule?.items.length, 16);
+  const weekKeys = new Set(article?.schedule?.items.map((item) => item.week));
+  assert.equal(weekKeys.size, 16, 'Expected unique week keys for React list rendering');
+
+  const route = parseAppRoute('/articles/nfl-week-15-scores-stats-stories-players-of-the-week', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-nfl-week15-recap-2026');
+
+  const snfGame = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-det-min-2026');
+  assert.equal(snfGame?.status, 'final');
+  assert.equal(snfGame?.away.score, 27);
+  assert.equal(snfGame?.home.score, 24);
 });
 
 test('scoreboard ordering puts live games first, then finals, then upcoming', () => {

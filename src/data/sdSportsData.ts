@@ -2409,6 +2409,172 @@ export const SD_GAMES: Game[] = [
 
 export const SD_ARTICLES: Article[] = [
   {
+    id: 'a-nfl-week15-recap-2026',
+    league: 'NFL',
+    categories: ['pro'],
+    kicker: 'NFL Week 15 Roundup · Scores, Stats & Players of the Week',
+    title: 'NFL Week 15 Recap: Bills, Panthers and Jaguars clinch divisions; Lions stun Vikings on SNF; stat-backed Players of the Week',
+    deck: 'Three division crowns were claimed across a wild December weekend while Detroit’s 7-sack primetime win knotted the NFC North, Bo Nix pulled off another late rally, and Bryce Young, Josh Allen, T.J. Watt, D.J. Reed, and Jason Myers headlined Week 15 honors.',
+    publishedAgo: 'Dec 20, 2026',
+    readTime: '7 min read',
+    sourceName: 'San Diego Football Network',
+    visualKey: 'nfl-week15-recap',
+    imageAlt: 'NFL Week 15 Recap editorial graphic highlighting Carolina Panthers, Buffalo Bills, Detroit Lions, and San Francisco 49ers',
+    caption: 'Week 15 delivered three division clinchers (Buffalo, Carolina, Jacksonville), an NFC North tie atop the standings after Detroit’s Sunday night road win, and a Monday night finale between New England and Kansas City.',
+    isLead: true,
+    body: [
+      'Week 15 of the 2026 NFL season reshaped the playoff bracket across four dramatic days. Buffalo erased a 14-0 deficit behind Josh Allen’s four touchdown passes to defeat 11-3 Chicago 34-28 and clinch the AFC East; Bryce Young threw for 340 yards and four scores as Carolina routed Cincinnati 45-20 to lock up its second straight NFC South crown; and Jacksonville’s opportunistic defense picked off C.J. Stroud twice in a 16-10 road victory at Houston to repeat as AFC South champions.',
+      'Sunday night belonged to the Detroit Lions, who sacked Kirk Cousins seven times and turned D.J. Reed’s 32-yard pick-six and Jahmyr Gibbs’ 133 rushing yards and two touchdowns into a 27-24 win at Minnesota — pulling Detroit (11-3) into a first-place tie with Chicago atop the NFC North. Earlier in the week, San Francisco climbed to a league-best 13-1 with a 31-21 Thursday night win over the Chargers behind Brock Purdy (327 yards, 3 TDs) and Christian McCaffrey (113 receiving yards, 50-yard TD).',
+      'Based strictly on Week 15 boxscore production, our Players of the Week are Carolina QB Bryce Young (NFC Offense), Buffalo QB Josh Allen (AFC Offense), Detroit CB D.J. Reed (NFC Defense), Pittsburgh OLB T.J. Watt (AFC Defense), and Seattle kicker Jason Myers (Special Teams), with Monday Night Football still ahead as 7-6 New England visits 9-4 Kansas City.',
+    ],
+    keyNumbers: [
+      { label: 'Bryce Young (CAR)', value: '340 Yds, 4 TD' },
+      { label: 'Josh Allen (BUF)', value: '296 Yds, 4 TD' },
+      { label: 'Blake Corum (LAR)', value: '149 Rush Yds' },
+      { label: 'T.J. Watt (PIT)', value: '3.0 Sacks, 3 TFL' },
+    ],
+    sections: [
+      {
+        heading: 'Division Clinchers & Primetime Statements',
+        paragraphs: [
+          'Three franchises punched division-title tickets in Week 15, starting Saturday night in Orchard Park where Buffalo (12-2) climbed out of an early 14-0 hole to outlast Chicago (11-3), 34-28, and clinch the AFC East. Josh Allen completed 17 of 28 passes for 296 yards and four touchdowns, James Cook III pounded out 115 rushing yards on 20 carries, and Khalil Shakir tore off 130 yards and a touchdown on five grabs. Bears quarterback Caleb Williams kept Chicago alive until the final minutes with 391 passing yards, a passing score, and 48 rushing yards with a rushing touchdown (Rome Odunze added five catches for 102 yards), while Montez Sweat posted two sacks.',
+          'On Sunday afternoon, Carolina (8-6) left zero doubt in the NFC South, hammering Cincinnati (9-5) 45-20 to secure its second straight division title. Bryce Young was surgical — 23 of 31 for 340 yards, four touchdowns, and zero interceptions — targeting Tetairoa McMillan five times for an eye-popping 171 yards and two touchdowns while Chuba Hubbard rumbled for 100 yards and two scores on 19 carries. Joe Burrow threw for 257 yards and two TDs (with Ja’Marr Chase hauling in nine passes for 121 yards and a score), but Chau Smith-Wade’s interception helped turn the contest into a rout.',
+          'Jacksonville (10-4) captured its second consecutive AFC South crown with defense and field position in a gritty 16-10 win at Houston (5-9). Despite just 80 passing yards from Quinn Ewers, Bhayshul Tuten rushed for 70 yards and a touchdown, kicker Cam Little drilled all three field goals (long of 47), and cornerbacks Travis Hunter and Montaric Brown each intercepted C.J. Stroud (27 of 45, 235 yards, 1 TD, 2 INT).',
+          'Sunday Night Football capped the weekend with a heavyweight NFC North battle at U.S. Bank Stadium, where Detroit (11-3) knocked off Minnesota (10-4), 27-24, to pull even with Chicago atop the division. The Lions’ pass rush overwhelmed Kirk Cousins (35 of 44, 262 yards, 3 TDs, 2 INTs) for seven sacks — led by Derrick Barnes (7 tackles, 2.0 sacks, 2 TFL), Devin White (10 tackles, 1 sack), and Brian Branch (9 tackles, 1 sack). D.J. Reed house-called a 32-yard interception return, Andre Cisco added another pick, and Jahmyr Gibbs carried the offense with 26 rushes for 133 yards and two touchdowns, including a 57-yard burst.',
+          'The week opened Thursday night at SoFi Stadium, where San Francisco (13-1) extended its winning streak to seven with a 31-21 victory over the Los Angeles Chargers (2-12). Brock Purdy finished 24 of 33 for 327 yards and three touchdowns, Christian McCaffrey racked up 152 scrimmage yards (7 catches for 113 yards with a 50-yard TD plus 39 rushing yards), and DeForest Buckner and Osa Odighizuwa logged 1.5 sacks apiece. Justin Herbert threw for 291 yards and two touchdowns without a pick in defeat, while Donte Jackson scored defensively and Cam Hart nabbed an interception for Los Angeles.',
+        ],
+      },
+      {
+        heading: 'NFL Week 15 Players of the Week (By the Numbers)',
+        paragraphs: [
+          'NFC Offensive Player of the Week — Bryce Young, QB, Carolina Panthers: 23/31 (74.2%), 340 passing yards, 4 TDs, 0 INTs in an NFC South-clinching 45-20 win over 9-5 Cincinnati. Honorable mentions: Carolina WR Tetairoa McMillan (5 rec, 171 yards — Week 15 receiving leader — and 2 TDs), Rams RB Blake Corum (27 carries, 149 rushing yards — Week 15 rushing leader — and 1 TD), Lions RB Jahmyr Gibbs (26 carries, 133 yards, 2 TDs on SNF), and Bears QB Caleb Williams (391 passing yards, 48 rushing yards, 2 total TDs).',
+          'AFC Offensive Player of the Week — Josh Allen, QB, Buffalo Bills: 17/28, 296 passing yards, 4 TDs in rallying Buffalo from a 14-0 deficit past 11-3 Chicago (34-28) to lock up the AFC East. Honorable mentions: Broncos QB Bo Nix (30/42, 326 yards, 3 TDs in a 31-30 comeback at Las Vegas), Titans RB Tony Pollard (25 carries, 143 rushing yards), and Buffalo’s James Cook III (115 rushing yards) and Khalil Shakir (5 rec, 130 yards, 1 TD).',
+          'AFC Defensive Player of the Week — T.J. Watt, OLB, Pittsburgh Steelers: 3.0 sacks, 3 tackles for loss, and 4 total tackles — pacing the entire NFL in Week 15 sacks — during Pittsburgh’s defensive 13-13 overtime deadlock with Baltimore. Honorable mentions: Jaguars defensive backs Travis Hunter (1 INT, 15 return yards) and Montaric Brown (1 INT, 27 return yards) for sealing the AFC South, and Broncos edge Dondrea Tillman (2.0 sacks).',
+          'NFC Defensive Player of the Week — D.J. Reed, CB, Detroit Lions: 32-yard pick-six, 4 tackles, and 1 TFL anchoring a 7-sack, 2-interception primetime masterpiece at Minnesota (alongside Derrick Barnes’ 2.0 sacks). Honorable mentions: Commanders LB Sonny Styles (an astonishing 20 tackles, 2 TFL, and a defensive TD in a 22-21 loss), Falcons S DeMarcco Hellams (2 INTs, 40 return yards), Seahawks DT Byron Murphy II (7 tackles, 2.0 sacks, 2 TFL), and Rams DE Myles Garrett (2.0 sacks, 2 TFL).',
+          'Special Teams Player of the Week — Jason Myers, K, Seattle Seahawks: Perfect 4-for-4 on field goals (long of 45) plus an extra point for 13 decisive points in Seattle’s 25-17 road victory in Philadelphia. Honorable mentions: Jaguars K Cam Little (3/3 FG, long 47, 10 points in a six-point division clincher), Raiders K Matt Gay (3/3 FG, long 53, 12 points), Lions K Jake Bates (2/2 FG, long 53), and Broncos K Wil Lutz (55-yard field goal).',
+        ],
+      },
+      {
+        heading: 'Around the League: Comebacks, Eliminations & Shootouts',
+        paragraphs: [
+          'Denver (11-3) stayed squarely in the AFC’s top-seed chase with another heart-stopping rally, clipping Las Vegas (5-9) 31-30 on the road. Bo Nix shook off two Jermod McCoy interceptions to finish 30 of 42 for 326 yards and three touchdowns — connecting with Pat Bryant (7 rec, 84 yards, 1 TD) while Jonah Coleman added a rushing score and Wil Lutz boomed a 55-yard kick. Raiders rookie Fernando Mendoza nearly stole the show with 224 passing yards, two passing scores, and a dazzling 56-yard rushing TD (70 rush yards total), feeding Brock Bowers (9 rec, 110 yards) and Ashton Jeanty (4 rec, 86 yards, 1 TD).',
+          'In Inglewood, the Los Angeles Rams (8-6) eliminated Dallas (5-9) from playoff contention with a 30-23 triumph built on physical balance. Blake Corum carried 27 times for a Week 15-best 149 yards and a touchdown, Matthew Stafford went 24 of 28 for 180 yards and two touchdowns without a turnover (Colby Parkinson caught 8 passes for 71 yards), and Myles Garrett notched two sacks. On Saturday afternoon in Philadelphia, Seattle (9-5) defeated the Eagles (4-10) 25-17 behind Sam Darnold (21/28, 221 yards, 2 TDs), Jaxon Smith-Njigba’s franchise-record 14th receiving touchdown, Byron Murphy II’s two sacks, and Nick Emmanwori’s pick; Joe Milton III threw for 235 yards and a score to DeVonta Smith (4 rec, 99 yards, 1 TD) for Philly.',
+          'The NFC wild-card picture tightened further as Green Bay (8-6) cruised past Miami (1-13) 28-7 behind Jordan Love’s three total touchdowns (215 passing yards, 2 passing TDs), Josh Jacobs’ 82 rushing yards and a score, and Lukas Van Ness’ two sacks. The New York Giants (8-5-1) kept pace by rallying past Cleveland (8-6) 21-13 as Cam Skattebo rushed for 117 yards and a touchdown, J.J. McCarthy found Malik Nabers (6 rec, 94 yards, 1 TD), and Colton Hood and Arvell Reese picked off Shedeur Sanders (208 yards, 0 TD, 2 INT; Harold Fannin Jr. had 7 grabs for 114 yards).',
+          'Meanwhile, the AFC North produced an unforgettable 13-13 overtime stalemate between Baltimore (4-9-1) and Pittsburgh (8-5-1) despite T.J. Watt’s three sacks and Jaquan Brisker’s interception (Mason Rudolph threw for 209 yards; Derrick Henry scored Baltimore’s lone touchdown). Atlanta (4-10) stunned Washington (6-7-1) 22-21 with a late touchdown and two-point conversion as Andy Dalton threw for 309 yards and three touchdowns and DeMarcco Hellams picked off Jayden Daniels twice — spoiling Sonny Styles’ 20-tackle, defensive-TD monster outing for the Commanders.',
+          'Rounding out Sunday’s slate, New Orleans (4-10) snapped a four-game skid and eliminated Tampa Bay (5-9) with a 32-20 road win behind Spencer Rattler (241 yards, 1 TD), Audric Estime (2 rushing TDs), Chris Olave (3 rec, 104 yards, 1 TD), and interceptions by Chase Young and Quincy Riley off Baker Mayfield (Sean Tucker ran for 93 yards and 2 TDs; Yaya Diaby had 2.0 sacks). The New York Jets (5-9) exploded for a season-high 35 points in a 35-14 rout at Arizona (4-10) behind Geno Smith (18/23, 261 yards, 2 TDs), Braelon Allen (86 rush yards, 1 TD), and Garrett Wilson (77 yards, 1 TD), while Tennessee (3-11) swept Indianapolis (4-10) 20-14 as Tony Pollard piled up 143 rushing yards and Cam Ward threw for 249 yards and two touchdowns.',
+        ],
+      },
+      {
+        heading: 'Monday Night Football Preview: Patriots at Chiefs',
+        paragraphs: [
+          'Week 15 concludes Monday night (Dec. 21, 5:15 PM PT on ESPN/ABC) at GEHA Field at Arrowhead Stadium when the New England Patriots (7-6) visit the Kansas City Chiefs (9-4). With Denver sitting at 11-3 in the AFC West and Buffalo already locking up the AFC East at 12-2, Kansas City needs a home win to keep pressure on the Broncos for the division crown, while New England fights to stay firmly inside the AFC wild-card bracket.',
+        ],
+      },
+    ],
+    schedule: {
+      title: 'NFL Week 15 Scoreboard & Top Performers (Dec. 17–21, 2026)',
+      items: [
+        {
+          week: 'TNF',
+          date: 'Dec 17',
+          matchup: 'San Francisco 31 (13-1) at LA Chargers 21 (2-12)',
+          note: 'Purdy 327 yds, 3 TD · McCaffrey 113 rec yds, TD',
+        },
+        {
+          week: 'SAT 1',
+          date: 'Dec 19',
+          matchup: 'Seattle 25 (9-5) at Philadelphia 17 (4-10)',
+          note: 'Darnold 221 yds, 2 TD · Myers 4/4 FG · JSN 14th TD',
+        },
+        {
+          week: 'SAT 2',
+          date: 'Dec 19',
+          matchup: 'Chicago 28 (11-3) at Buffalo 34 (12-2)',
+          note: 'BUF clinches AFC East · Allen 4 TD · Williams 391 pass yds',
+        },
+        {
+          week: 'SUN 1',
+          date: 'Dec 20',
+          matchup: 'Cincinnati 20 (9-5) at Carolina 45 (8-6)',
+          note: 'CAR clinches NFC South · Young 340 yds, 4 TD · McMillan 171 yds, 2 TD',
+        },
+        {
+          week: 'SUN 2',
+          date: 'Dec 20',
+          matchup: 'Baltimore 13 (4-9-1) at Pittsburgh 13 (8-5-1) · OT',
+          note: 'T.J. Watt 3.0 sacks, 3 TFL · Rudolph 209 yds',
+        },
+        {
+          week: 'SUN 3',
+          date: 'Dec 20',
+          matchup: 'Jacksonville 16 (10-4) at Houston 10 (5-9)',
+          note: 'JAX clinches AFC South · Hunter & Brown INTs · Little 3/3 FG',
+        },
+        {
+          week: 'SUN 4',
+          date: 'Dec 20',
+          matchup: 'Miami 7 (1-13) at Green Bay 28 (8-6)',
+          note: 'Love 215 yds, 3 total TD · Jacobs 82 yds, TD · Van Ness 2 sacks',
+        },
+        {
+          week: 'SUN 5',
+          date: 'Dec 20',
+          matchup: 'Cleveland 13 (8-6) at NY Giants 21 (8-5-1)',
+          note: 'Skattebo 117 rush yds, TD · Nabers 94 yds, TD · 2 NYG INTs',
+        },
+        {
+          week: 'SUN 6',
+          date: 'Dec 20',
+          matchup: 'Atlanta 22 (4-10) at Washington 21 (6-7-1)',
+          note: 'Dalton 309 yds, 3 TD · Hellams 2 INTs · Styles 20 tkl, def TD',
+        },
+        {
+          week: 'SUN 7',
+          date: 'Dec 20',
+          matchup: 'New Orleans 32 (4-10) at Tampa Bay 20 (5-9)',
+          note: 'TB eliminated · Olave 104 yds, TD · Estime 2 rush TDs',
+        },
+        {
+          week: 'SUN 8',
+          date: 'Dec 20',
+          matchup: 'Indianapolis 14 (4-10) at Tennessee 20 (3-11)',
+          note: 'Pollard 143 rush yds · Ward 249 yds, 2 TD',
+        },
+        {
+          week: 'SUN 9',
+          date: 'Dec 20',
+          matchup: 'NY Jets 35 (5-9) at Arizona 14 (4-10)',
+          note: 'Smith 261 yds, 2 TD · Allen 86 yds, TD · Wilson 77 yds, TD',
+        },
+        {
+          week: 'SUN 10',
+          date: 'Dec 20',
+          matchup: 'Dallas 23 (5-9) at LA Rams 30 (8-6)',
+          note: 'DAL eliminated · Corum 149 rush yds, TD · Stafford 2 TD',
+        },
+        {
+          week: 'SUN 11',
+          date: 'Dec 20',
+          matchup: 'Denver 31 (11-3) at Las Vegas 30 (5-9)',
+          note: 'Nix 326 yds, 3 TD comeback · Bowers 110 yds · Mendoza 56-yd rush TD',
+        },
+        {
+          week: 'SNF',
+          date: 'Dec 20',
+          matchup: 'Detroit 27 (11-3) at Minnesota 24 (10-4)',
+          note: 'DET ties CHI for 1st · Gibbs 133 yds, 2 TD · Reed pick-six · 7 sacks',
+        },
+        {
+          week: 'MNF',
+          date: 'Dec 21',
+          matchup: 'New England (7-6) at Kansas City (9-4)',
+          note: '5:15 PM PT · ESPN / ABC',
+        },
+      ],
+    },
+    pullQuote: '“Three divisions clinched, a seven-sack primetime statement in Minneapolis, and a 340-yard, four-TD showcase from Bryce Young: Week 15 turned the NFL playoff picture upside down.”',
+  },
+  {
     id: 'a-sd-bowl-week',
     league: 'NCAAF',
     categories: ['college'],
@@ -2420,7 +2586,7 @@ export const SD_ARTICLES: Article[] = [
     visualKey: 'hero-sd-bowls',
     imageAlt: 'San Diego Bowl Week editorial graphic for Poinsettia Bowl and Holiday Bowl at Snapdragon Stadium',
     caption: 'Snapdragon Stadium hosts both the revived SDCCU Poinsettia Bowl (Dec. 23, 4:30 PM PT) and The Onion Holiday Bowl (Dec. 28, 2:00 PM PT), both airing on The CW.',
-    isLead: true,
+    isSecondary: true,
     body: [
       'For the first time since 2016, San Diego is a two-bowl town again. The San Diego Bowl Game Association officially revived the SDCCU Poinsettia Bowl at Snapdragon Stadium for 2026, kicking off a doubleheader week that pairs the returning Pac-12 bowl on Wednesday, December 23 (4:30 PM PT, The CW) with the 47th annual The Onion Holiday Bowl on Monday, December 28 (2:00 PM PT, The CW).',
       'The revived Poinsettia Bowl reunites longtime West Coast rivals Stanford (7-5, ACC) and Oregon State (7-5, Pac-12) for their 91st all-time meeting (Stanford leads 59-28-3). First-year coach Tavita Pritchard guided Stanford to its first bowl berth since 2018 by winning five of its final six games — capped by a 44-28 Big Game triumph over Cal behind quarterback Davis Warren. Across the sideline, first-year Oregon State coach JaMarcus Shephard brings an explosive passing game headlined by wide receiver Jesse Legree (1,541 receiving yards), quarterbacks Braden Atkinson (3,100+ yards) and Malik Murphy, and running back AJ Newberry (551 rushing yards).',

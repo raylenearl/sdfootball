@@ -172,7 +172,8 @@ export type ArticleVisualKey =
   | 'sdfn-top26-qbs'
   | 'sdfn-top26-dl'
   | 'sdfn-cif-state'
-  | 'sdfn-rebellion-2027';
+  | 'sdfn-rebellion-2027'
+  | 'nfl-week15-recap';
 
 export interface Article {
   id: string;
