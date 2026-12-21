@@ -62,6 +62,7 @@ import { GamecastModal } from './components/GamecastModal';
 import { HomeFeed } from './components/HomeFeed';
 import { LeftRail } from './components/LeftRail';
 import { MyTeamsModal } from './components/MyTeamsModal';
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { RightRail } from './components/RightRail';
 import { ScheduleView } from './components/ScheduleView';
 import { ScoreManagerView } from './components/ScoreManagerView';
@@ -175,6 +176,7 @@ export default function App() {
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [myTeamsOpen, setMyTeamsOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState<boolean>(initialRoute.privacyOpen);
 
   // Merged games: Base -> Live ESPN Feed -> Admin Firestore Overrides
   const allGames = useMemo(
@@ -365,8 +367,9 @@ export default function App() {
         selectedVenue,
         activeArticle,
         activeGame,
+        privacyOpen,
       }),
-    [activeTab, selectedTeam, teamSubTab, selectedVenue, activeArticle, activeGame]
+    [activeTab, selectedTeam, teamSubTab, selectedVenue, activeArticle, activeGame, privacyOpen]
   );
 
   useEffect(() => {
@@ -402,6 +405,7 @@ export default function App() {
         next.articleId ? SD_ARTICLES.find((a) => a.id === next.articleId) ?? null : null
       );
       setActiveGameId(next.gameId);
+      setPrivacyOpen(next.privacyOpen);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -704,6 +708,13 @@ export default function App() {
               >
                 <span>Archives</span>
               </a>
+              <button
+                type="button"
+                onClick={() => setPrivacyOpen(true)}
+                className="hover:text-white cursor-pointer"
+              >
+                Privacy Policy
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -779,6 +790,10 @@ export default function App() {
           onSelectArticle={handleSelectArticle}
           onClose={() => setMyTeamsOpen(false)}
         />
+      )}
+
+      {privacyOpen && (
+        <PrivacyPolicyModal onClose={() => setPrivacyOpen(false)} />
       )}
     </div>
   );

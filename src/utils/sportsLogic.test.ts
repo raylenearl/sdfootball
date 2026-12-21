@@ -565,3 +565,32 @@ test('branded OpenGraph social share card exists in public/ for promotion readin
   assert.ok(fs.statSync(ogPath).size > 20000, 'Expected non-trivial OG share image');
 });
 
+test('Google AdSense ads.txt, verification tags, and /privacy route are configured properly', () => {
+  const adsTxtPath = path.join(process.cwd(), 'public', 'ads.txt');
+  assert.ok(fs.existsSync(adsTxtPath), 'Expected public/ads.txt to exist');
+  assert.equal(
+    fs.readFileSync(adsTxtPath, 'utf8').trim(),
+    'google.com, pub-7599205605454488, DIRECT, f08c47fec0942fa0'
+  );
+
+  const indexHtml = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.ok(
+    indexHtml.includes('<meta name="google-adsense-account" content="ca-pub-7599205605454488" />'),
+    'Expected google-adsense-account meta tag in index.html'
+  );
+  assert.ok(
+    indexHtml.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7599205605454488'),
+    'Expected Google AdSense script tag in index.html'
+  );
+
+  const parsed = parseAppRoute('/privacy', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: SD_GAMES,
+    venues: SD_VENUES,
+  });
+  assert.equal(parsed.kind, 'privacy');
+  assert.equal(parsed.privacyOpen, true);
+});
+
+

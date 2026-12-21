@@ -95,13 +95,14 @@ export function getCanonicalUrl(pathname: string): string {
 }
 
 export interface ParsedRoute {
-  kind: 'tab' | 'team' | 'venue' | 'article' | 'game';
+  kind: 'tab' | 'team' | 'venue' | 'article' | 'game' | 'privacy';
   tab: NavTab;
   teamId: TeamId | null;
   teamSubTab: TeamSubTab;
   venueId: string | null;
   articleId: string | null;
   gameId: string | null;
+  privacyOpen: boolean;
 }
 
 export interface RouteLookupData {
@@ -129,6 +130,7 @@ export function parseAppRoute(pathname: string, data: RouteLookupData): ParsedRo
     venueId: null,
     articleId: null,
     gameId: null,
+    privacyOpen: false,
   };
 
   if (segments.length === 0) {
@@ -136,6 +138,10 @@ export function parseAppRoute(pathname: string, data: RouteLookupData): ParsedRo
   }
 
   const [head, rawSlug, rawSub] = segments;
+
+  if (segments.length === 1 && (head === 'privacy' || head === 'privacy-policy')) {
+    return { ...fallback, kind: 'privacy', privacyOpen: true };
+  }
 
   if (segments.length === 1 && head === 'manage') {
     return { ...fallback, kind: 'tab', tab: 'admin' };
@@ -218,8 +224,19 @@ export function getRouteMeta(
     selectedVenue: Venue | null;
     activeArticle: Article | null;
     activeGame: Game | null;
+    privacyOpen?: boolean;
   }
 ): { title: string; description: string; canonicalPath: string; canonicalUrl: string } {
+  if (state.privacyOpen) {
+    return {
+      title: 'Privacy Policy | San Diego Football Network',
+      description:
+        'Privacy policy and Google AdSense advertising disclosure for San Diego Football Network (sdfootball.net).',
+      canonicalPath: '/privacy',
+      canonicalUrl: getCanonicalUrl('/privacy'),
+    };
+  }
+
   if (state.activeArticle) {
     const path = getArticlePath(state.activeArticle.id);
     return {
