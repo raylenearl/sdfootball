@@ -23,9 +23,11 @@ export function TopNav({ activeTab, onSelectTab, onOpenSearch }: TopNavProps) {
         <button
           type="button"
           onClick={() => onSelectTab('home')}
-          className="espn-wordmark text-[19px] sm:text-[23px] leading-none text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#663333] rounded px-1 py-0.5"
+          className="espn-wordmark text-[19px] sm:text-[23px] leading-none tracking-tight text-white flex items-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#663333] rounded"
         >
-          <span className="bg-[#663333] text-white px-2 py-0.5 rounded-[3px]">SAN DIEGO</span>
+          <span className="bg-[#663333] text-white px-2 py-0.5 rounded-[3px]">
+            SAN DIEGO
+          </span>
           <span className="text-white">FOOTBALL NETWORK</span>
         </button>
 
