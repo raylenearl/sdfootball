@@ -4,6 +4,7 @@ import type {
   LeagueId,
   Player,
   ScoreSectionFilter,
+  ScoreStatusFilter,
   SearchResult,
   SportCategory,
   StandingsGroup,
@@ -21,6 +22,12 @@ export const SCORE_SECTION_OPTIONS: { id: ScoreSectionFilter; label: string }[] 
   { id: 'IFL', label: 'IFL' },
   { id: 'WNFC', label: 'WNFC' },
   { id: 'JUCO', label: 'JuCo' },
+];
+
+export const SCORE_STATUS_OPTIONS: { id: ScoreStatusFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'final', label: 'FINAL' },
+  { id: 'upcoming', label: 'UPCOMING' },
 ];
 
 export function matchesScoreSection(game: Game, section: ScoreSectionFilter): boolean {
@@ -272,6 +279,25 @@ export function orderScoreTickerGames(games: Game[], maxFinals = 30): Game[] {
   const recentFinals = allOrdered.filter((g) => g.status === 'final').slice(0, maxFinals);
   const upcomingGames = allOrdered.filter((g) => g.status === 'upcoming');
   return [...liveGames, ...recentFinals, ...upcomingGames];
+}
+
+export function filterAndOrderScoreTickerGames(
+  games: Game[],
+  statusFilter: ScoreStatusFilter = 'all',
+  maxFinals = 50
+): Game[] {
+  if (statusFilter === 'final') {
+    return games
+      .filter((g) => g.status === 'final')
+      .sort((a, b) => b.isoDate.localeCompare(a.isoDate))
+      .slice(0, maxFinals);
+  }
+  if (statusFilter === 'upcoming') {
+    return games
+      .filter((g) => g.status === 'upcoming')
+      .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+  }
+  return orderScoreTickerGames(games, Math.min(maxFinals, 30));
 }
 
 export function isCollegeBowlGame(game: Game): boolean {

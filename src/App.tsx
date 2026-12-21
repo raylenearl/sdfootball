@@ -19,6 +19,7 @@ import type {
   Game,
   NavTab,
   ScoreSectionFilter,
+  ScoreStatusFilter,
   SportCategory,
   TeamId,
   TeamSubTab,
@@ -112,6 +113,7 @@ export default function App() {
   const [teamSubTab, setTeamSubTab] = useState<TeamSubTab>(initialRoute.teamSubTab);
   const [homeCategory, setHomeCategory] = useState<SportCategory>('all');
   const [scoreboardLeague, setScoreboardLeague] = useState<ScoreSectionFilter>('ALL');
+  const [scoreboardStatus, setScoreboardStatus] = useState<ScoreStatusFilter>('all');
   const [scheduleVenue, setScheduleVenue] = useState<string>(() => {
     if (!initialRoute.venueId) return 'ALL';
     return SD_VENUES.find((v) => v.id === initialRoute.venueId)?.name ?? 'ALL';
@@ -487,8 +489,10 @@ export default function App() {
       <ScoreboardStrip
         games={scoreboardGames}
         leagueFilter={scoreboardLeague}
+        statusFilter={scoreboardStatus}
         isHydrating={isHydratingScores}
         onLeagueFilterChange={setScoreboardLeague}
+        onStatusFilterChange={setScoreboardStatus}
         onSelectGame={handleSelectGame}
         onOpenScores={() => handleSelectNavTab('scores')}
       />
@@ -588,6 +592,8 @@ export default function App() {
           <ScoresView
             games={allGames}
             teams={SD_TEAMS}
+            statusFilter={scoreboardStatus}
+            onStatusFilterChange={setScoreboardStatus}
             isHydrating={isHydratingScores}
             onSelectGame={handleSelectGame}
             onSelectTeam={handleSelectTeam}

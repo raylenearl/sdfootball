@@ -17,6 +17,8 @@ import { getGamePath, parseAppRoute } from './routes';
 import type { Game } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
+  SCORE_STATUS_OPTIONS,
+  filterAndOrderScoreTickerGames,
   filterArticles,
   filterGames,
   filterTeamsByCategory,
@@ -592,5 +594,42 @@ test('Google AdSense ads.txt, verification tags, and /privacy route are configur
   assert.equal(parsed.kind, 'privacy');
   assert.equal(parsed.privacyOpen, true);
 });
+
+test('scoreboard status filters expose FINAL and UPCOMING and order each list accurately', () => {
+  assert.deepEqual(
+    SCORE_STATUS_OPTIONS.map((o) => o.label),
+    ['All', 'FINAL', 'UPCOMING']
+  );
+
+  const base = SD_GAMES[0];
+  const sample: Game[] = [
+    { ...base, id: 'final-old', status: 'final', isoDate: '2026-12-12T18:00:00' },
+    { ...base, id: 'upcoming-late', status: 'upcoming', isoDate: '2026-12-28T14:00:00' },
+    { ...base, id: 'live-now', status: 'live', isoDate: '2026-12-20T17:20:00' },
+    { ...base, id: 'final-new', status: 'final', isoDate: '2026-12-20T13:00:00' },
+    { ...base, id: 'upcoming-soon', status: 'upcoming', isoDate: '2026-12-23T16:30:00' },
+  ];
+
+  const onlyFinal = filterAndOrderScoreTickerGames(sample, 'final');
+  assert.deepEqual(
+    onlyFinal.map((g) => g.id),
+    ['final-new', 'final-old']
+  );
+  assert.ok(onlyFinal.every((g) => g.status === 'final'));
+
+  const onlyUpcoming = filterAndOrderScoreTickerGames(sample, 'upcoming');
+  assert.deepEqual(
+    onlyUpcoming.map((g) => g.id),
+    ['upcoming-soon', 'upcoming-late']
+  );
+  assert.ok(onlyUpcoming.every((g) => g.status === 'upcoming'));
+
+  const allCombined = filterAndOrderScoreTickerGames(sample, 'all');
+  assert.deepEqual(
+    allCombined.map((g) => g.id),
+    ['live-now', 'final-new', 'final-old', 'upcoming-soon', 'upcoming-late']
+  );
+});
+
 
 

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import type { Game, ScoreSectionFilter, Team, TeamId } from '../types';
+import type { Game, ScoreSectionFilter, ScoreStatusFilter, Team, TeamId } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
+  SCORE_STATUS_OPTIONS,
   filterGames,
   formatGameCardHeader,
   formatGameLeagueAndNetwork,
@@ -15,6 +16,8 @@ import { TeamLogo } from './TeamLogo';
 interface ScoresViewProps {
   games: Game[];
   teams: Team[];
+  statusFilter: ScoreStatusFilter;
+  onStatusFilterChange: (status: ScoreStatusFilter) => void;
   isHydrating?: boolean;
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
@@ -179,6 +182,8 @@ function GameScoreCard({
 export function ScoresView({
   games,
   teams,
+  statusFilter,
+  onStatusFilterChange,
   isHydrating = false,
   onSelectGame,
   onSelectTeam,
@@ -188,18 +193,20 @@ export function ScoresView({
   const [teamId, setTeamId] = useState<TeamId | 'ALL'>('ALL');
 
   const baseGames = useMemo(() => {
-    if (teamId !== 'ALL') {
-      return filterGames(games, { teamId });
-    }
-    return games.filter((g) => {
-      if (!matchesScoreSection(g, sectionFilter)) return false;
-      if (sectionFilter === 'NCAA') {
-        if (ncaaDivision === 'FBS') return g.league === 'NCAAF';
-        if (ncaaDivision === 'FCS') return g.league === 'FCS';
-      }
-      return true;
-    });
-  }, [games, sectionFilter, ncaaDivision, teamId]);
+    const byScope =
+      teamId !== 'ALL'
+        ? filterGames(games, { teamId })
+        : games.filter((g) => {
+            if (!matchesScoreSection(g, sectionFilter)) return false;
+            if (sectionFilter === 'NCAA') {
+              if (ncaaDivision === 'FBS') return g.league === 'NCAAF';
+              if (ncaaDivision === 'FCS') return g.league === 'FCS';
+            }
+            return true;
+          });
+    if (statusFilter === 'all') return byScope;
+    return byScope.filter((g) => g.status === statusFilter);
+  }, [games, sectionFilter, ncaaDivision, teamId, statusFilter]);
 
   const overviewSections = useMemo<ScoreSectionBlock[]>(() => {
     const sanDiegoGames = sortSectionGames(games.filter((g) => isSanDiegoGame(g)));
@@ -282,7 +289,8 @@ export function ScoresView({
     },
   ].filter((section) => section.items.length > 0);
 
-  const showSectionedOverview = sectionFilter === 'ALL' && teamId === 'ALL';
+  const showSectionedOverview =
+    sectionFilter === 'ALL' && teamId === 'ALL' && statusFilter === 'all';
 
   return (
     <div className="space-y-6">
@@ -322,27 +330,56 @@ export function ScoresView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#e9eaec]">
-          {SCORE_SECTION_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => {
-                setSectionFilter(opt.id);
-                setTeamId('ALL');
-                if (opt.id !== 'NCAA') setNcaaDivision('ALL');
-              }}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                sectionFilter === opt.id && teamId === 'ALL'
-                  ? opt.id === 'SAN_DIEGO'
-                    ? 'bg-[#663333] text-white'
-                    : 'bg-[#2b2c2d] text-white'
-                  : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e9eaec]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {SCORE_SECTION_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setSectionFilter(opt.id);
+                  setTeamId('ALL');
+                  if (opt.id !== 'NCAA') setNcaaDivision('ALL');
+                }}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  sectionFilter === opt.id && teamId === 'ALL'
+                    ? opt.id === 'SAN_DIEGO'
+                      ? 'bg-[#663333] text-white'
+                      : 'bg-[#2b2c2d] text-white'
+                    : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter scores by status"
+            className="flex items-center gap-1 shrink-0"
+          >
+            {SCORE_STATUS_OPTIONS.map((opt) => {
+              const isActive = statusFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onStatusFilterChange(opt.id)}
+                  className={`px-2.5 py-1.5 rounded-md text-[11px] font-bold tracking-tight transition-colors whitespace-nowrap cursor-pointer ${
+                    isActive
+                      ? opt.id === 'all'
+                        ? 'bg-[#2b2c2d] text-white'
+                        : 'bg-[#663333] text-white'
+                      : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {sectionFilter === 'NCAA' && teamId === 'ALL' && (
@@ -456,6 +493,7 @@ export function ScoresView({
               setSectionFilter('ALL');
               setNcaaDivision('ALL');
               setTeamId('ALL');
+              onStatusFilterChange('all');
             }}
             className="mt-3 px-4 py-2 bg-[#663333] text-white text-xs font-semibold rounded-md cursor-pointer"
           >

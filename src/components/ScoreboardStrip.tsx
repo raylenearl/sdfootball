@@ -1,19 +1,22 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { Game, ScoreSectionFilter } from '../types';
+import type { Game, ScoreSectionFilter, ScoreStatusFilter } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
+  SCORE_STATUS_OPTIONS,
+  filterAndOrderScoreTickerGames,
   formatTickerFooter,
   getLeagueBadgeLabel,
-  orderScoreTickerGames,
 } from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
 interface ScoreboardStripProps {
   games: Game[];
   leagueFilter: ScoreSectionFilter;
+  statusFilter: ScoreStatusFilter;
   isHydrating?: boolean;
   onLeagueFilterChange: (league: ScoreSectionFilter) => void;
+  onStatusFilterChange: (status: ScoreStatusFilter) => void;
   onSelectGame: (game: Game) => void;
   onOpenScores: () => void;
 }
@@ -21,13 +24,19 @@ interface ScoreboardStripProps {
 export function ScoreboardStrip({
   games,
   leagueFilter,
+  statusFilter,
   isHydrating = false,
   onLeagueFilterChange,
+  onStatusFilterChange,
   onSelectGame,
   onOpenScores,
 }: ScoreboardStripProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const ordered = orderScoreTickerGames(games, 30);
+  const ordered = filterAndOrderScoreTickerGames(games, statusFilter, 50);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+  }, [leagueFilter, statusFilter]);
 
   const scrollBy = (dir: number) => {
     scrollRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
@@ -38,8 +47,8 @@ export function ScoreboardStrip({
       aria-label="San Diego Football Scoreboard"
       className="bg-white border-b border-[#dcdee0] relative"
     >
-      <div className="max-w-[1440px] mx-auto flex items-stretch min-h-[96px]">
-        <div className="shrink-0 flex flex-col justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 border-r border-[#e9eaec] bg-[#fafafa] w-[178px] sm:w-[208px]">
+      <div className="max-w-[1440px] mx-auto flex items-stretch min-h-[100px]">
+        <div className="shrink-0 flex flex-col justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 border-r border-[#e9eaec] bg-[#fafafa] w-[184px] sm:w-[214px]">
           <label htmlFor="sd-league-select" className="sr-only">
             Filter San Diego football scoreboard by league
           </label>
@@ -47,7 +56,7 @@ export function ScoreboardStrip({
             id="sd-league-select"
             value={leagueFilter}
             onChange={(e) => onLeagueFilterChange(e.target.value as ScoreSectionFilter)}
-            className="text-xs font-semibold text-[#151617] bg-white border border-[#dcdee0] rounded px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#663333]/30 cursor-pointer"
+            className="text-xs font-semibold text-[#151617] bg-white border border-[#dcdee0] rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#663333]/30 cursor-pointer"
           >
             {SCORE_SECTION_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -55,10 +64,38 @@ export function ScoreboardStrip({
               </option>
             ))}
           </select>
+
+          <div
+            role="group"
+            aria-label="Filter scoreboard by game status"
+            className="grid grid-cols-[auto_1fr_1fr] gap-1"
+          >
+            {SCORE_STATUS_OPTIONS.map((opt) => {
+              const isActive = statusFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onStatusFilterChange(opt.id)}
+                  className={`px-1.5 py-1 rounded text-[10px] font-bold tracking-tight transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#663333] ${
+                    isActive
+                      ? opt.id === 'all'
+                        ? 'bg-[#2b2c2d] text-white'
+                        : 'bg-[#663333] text-white'
+                      : 'bg-white text-[#45484c] border border-[#dcdee0] hover:bg-[#f2f3f5] hover:text-[#151617]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             onClick={onOpenScores}
-            className="text-[11px] font-semibold text-[#663333] hover:underline text-left px-0.5 cursor-pointer whitespace-nowrap"
+            className="text-[11px] font-semibold text-[#663333] hover:underline text-left px-0.5 cursor-pointer whitespace-nowrap leading-none"
           >
             Full Scoreboard
           </button>
@@ -102,8 +139,23 @@ export function ScoreboardStrip({
               </div>
             ))
           ) : ordered.length === 0 ? (
-            <div className="flex items-center justify-center px-6 text-xs text-[#595c60] w-full">
-              No football games match this league filter right now.
+            <div className="flex items-center justify-center gap-3 px-6 text-xs text-[#595c60] w-full">
+              <span>
+                {statusFilter === 'upcoming'
+                  ? 'No upcoming games in this league filter right now.'
+                  : statusFilter === 'final'
+                    ? 'No final scores in this league filter right now.'
+                    : 'No football games match this league filter right now.'}
+              </span>
+              {statusFilter !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => onStatusFilterChange('all')}
+                  className="font-semibold text-[#663333] hover:underline cursor-pointer whitespace-nowrap"
+                >
+                  Show All
+                </button>
+              )}
             </div>
           ) : (
             ordered.map((game) => {
