@@ -646,9 +646,10 @@ export default function App() {
       <footer className="bg-[#2b2c2d] text-[#c9cccf] border-t border-black/20 mt-8">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <div className="espn-wordmark text-2xl leading-none text-white flex items-center gap-1.5">
-              <span className="bg-[#663333] text-white px-2 py-0.5 rounded-[3px]">SAN DIEGO</span>
-              <span className="text-white">FOOTBALL NETWORK</span>
+            <div className="espn-wordmark text-2xl leading-none text-white flex items-center">
+              <span className="bg-[#663333] text-white px-2 py-0.5 rounded-[3px]">
+                SAN DIEGO FOOTBALL NETWORK
+              </span>
             </div>
             <p className="mt-2.5 text-xs text-[#a6abb1] max-w-md">
               Dedicated exclusively to San Diego County football — covering CIF-SDS high school prep football, SDSU and USD college football, San Diego Bowl Week at Snapdragon Stadium, IFL indoor football, WNFC women’s tackle football, and 3C2A community college gridiron programs.
