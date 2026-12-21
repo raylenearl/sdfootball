@@ -749,7 +749,7 @@ export const ADDITIONAL_2026_GAMES: Game[] = [
     categories: ['pro'],
     dateLabel: 'Sat, Mar 28',
     isoDate: '2026-03-28T17:00:00',
-    venueName: 'Northern California (Away)',
+    venueName: 'Laney Field (Laney College Football Stadium), Oakland, CA',
     isHome: false,
     network: 'WNFC',
     sdScore: 36,

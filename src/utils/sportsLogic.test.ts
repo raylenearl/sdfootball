@@ -257,6 +257,13 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   assert.ok(fs.statSync(jucoDiskPath).size > 10000);
   assert.ok(jucoRoundup.caption.includes('Bobby Cameron'));
   assert.ok(jucoRoundup.caption.includes('Photo Credit: Nicole Noel Photography'));
+
+  const rebellionRecap = SD_ARTICLES.find((a) => a.id === 'a-rebellion-ix-cup');
+  assert.ok(rebellionRecap, 'Expected a-rebellion-ix-cup in SD_ARTICLES');
+  assert.equal(rebellionRecap.imageUrl, '/assets/aistudio/SDRchop_56866851.png');
+  const rebRecapDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/SDRchop_56866851.png');
+  assert.ok(fs.existsSync(rebRecapDiskPath), `Expected Rebellion recap photo on disk: ${rebRecapDiskPath}`);
+  assert.ok(fs.statSync(rebRecapDiskPath).size > 10000);
 });
 
 test('2026 Poinsettia Bowl and Holiday Bowl are scheduled at Snapdragon Stadium without polluting SDSU Football', () => {
@@ -642,9 +649,14 @@ test('score cards and ticker footers avoid repeating league names like WNFC, IFL
   assert.equal(formatScheduleEventLabel(rebellionPlayoff), 'Playoffs');
 
   const rebellionIxCup = SD_GAMES.find((g) => g.id === 'g-rebellion-ix-cup')!;
-  assert.equal(formatGameLeagueAndNetwork(rebellionIxCup, true), 'WNFC · DAZN');
-  assert.equal(formatTickerFooter(rebellionIxCup), 'IX Cup Playoff · DAZN');
-  assert.equal(formatScheduleEventLabel(rebellionIxCup), 'IX Cup Playoff');
+  assert.equal(rebellionIxCup.eventName, 'WNFC IX Cup');
+  assert.equal(rebellionIxCup.network, 'ESPN 2 / VICTORY+');
+  assert.equal(formatGameLeagueAndNetwork(rebellionIxCup, true), 'WNFC · ESPN 2 / VICTORY+');
+  assert.equal(formatTickerFooter(rebellionIxCup), 'IX Cup · ESPN 2 / VICTORY+');
+  assert.equal(formatScheduleEventLabel(rebellionIxCup), 'IX Cup');
+
+  const rebellionGssAway = SD_GAMES.find((g) => g.id === 'g-rebellion-gss-w1-2026')!;
+  assert.equal(rebellionGssAway.venueName, 'Laney Field (Laney College Football Stadium), Oakland, CA');
 
   const liveNfl = { ...NATIONAL_GAMES.find((g) => g.league === 'NFL')!, status: 'live' as const, statusText: '13:36 - 2nd · NFL' };
   assert.equal(formatScheduleLiveText(liveNfl), 'LIVE · 13:36 - 2nd');

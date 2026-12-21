@@ -2162,7 +2162,7 @@ const FEATURED_SD_GAMES: Game[] = [
   {
     id: 'g-rebellion-ix-cup',
     sanDiegoTeamId: 'rebellion',
-    eventName: 'WNFC IX Cup Playoff',
+    eventName: 'WNFC IX Cup',
     league: 'WNFC',
     categories: ['pro'],
     status: 'final',
@@ -2172,7 +2172,7 @@ const FEATURED_SD_GAMES: Game[] = [
     isoDate: '2026-06-21T16:00:00',
     venueName: 'Ford Center at The Star (Frisco, TX)',
     isHome: false,
-    network: 'WNFC / DAZN',
+    network: 'ESPN 2 / VICTORY+',
     headlineNote: 'Texas Elite Spartans defeat Western Conference champion San Diego Rebellion 34-14 to conclude San Diego’s 7-2 campaign',
     away: {
       code: 'REB',
@@ -2883,7 +2883,9 @@ export const SD_ARTICLES: Article[] = [
     publishedAgo: '2026 Recap',
     readTime: '3 min read',
     visualKey: 'rebellion-tackle',
-    imageAlt: 'San Diego Rebellion 7-2 WNFC Pacific Division champions editorial graphic',
+    imageUrl: '/assets/aistudio/SDRchop_56866851.png',
+    imageObjectPosition: 'object-top',
+    imageAlt: 'San Diego Rebellion players taking the field led by the team battle axe in navy jerseys and red pants',
     caption: 'San Diego Rebellion posted five shutouts at Wilson Stadium and on the road, including back-to-back playoff blanks of LA (30-0) and Utah (20-0).',
     body: [
       'Few San Diego football teams dominated opponents in 2026 the way the San Diego Rebellion tore through the Women’s National Football Conference Pacific Division. Competing out of Wilson Stadium in Escondido under head coach Knengi Martin, San Diego finished 7-2 overall with five shutout victories — blanking the Golden State Storm twice (36-0 and 17-0), crushing Utah 55-0 in the regular-season finale, and opening the playoffs with consecutive shutouts of Los Angeles (30-0 on June 5) and Utah (20-0 on June 7).',
