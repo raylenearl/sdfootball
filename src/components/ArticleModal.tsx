@@ -47,10 +47,10 @@ export function ArticleModal({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-xl border border-[#dcdee0] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl"
+        className="bg-white rounded-xl border border-[#dcdee0] w-full max-w-6xl max-h-[92vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-[#e9eaec] px-5 py-3 flex items-center justify-between gap-3">
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-[#e9eaec] px-5 sm:px-8 py-3 flex items-center justify-between gap-3">
           {article.teamId ? (
             <button
               type="button"
@@ -93,11 +93,11 @@ export function ArticleModal({
           </div>
         </div>
 
-        <article className="p-5 sm:p-8">
-          <h1 className="text-3xl sm:text-[42px] font-bold leading-[1.06] tracking-tight text-[#151617] text-balance">
+        <article className="p-5 sm:p-8 lg:px-10 lg:py-9">
+          <h1 className="text-3xl sm:text-[40px] font-bold leading-[1.08] tracking-tight text-[#151617]">
             {article.title}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#45484c] max-w-2xl">
+          <p className="mt-3 text-base leading-relaxed text-[#45484c]">
             {article.deck}
           </p>
 
@@ -129,7 +129,7 @@ export function ArticleModal({
               <EditorialVisual
                 article={article}
                 team={team}
-                aspectClass={article.imageUrl ? 'aspect-[16/9]' : 'aspect-[21/9]'}
+                aspectClass={article.imageUrl ? 'aspect-[16/9] max-h-[480px]' : 'aspect-[24/9]'}
               />
             </div>
             <figcaption className="mt-2 text-xs text-[#767a80]">{article.caption}</figcaption>
@@ -149,7 +149,7 @@ export function ArticleModal({
           )}
 
           {article.sections && article.sections.length > 0 ? (
-            <div className="mt-6 space-y-6 max-w-2xl">
+            <div className="mt-6 space-y-6">
               {article.sections.map((section, sIdx) => (
                 <section key={sIdx} className="space-y-4">
                   {section.heading && (
@@ -166,7 +166,7 @@ export function ArticleModal({
               ))}
             </div>
           ) : (
-            <div className="mt-6 space-y-4 text-[15.5px] leading-[1.7] text-[#222427] max-w-2xl">
+            <div className="mt-6 space-y-4 text-[15.5px] leading-[1.7] text-[#222427]">
               {article.body.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
@@ -174,8 +174,8 @@ export function ArticleModal({
           )}
 
           {article.schedule && article.schedule.items.length > 0 && (
-            <section className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden max-w-2xl">
-              <div className="bg-[#2b2c2d] text-white px-4 py-3 border-b border-[#663333]">
+            <section className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden w-full">
+              <div className="bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 border-b border-[#663333]">
                 <h2 className="text-sm sm:text-[15px] font-bold tracking-tight font-body">
                   {article.schedule.title}
                 </h2>
@@ -186,24 +186,24 @@ export function ArticleModal({
                   return (
                     <li
                       key={item.week}
-                      className={`px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-sm ${
+                      className={`px-4 sm:px-5 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-6 text-sm ${
                         isBye ? 'bg-[#f1f2f4] text-[#595c60]' : 'bg-white text-[#151617]'
                       }`}
                     >
-                      <div className="flex items-baseline gap-2.5 shrink-0">
+                      <div className="flex items-baseline gap-3 shrink-0">
                         <span className="font-display font-bold text-[15px] tabular-nums w-14 shrink-0 text-[#663333]">
                           {item.week}
                         </span>
-                        <span className="text-xs sm:text-[13px] font-medium text-[#595c60] tabular-nums">
+                        <span className="text-xs sm:text-[13px] font-medium text-[#595c60] tabular-nums whitespace-nowrap">
                           {item.date}
                         </span>
                       </div>
-                      <div className="sm:text-right min-w-0">
+                      <div className="md:text-right min-w-0 flex-1">
                         <span className={`font-semibold ${isBye ? 'tracking-wider text-[#595c60]' : 'text-[#151617]'}`}>
                           {item.matchup}
                         </span>
                         {item.note && (
-                          <span className="block sm:inline sm:ml-1.5 text-xs font-normal text-[#595c60]">
+                          <span className="block md:inline md:ml-2 text-xs font-normal text-[#595c60]">
                             ({item.note})
                           </span>
                         )}
@@ -216,7 +216,7 @@ export function ArticleModal({
           )}
 
           {article.pullQuote && (
-            <blockquote className="my-7 py-5 border-y border-[#dcdee0] max-w-2xl">
+            <blockquote className="my-7 py-5 border-y border-[#dcdee0]">
               <p className="text-xl sm:text-2xl font-display font-bold leading-snug text-[#151617]">
                 {article.pullQuote}
               </p>
