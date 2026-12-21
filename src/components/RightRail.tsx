@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Article, Game, StandingsGroup, TeamId } from '../types';
-import { filterUpcomingBowlGames } from '../utils/sportsLogic';
+import { filterUpcomingBowlGames, formatLeagueDisplayLabel } from '../utils/sportsLogic';
 
 interface RightRailProps {
   articles: Article[];
@@ -51,7 +51,7 @@ export function RightRail({
                   {article.title}
                 </div>
                 <div className="mt-1 text-[11px] text-[#767a80]">
-                  {article.league} · {article.publishedAgo}
+                  {formatLeagueDisplayLabel(article.league)} · {article.publishedAgo}
                 </div>
               </button>
             </li>

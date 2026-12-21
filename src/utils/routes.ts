@@ -4,7 +4,7 @@ export const SITE_ORIGIN = 'https://www.sdfootball.net';
 
 const DEFAULT_TITLE = 'San Diego Football Network — Local Scores, News & Football Teams';
 const DEFAULT_DESCRIPTION =
-  'Scores, breaking news, standings, schedules, and team coverage exclusively for San Diego County college, pro, indoor, women’s tackle, and JuCo football teams.';
+  'Live scores, game recaps, breaking news, standings, and schedules for San Diego County high school (CIF-SDS), college, indoor pro, women’s tackle, and JuCo football.';
 
 export const TEAM_SLUGS: Record<TeamId, string> = {
   'sdsu-fb': 'sdsu-aztecs',

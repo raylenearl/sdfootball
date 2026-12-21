@@ -21,7 +21,14 @@ import {
   filterGames,
   filterTeamsByCategory,
   filterUpcomingBowlGames,
+  formatGameCardHeader,
+  formatGameLeagueAndNetwork,
+  formatLeagueDisplayLabel,
+  formatParticipantSubLabel,
+  formatScheduleEventLabel,
+  formatScheduleLiveText,
   formatScoreboardOrder,
+  formatTickerFooter,
   getLeagueBadgeLabel,
   getRelatedArticles,
   getSanDiegoOutcome,
@@ -29,6 +36,7 @@ import {
   groupGamesByStatus,
   isSanDiegoGame,
   matchesScoreSection,
+  orderScheduleGames,
   orderScoreTickerGames,
   searchSanDiegoSports,
   toggleIdInList,
@@ -493,3 +501,67 @@ test('filterUpcomingBowlGames includes Poinsettia, Hawaii, and Holiday Bowls and
     ['g-poinsettia-bowl-2026', 'g-holiday-bowl-2026']
   );
 });
+
+test('score cards and ticker footers avoid repeating league names like WNFC, IFL, NFL, or Prep', () => {
+  const all = [...SD_GAMES, ...NATIONAL_GAMES];
+  for (const game of all) {
+    const header = formatGameCardHeader(game);
+    const badge = formatGameLeagueAndNetwork(game, true);
+    const combinedHeader = `${header} | ${badge}`;
+    const ticker = `${getLeagueBadgeLabel(game, true)} | ${formatTickerFooter(game)}`;
+
+    for (const token of ['WNFC', 'IFL', 'NFL', 'Prep']) {
+      const re = new RegExp(`\\b${token}\\b`, 'gi');
+      assert.ok(
+        (combinedHeader.match(re)?.length ?? 0) <= 1,
+        `Repeated "${token}" in score card header for ${game.id}: ${combinedHeader}`
+      );
+      assert.ok(
+        (ticker.match(re)?.length ?? 0) <= 1,
+        `Repeated "${token}" in ticker card for ${game.id}: ${ticker}`
+      );
+    }
+  }
+
+  const rebellionPlayoff = SD_GAMES.find((g) => g.id === 'g-rebellion-la-po')!;
+  assert.equal(formatGameCardHeader(rebellionPlayoff), 'Playoffs · Fri, Jun 5 · Final');
+  assert.equal(formatGameLeagueAndNetwork(rebellionPlayoff, true), 'WNFC');
+  assert.equal(formatTickerFooter(rebellionPlayoff), 'Playoffs');
+  assert.equal(formatParticipantSubLabel(rebellionPlayoff.home, rebellionPlayoff.league), '6-1');
+  assert.equal(formatParticipantSubLabel(rebellionPlayoff.away, rebellionPlayoff.league), '');
+  assert.equal(formatScheduleEventLabel(rebellionPlayoff), 'Playoffs');
+
+  const rebellionIxCup = SD_GAMES.find((g) => g.id === 'g-rebellion-ix-cup')!;
+  assert.equal(formatGameLeagueAndNetwork(rebellionIxCup, true), 'WNFC · DAZN');
+  assert.equal(formatTickerFooter(rebellionIxCup), 'IX Cup Playoff · DAZN');
+  assert.equal(formatScheduleEventLabel(rebellionIxCup), 'IX Cup Playoff');
+
+  const liveNfl = { ...NATIONAL_GAMES.find((g) => g.league === 'NFL')!, status: 'live' as const, statusText: '13:36 - 2nd · NFL' };
+  assert.equal(formatScheduleLiveText(liveNfl), 'LIVE · 13:36 - 2nd');
+
+  assert.equal(formatLeagueDisplayLabel('CIFSDS'), 'Prep');
+  assert.equal(formatLeagueDisplayLabel('JUCO'), 'JuCo');
+  assert.equal(formatLeagueDisplayLabel('NCAAF'), 'NCAA');
+});
+
+test('orderScheduleGames puts live games first, then upcoming chronologically, then recent finals', () => {
+  const base = SD_GAMES[0];
+  const sample: Game[] = [
+    { ...base, id: 'final-recent', status: 'final', isoDate: '2026-12-19T18:30:00' },
+    { ...base, id: 'upcoming-jan', status: 'upcoming', isoDate: '2027-01-10T13:00:00' },
+    { ...base, id: 'live-now', status: 'live', isoDate: '2026-12-20T17:00:00' },
+    { ...base, id: 'upcoming-dec', status: 'upcoming', isoDate: '2026-12-23T16:30:00' },
+    { ...base, id: 'final-old', status: 'final', isoDate: '2026-11-28T13:00:00' },
+  ];
+  assert.deepEqual(
+    orderScheduleGames(sample).map((g) => g.id),
+    ['live-now', 'upcoming-dec', 'upcoming-jan', 'final-recent', 'final-old']
+  );
+});
+
+test('branded OpenGraph social share card exists in public/ for promotion readiness', () => {
+  const ogPath = path.join(process.cwd(), 'public', 'og-sdfootball.jpg');
+  assert.ok(fs.existsSync(ogPath), 'Expected public/og-sdfootball.jpg to exist');
+  assert.ok(fs.statSync(ogPath).size > 20000, 'Expected non-trivial OG share image');
+});
+

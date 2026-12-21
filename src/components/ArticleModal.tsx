@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Bookmark, X } from 'lucide-react';
 import type { Article, Team, TeamId } from '../types';
+import { formatLeagueDisplayLabel } from '../utils/sportsLogic';
 import { EditorialVisual } from './EditorialVisual';
 import { CopyLinkButton } from './CopyLinkButton';
 
@@ -246,7 +247,7 @@ export function ArticleModal({
                         />
                       </div>
                       <div className="mt-2 text-[11px] font-semibold text-[#663333]">
-                        {rel.league}
+                        {formatLeagueDisplayLabel(rel.league)}
                       </div>
                       <h3 className="text-sm font-bold leading-snug text-[#151617] group-hover:text-[#663333] mt-0.5 line-clamp-2 font-body">
                         {rel.title}

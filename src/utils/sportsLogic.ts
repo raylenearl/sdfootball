@@ -287,6 +287,170 @@ export function filterUpcomingBowlGames(games: Game[]): Game[] {
     .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
 }
 
+export function formatLeagueDisplayLabel(league: LeagueId): string {
+  switch (league) {
+    case 'CIFSDS':
+      return 'Prep';
+    case 'NCAAF':
+      return 'NCAA';
+    case 'FCS':
+      return 'NCAA FCS';
+    case 'JUCO':
+      return 'JuCo';
+    case 'ALL':
+      return 'All';
+    default:
+      return league;
+  }
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function stripLeadingLeaguePrefix(text: string, leagueToken: string): string {
+  if (!text || !leagueToken) return text;
+  const re = new RegExp(`^${escapeRegExp(leagueToken)}\\s+`, 'i');
+  return text.replace(re, '').trim();
+}
+
+function stripRedundantNetworkToken(network: string, leagueLabel: string, eventName?: string): string {
+  const net = network.trim();
+  if (!net) return '';
+  const leagueLower = leagueLabel.toLowerCase();
+  const netLower = net.toLowerCase();
+
+  // Exact match (e.g. WNFC + WNFC)
+  if (netLower === leagueLower) return '';
+  // "San Diego Prep" when badge already says "Prep"
+  if (leagueLower === 'prep' && /\bprep\b/i.test(net)) return '';
+  // Event name already contains the exact network token (e.g. "SDFNL All-Star Game" + network "SDFNL")
+  if (eventName && new RegExp(`\\b${escapeRegExp(net)}\\b`, 'i').test(eventName)) return '';
+
+  // Slash-separated network like "WNFC / DAZN" -> strip redundant "WNFC / "
+  const parts = net
+    .split('/')
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0 && p.toLowerCase() !== leagueLower);
+  return parts.join(' / ');
+}
+
+export function formatGameLeagueAndNetwork(game: Game, compact = true): string {
+  const leagueBadge = getLeagueBadgeLabel(game, compact);
+  const net = stripRedundantNetworkToken(game.network, leagueBadge, game.eventName);
+  if (!net) return leagueBadge;
+  // If network starts with the league name (e.g. "IFL Network" for league "IFL"), avoid "IFL · IFL Network"
+  if (new RegExp(`^${escapeRegExp(leagueBadge)}\\b`, 'i').test(net)) {
+    return net;
+  }
+  return `${leagueBadge} · ${net}`;
+}
+
+export function formatGameCardHeader(game: Game): string {
+  const leagueShort = getLeagueBadgeLabel(game, true);
+  if (game.status === 'live') {
+    const cleanStatus = game.statusText
+      .split('·')
+      .map((s) => s.trim())
+      .filter((s) => s && !new RegExp(`^${escapeRegExp(game.league)}\\b`, 'i').test(s))
+      .join(' · ');
+    return `LIVE · ${cleanStatus || game.statusText}`;
+  }
+
+  if (game.eventName) {
+    const cleanEvent = stripLeadingLeaguePrefix(game.eventName, game.league);
+    if (game.status === 'final') {
+      const otLabel = game.timeLabel.includes('OT')
+        ? game.timeLabel.replace(/^Final\s*·\s*/i, 'Final · ')
+        : 'Final';
+      return `${cleanEvent} · ${game.dateLabel} · ${otLabel}`;
+    }
+    return `${cleanEvent} · ${game.dateLabel} · ${game.timeLabel}`;
+  }
+
+  // No eventName: clean statusText so "Final · WNFC" becomes "Final" and "Final · IFL West" becomes "Final · West"
+  const rawParts = game.statusText.split('·').map((s) => s.trim()).filter(Boolean);
+  const cleanedParts = rawParts
+    .map((part) => {
+      if (part.toLowerCase() === game.league.toLowerCase() || part.toLowerCase() === leagueShort.toLowerCase()) {
+        return '';
+      }
+      return stripLeadingLeaguePrefix(part, game.league);
+    })
+    .filter(Boolean);
+
+  const statusClean = cleanedParts.length > 0 ? cleanedParts.join(' · ') : 'Final';
+  return `${statusClean} · ${game.dateLabel}`;
+}
+
+export function formatTickerFooter(game: Game): string {
+  const leagueShort = getLeagueBadgeLabel(game, true);
+  const net = stripRedundantNetworkToken(game.network, leagueShort, game.eventName);
+  const hideNetworkForBadge =
+    !net || new RegExp(`^${escapeRegExp(leagueShort)}\\b`, 'i').test(net);
+
+  if (game.eventName) {
+    const cleanEvent = stripLeadingLeaguePrefix(game.eventName, game.league);
+    if (hideNetworkForBadge) {
+      return game.status === 'upcoming' ? `${cleanEvent} · ${game.timeLabel}` : cleanEvent;
+    }
+    return `${cleanEvent} · ${net}`;
+  }
+
+  if (game.status === 'upcoming') {
+    return hideNetworkForBadge ? game.timeLabel : `${game.timeLabel} · ${net}`;
+  }
+
+  return game.venueName;
+}
+
+export function formatParticipantSubLabel(
+  participant: Game['away'],
+  league?: LeagueId
+): string {
+  let record = participant.record.trim();
+  if (record && league) {
+    const recordLower = record.toLowerCase();
+    const leagueDisplay = formatLeagueDisplayLabel(league).toLowerCase();
+    if (recordLower === league.toLowerCase() || recordLower === leagueDisplay) {
+      record = '';
+    }
+  }
+  const nameAlreadyMentionsSD = /\b(san diego|sdsu|usd)\b/i.test(participant.name);
+  if (participant.isSanDiego && !nameAlreadyMentionsSD) {
+    return record ? `${record} · San Diego` : 'San Diego';
+  }
+  return record;
+}
+
+export function formatScheduleEventLabel(game: Game): string {
+  if (!game.eventName) return '';
+  return stripLeadingLeaguePrefix(game.eventName, game.league);
+}
+
+export function formatScheduleLiveText(game: Game): string {
+  const cleanStatus = game.statusText
+    .split('·')
+    .map((s) => s.trim())
+    .filter((s) => s && !new RegExp(`^${escapeRegExp(game.league)}\\b`, 'i').test(s))
+    .join(' · ');
+  return `LIVE · ${cleanStatus || game.statusText}`;
+}
+
+export function orderScheduleGames(games: Game[]): Game[] {
+  const rank: Record<Game['status'], number> = {
+    live: 0,
+    upcoming: 1,
+    final: 2,
+  };
+  return [...games].sort((a, b) => {
+    const diff = rank[a.status] - rank[b.status];
+    if (diff !== 0) return diff;
+    if (a.status === 'upcoming') return a.isoDate.localeCompare(b.isoDate);
+    return b.isoDate.localeCompare(a.isoDate);
+  });
+}
+
 export function getRelatedArticles(articles: Article[], current: Article, limit = 3): Article[] {
   const sameTeam = current.teamId
     ? articles.filter((a) => a.id !== current.id && a.teamId === current.teamId)

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { StandingsGroup, TeamId } from '../types';
+import { formatLeagueDisplayLabel } from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
 interface StandingsViewProps {
@@ -58,7 +59,12 @@ export function StandingsView({ standings, onSelectTeam }: StandingsViewProps) {
                 <h2 className="text-[15px] font-bold text-[#151617] font-body">{group.title}</h2>
                 <div className="text-xs text-[#767a80]">{group.subtitle}</div>
               </div>
-              <span className="text-[11px] font-semibold text-[#595c60]">{group.league}</span>
+              {(() => {
+                const badge = formatLeagueDisplayLabel(group.league);
+                const alreadyInTitle = new RegExp(`\\b${badge}\\b`, 'i').test(group.title);
+                if (alreadyInTitle) return null;
+                return <span className="text-[11px] font-semibold text-[#595c60]">{badge}</span>;
+              })()}
             </div>
 
             <div className="overflow-x-auto">
@@ -97,20 +103,24 @@ export function StandingsView({ standings, onSelectTeam }: StandingsViewProps) {
                           >
                             <TeamLogo teamId={row.teamId} code={row.code} color="#663333" size="xs" />
                             <span>
-                              {row.teamName}{' '}
-                              <span className="text-[10.5px] font-semibold text-[#663333] ml-1">
-                                San Diego
-                              </span>
+                              {row.teamName}
+                              {!/\bsan diego\b/i.test(row.teamName) && (
+                                <span className="text-[10.5px] font-semibold text-[#663333] ml-1.5">
+                                  San Diego
+                                </span>
+                              )}
                             </span>
                           </button>
                         ) : row.isSanDiego ? (
                           <span className="inline-flex items-center gap-2 font-bold text-[#151617] text-[13px]">
                             <TeamLogo code={row.code} color="#663333" size="xs" />
                             <span>
-                              {row.teamName}{' '}
-                              <span className="text-[10.5px] font-semibold text-[#663333] ml-1">
-                                San Diego
-                              </span>
+                              {row.teamName}
+                              {!/\bsan diego\b/i.test(row.teamName) && (
+                                <span className="text-[10.5px] font-semibold text-[#663333] ml-1.5">
+                                  San Diego
+                                </span>
+                              )}
                             </span>
                           </span>
                         ) : (

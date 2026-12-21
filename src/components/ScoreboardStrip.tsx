@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Game, ScoreSectionFilter } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
+  formatTickerFooter,
   getLeagueBadgeLabel,
   orderScoreTickerGames,
 } from '../utils/sportsLogic';
@@ -169,11 +170,7 @@ export function ScoreboardStrip({
                   </div>
 
                   <div className="text-[10.5px] text-[#767a80] truncate leading-tight">
-                    {game.eventName
-                      ? `${game.eventName} · ${game.network}`
-                      : game.status === 'upcoming'
-                        ? `${game.timeLabel} · ${game.network}`
-                        : game.venueName}
+                    {formatTickerFooter(game)}
                   </div>
                 </button>
               );

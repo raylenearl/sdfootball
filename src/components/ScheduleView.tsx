@@ -3,9 +3,12 @@ import type { Game, ScoreSectionFilter, Team, TeamId, Venue } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
   filterGames,
+  formatScheduleEventLabel,
+  formatScheduleLiveText,
   getLeagueBadgeLabel,
   getSanDiegoOutcome,
   matchesScoreSection,
+  orderScheduleGames,
 } from '../utils/sportsLogic';
 import { TeamLogo } from './TeamLogo';
 
@@ -37,13 +40,13 @@ export function ScheduleView({
     setVenueName(initialVenueFilter);
   }, [initialVenueFilter]);
 
-  const filtered = filterGames(games, {
-    venueName,
-    teamId,
-    status: statusFilter,
-  })
-    .filter((g) => matchesScoreSection(g, leagueFilter))
-    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+  const filtered = orderScheduleGames(
+    filterGames(games, {
+      venueName,
+      teamId,
+      status: statusFilter,
+    }).filter((g) => matchesScoreSection(g, leagueFilter))
+  );
 
   return (
     <div className="space-y-5">
@@ -171,7 +174,7 @@ export function ScheduleView({
                               : 'text-[#767a80]'
                           }
                         >
-                          {game.status === 'live' ? `LIVE · ${game.statusText}` : game.timeLabel}
+                          {game.status === 'live' ? formatScheduleLiveText(game) : game.timeLabel}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-xs font-semibold text-[#595c60] whitespace-nowrap">
@@ -198,7 +201,7 @@ export function ScheduleView({
                           <div className="min-w-0">
                             {game.eventName && (
                               <div className="text-[10.5px] font-bold text-[#663333] leading-tight">
-                                {game.eventName}
+                                {formatScheduleEventLabel(game)}
                               </div>
                             )}
                             <button

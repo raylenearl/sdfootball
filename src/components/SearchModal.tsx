@@ -184,7 +184,7 @@ export function SearchModal({
                       >
                         <div className="min-w-0">
                           <div className="text-xs font-semibold text-[#151617] truncate">
-                            {game.away.name} at {game.home.name}
+                            {game.away.name} {game.isSanDiegoEvent ? 'vs.' : 'at'} {game.home.name}
                           </div>
                           <div className="text-[11px] text-[#767a80]">
                             {game.dateLabel} · {game.venueName}

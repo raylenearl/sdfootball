@@ -250,6 +250,7 @@ export function TeamHubView({
                           teamId={opponent.teamId}
                           code={opponent.code}
                           color={opponent.color}
+                          logoUrl={opponent.logoUrl}
                           size="sm"
                         />
                         <div className="min-w-0">
@@ -337,6 +338,7 @@ export function TeamHubView({
                               teamId={opponent.teamId}
                               code={opponent.code}
                               color={opponent.color}
+                              logoUrl={opponent.logoUrl}
                               size="xs"
                             />
                             <div className="min-w-0">

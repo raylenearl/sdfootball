@@ -335,6 +335,8 @@ export default function App() {
     setMetaTag('property', 'og:title', routeMeta.title);
     setMetaTag('property', 'og:description', routeMeta.description);
     setMetaTag('property', 'og:url', routeMeta.canonicalUrl);
+    setMetaTag('name', 'twitter:title', routeMeta.title);
+    setMetaTag('name', 'twitter:description', routeMeta.description);
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) {
       canonicalEl.setAttribute('href', routeMeta.canonicalUrl);
@@ -597,7 +599,7 @@ export default function App() {
               <span className="text-white">FOOTBALL NETWORK</span>
             </div>
             <p className="mt-2.5 text-xs text-[#a6abb1] max-w-md">
-              Dedicated exclusively to San Diego County football — covering SDSU and USD college football, San Diego Bowl Week at Snapdragon Stadium, IFL indoor football, WNFC women’s tackle football, and 3C2A community college gridiron programs.
+              Dedicated exclusively to San Diego County football — covering CIF-SDS high school prep football, SDSU and USD college football, San Diego Bowl Week at Snapdragon Stadium, IFL indoor football, WNFC women’s tackle football, and 3C2A community college gridiron programs.
             </p>
           </div>
 

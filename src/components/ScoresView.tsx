@@ -3,7 +3,9 @@ import type { Game, ScoreSectionFilter, Team, TeamId } from '../types';
 import {
   SCORE_SECTION_OPTIONS,
   filterGames,
-  getLeagueBadgeLabel,
+  formatGameCardHeader,
+  formatGameLeagueAndNetwork,
+  formatParticipantSubLabel,
   groupGamesByStatus,
   isSanDiegoGame,
   matchesScoreSection,
@@ -78,14 +80,10 @@ function GameScoreCard({
               isLive || game.eventName ? 'text-[#663333]' : 'text-[#151617]'
             }`}
           >
-            {isLive
-              ? `LIVE · ${game.statusText}`
-              : game.eventName
-                ? `${game.eventName} · ${game.dateLabel} · ${game.timeLabel}`
-                : `${game.statusText} · ${game.dateLabel}`}
+            {formatGameCardHeader(game)}
           </span>
           <span className="text-[#595c60] whitespace-nowrap shrink-0">
-            {getLeagueBadgeLabel(game, true)} · {game.network}
+            {formatGameLeagueAndNetwork(game, true)}
           </span>
         </div>
 
@@ -128,10 +126,14 @@ function GameScoreCard({
                       {p.name}
                     </div>
                   )}
-                  <div className="text-[11px] text-[#767a80] tabular-nums">
-                    {p.record}
-                    {p.isSanDiego ? ' · San Diego' : ''}
-                  </div>
+                  {(() => {
+                    const subLabel = formatParticipantSubLabel(p, game.league);
+                    return subLabel ? (
+                      <div className="text-[11px] text-[#767a80] tabular-nums">
+                        {subLabel}
+                      </div>
+                    ) : null;
+                  })()}
                 </div>
               </div>
 

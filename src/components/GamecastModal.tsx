@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
-import { getLeagueBadgeLabel } from '../utils/sportsLogic';
+import { formatGameCardHeader, getLeagueBadgeLabel } from '../utils/sportsLogic';
 import {
   buildFallbackGameRecap,
   fetchGameSummary,
@@ -81,16 +81,12 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 bg-[#2b2c2d] text-white px-5 py-3 flex items-center justify-between gap-3">
-          <div className="text-xs font-semibold flex items-center gap-2">
-            <span className={isLive ? 'text-[#ff453a]' : 'text-white/90'}>
-              {isLive
-                ? `LIVE · ${game.statusText}`
-                : game.eventName
-                  ? `${game.eventName} · ${game.dateLabel}`
-                  : `${game.statusText} · ${game.dateLabel}`}
+          <div className="text-xs font-semibold flex items-center gap-2 min-w-0">
+            <span className={`truncate ${isLive ? 'text-[#ff453a]' : 'text-white/90'}`}>
+              {formatGameCardHeader(game)}
             </span>
-            <span className="text-white/50">·</span>
-            <span className="text-white/80">
+            <span className="text-white/50 shrink-0">·</span>
+            <span className="text-white/80 shrink-0">
               {getLeagueBadgeLabel(game)}
             </span>
           </div>
