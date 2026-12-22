@@ -102,6 +102,14 @@ const GRAPHIC_META: Record<
     statLabel: 'Ethan Rivera (Olympian) · Ryder Molchanoff (18) · Jameson Garrison (15, 23 TFL)',
     venue: 'CIF San Diego Section',
   },
+  'sdfn-top26-ol': {
+    bg: 'linear-gradient(135deg, #1b1d20 0%, #4d2222 54%, #663333 100%)',
+    accent: '#f5c542',
+    label: 'SDFN · TOP 26 IN 2026 OL',
+    bigStat: '26 LINEMEN',
+    statLabel: '18 Seniors · 6 Juniors · 2 Sophomores · 20 CIF-SDS Programs · Helix Leads (3)',
+    venue: 'CIF San Diego Section',
+  },
   'sdfn-cif-state': {
     bg: 'linear-gradient(135deg, #23162b 0%, #4b1d3f 52%, #663333 100%)',
     accent: '#facc15',

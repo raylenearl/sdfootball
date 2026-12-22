@@ -52,6 +52,8 @@ test('Game graphic specs support 1080x1080 and 1080x1350 with winner detection a
 
 test('Article graphic specs and text wrapping handle top stories cleanly', () => {
   const lead = SD_ARTICLES[0];
+  const nflArticle = SD_ARTICLES.find((a) => a.id === 'a-nfl-week15-recap-2026');
+  assert.ok(nflArticle);
   const sdsuArticle = SD_ARTICLES.find((a) => a.id === 'a-sdsu-2027-noncon-schedule');
   assert.ok(sdsuArticle);
   const sdsuTeam = SD_TEAMS.find((t) => t.id === sdsuArticle!.teamId);
@@ -69,9 +71,9 @@ test('Article graphic specs and text wrapping handle top stories cleanly', () =>
   assert.equal('brandLogoSrc' in specLead, false);
   assert.equal('brandLogoSrc' in specTeam, false);
 
-  const leadLogos = resolveArticleGraphicLogos(lead);
+  const nflLogos = resolveArticleGraphicLogos(nflArticle!);
   assert.deepEqual(
-    leadLogos.map((l) => l.code),
+    nflLogos.map((l) => l.code),
     ['CAR', 'BUF', 'DET', 'SF']
   );
   assert.equal(specTeam.featureLogos.length, 1);

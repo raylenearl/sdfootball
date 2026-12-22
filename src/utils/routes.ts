@@ -34,6 +34,7 @@ export const ARTICLE_SLUGS: Record<string, string> = {
   'a-sdsu-fb-pac12': 'sdsu-aztecs-pac-12-title-hawaii-bowl-preview',
   'a-sdsu-2027-noncon-schedule': 'sdsu-aztecs-2027-non-conference-schedule',
   'a-sdfn-top26-dl-2026': 'top-26-in-2026-defensive-linemen-ethan-rivera',
+  'a-sdfn-top26-ol-2026': 'top-26-in-2026-offensive-line',
   'a-sdfn-cif-state-dec-2026': 'december-cif-state-bowls-st-augustine-cathedral-catholic',
   'a-sdfn-rebellion-2027-schedule': 'san-diego-rebellion-2027-wnfc-schedule',
   'a-sd-juco-fb-roundup': 'san-diego-county-juco-football-2026-recap',

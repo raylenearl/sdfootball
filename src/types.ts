@@ -175,6 +175,7 @@ export type ArticleVisualKey =
   | 'graphic-usd-fb'
   | 'sdfn-top26-qbs'
   | 'sdfn-top26-dl'
+  | 'sdfn-top26-ol'
   | 'sdfn-cif-state'
   | 'sdfn-rebellion-2027'
   | 'nfl-week15-recap'

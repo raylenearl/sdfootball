@@ -203,10 +203,11 @@ test('every game in the scoreboard has a unique ID and belongs to a San Diego fo
 
 test('December 2026 stories from sdfootball.net are present and filterable by CIF Prep and Pro categories', () => {
   const sdfnStories = SD_ARTICLES.filter((a) => a.sourceUrl === 'https://www.sdfootball.net/');
-  assert.equal(sdfnStories.length, 4);
+  assert.equal(sdfnStories.length, 5);
 
   const prepStories = filterArticles(SD_ARTICLES, { category: 'prep' });
-  assert.equal(prepStories.length, 3);
+  assert.equal(prepStories.length, 4);
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-ol-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-dl-2026'));
   const cifStateStory = prepStories.find((a) => a.id === 'a-sdfn-cif-state-dec-2026');
@@ -239,6 +240,7 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   }
 
   for (const [id, expectedImage] of [
+    ['a-sdfn-top26-ol-2026', '/assets/aistudio/2J0A2310-XL_1dde3109.jpg'],
     ['a-sdfn-top26-qbs-2026', '/assets/aistudio/565A5199-XL_9e1990ea.jpg'],
     ['a-sdfn-top26-dl-2026', '/assets/aistudio/565A3910-XL_0c867c63.jpg'],
   ] as const) {
@@ -340,8 +342,6 @@ test('category and league filters narrow football teams, articles, and games cor
 });
 
 test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and resolves cleanly via routes', () => {
-  assert.equal(SD_ARTICLES[0]?.id, 'a-nfl-week15-recap-2026');
-  assert.equal(SD_ARTICLES[1]?.id, 'a-sd-bowl-week');
   const article = SD_ARTICLES.find((a) => a.id === 'a-nfl-week15-recap-2026');
   assert.ok(article, 'Expected NFL Week 15 recap article in SD_ARTICLES');
   assert.equal(article?.league, 'NFL');
@@ -398,7 +398,6 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
 });
 
 test('SDSU 2027 non-conference schedule article includes all four opponents, open date, and resolves cleanly via routes', () => {
-  assert.equal(SD_ARTICLES[2]?.id, 'a-sdsu-2027-noncon-schedule');
   const article = SD_ARTICLES.find((a) => a.id === 'a-sdsu-2027-noncon-schedule');
   assert.ok(article, 'Expected SDSU 2027 non-conference schedule article');
   assert.equal(article?.teamId, 'sdsu-fb');
@@ -843,8 +842,9 @@ test('scoreboard status filters expose FINAL and UPCOMING and order each list ac
 test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, month-only labels, and season recaps', () => {
   const ordered = orderArticlesByDate(SD_ARTICLES);
   assert.deepEqual(
-    ordered.slice(0, 7).map((a) => a.id),
+    ordered.slice(0, 8).map((a) => a.id),
     [
+      'a-sdfn-top26-ol-2026',
       'a-nfl-week15-recap-2026',
       'a-sdsu-2027-noncon-schedule',
       'a-sd-bowl-week',
@@ -871,7 +871,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-nfl-week15-recap-2026', 'Source SD_ARTICLES order must not be mutated');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-sdfn-top26-ol-2026', 'Source SD_ARTICLES order must not be mutated');
 });
 
 
