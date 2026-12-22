@@ -177,7 +177,8 @@ export type ArticleVisualKey =
   | 'sdfn-top26-dl'
   | 'sdfn-cif-state'
   | 'sdfn-rebellion-2027'
-  | 'nfl-week15-recap';
+  | 'nfl-week15-recap'
+  | 'sdsu-2027-noncon';
 
 export interface Article {
   id: string;

@@ -32,6 +32,7 @@ export const ARTICLE_SLUGS: Record<string, string> = {
   'a-nfl-week15-recap-2026': 'nfl-week-15-scores-stats-stories-players-of-the-week',
   'a-sdfn-top26-qbs-2026': 'top-26-in-2026-quarterbacks-zachary-benitez',
   'a-sdsu-fb-pac12': 'sdsu-aztecs-pac-12-title-hawaii-bowl-preview',
+  'a-sdsu-2027-noncon-schedule': 'sdsu-aztecs-2027-non-conference-schedule',
   'a-sdfn-top26-dl-2026': 'top-26-in-2026-defensive-linemen-ethan-rivera',
   'a-sdfn-cif-state-dec-2026': 'december-cif-state-bowls-st-augustine-cathedral-catholic',
   'a-sdfn-rebellion-2027-schedule': 'san-diego-rebellion-2027-wnfc-schedule',

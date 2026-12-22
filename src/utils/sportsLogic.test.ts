@@ -381,6 +381,49 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
   assert.equal(snfGame?.home.score, 24);
 });
 
+test('SDSU 2027 non-conference schedule article includes all four opponents, open date, and resolves cleanly via routes', () => {
+  assert.equal(SD_ARTICLES[2]?.id, 'a-sdsu-2027-noncon-schedule');
+  const article = SD_ARTICLES.find((a) => a.id === 'a-sdsu-2027-noncon-schedule');
+  assert.ok(article, 'Expected SDSU 2027 non-conference schedule article');
+  assert.equal(article?.teamId, 'sdsu-fb');
+  assert.equal(article?.league, 'NCAAF');
+  assert.equal(article?.visualKey, 'sdsu-2027-noncon');
+  assert.equal(article?.sections?.length, 5);
+  assert.equal(article?.schedule?.items.length, 5);
+
+  const matchups = article?.schedule?.items.map((i) => i.matchup);
+  assert.deepEqual(matchups, [
+    'at North Dakota State',
+    'at Eastern Michigan',
+    'vs. Villanova',
+    'BYE',
+    'vs. Hawaiʻi',
+  ]);
+
+  const text = article?.body.join(' ') ?? '';
+  for (const phrase of [
+    'North Dakota State',
+    'Eastern Michigan',
+    'Villanova',
+    'Hawaiʻi',
+    'Oklahoma',
+    '26-12-2',
+    '36-0',
+    '23-20',
+  ]) {
+    assert.ok(text.includes(phrase), `Expected article body to include "${phrase}"`);
+  }
+
+  const route = parseAppRoute('/articles/sdsu-aztecs-2027-non-conference-schedule', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-sdsu-2027-noncon-schedule');
+});
+
 test('scoreboard ordering puts live games first, then finals, then upcoming', () => {
   const liveFixture: Game = {
     ...SD_GAMES[0],

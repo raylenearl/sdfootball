@@ -126,6 +126,14 @@ const GRAPHIC_META: Record<
     statLabel: 'Bills, Panthers & Jaguars Clinch · Lions Beat Vikings on SNF · Players of the Week',
     venue: 'Dec. 17–21, 2026',
   },
+  'sdsu-2027-noncon': {
+    bg: 'linear-gradient(135deg, #1a0d11 0%, #6b1020 54%, #a6192e 100%)',
+    accent: '#e2bd4a',
+    label: 'SDSU · 2027 NON-CONFERENCE',
+    bigStat: 'AUG 26 · NDSU',
+    statLabel: 'at North Dakota State · at Eastern Michigan · vs. Villanova · vs. Hawaiʻi',
+    venue: 'Fargo · Ypsilanti · Snapdragon',
+  },
 };
 
 export function EditorialVisual({
