@@ -82,4 +82,15 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 aside[aria-label="Advertisement"]:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
   display: none;
 }
+aside[aria-label="Advertisement"] ins.adsbygoogle {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+aside[aria-label="Advertisement"] ins.adsbygoogle > div,
+aside[aria-label="Advertisement"] ins.adsbygoogle iframe {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
 

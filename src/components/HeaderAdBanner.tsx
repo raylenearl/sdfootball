@@ -40,12 +40,12 @@ export function HeaderAdBanner({ slotId }: HeaderAdBannerProps) {
   return (
     <aside
       aria-label="Advertisement"
-      className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 sm:pt-4"
+      className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 sm:pt-4 flex justify-center"
     >
-      <div className="w-full">
+      <div className="w-full flex justify-center">
         {/* sdfootball-banner-ad */}
         <ins
-          className="adsbygoogle block w-full"
+          className="adsbygoogle block w-full mx-auto text-center"
           data-ad-client={ADSENSE_CLIENT_ID}
           data-ad-slot={resolvedSlot}
           data-ad-format="auto"
