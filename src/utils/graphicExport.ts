@@ -4,8 +4,6 @@ import { formatLeagueDisplayLabel, getLeagueBadgeLabel } from './sportsLogic';
 
 export type GraphicFormat = '1080x1080' | '1080x1350';
 
-export const SDFN_GRAPHIC_LOGO_PATH = '/assets/aistudio/SDFN_44865966.png';
-
 export interface GraphicLogoBadge {
   code: string;
   label: string;
@@ -102,7 +100,6 @@ export interface GameGraphicSpec {
   height: number;
   filename: string;
   brandTag: string;
-  brandLogoSrc: string;
   badgeText: string;
   eventTitle: string;
   dateVenueLine: string;
@@ -140,7 +137,6 @@ export interface ArticleGraphicSpec {
   height: number;
   filename: string;
   brandTag: string;
-  brandLogoSrc: string;
   featureLogos: GraphicLogoBadge[];
   leagueBadge: string;
   kicker: string;
@@ -193,7 +189,6 @@ export function buildGameGraphicSpec(
     height: dims.height,
     filename: `sdfn-${sanitizeFilenameSlug(`${game.away.code}-at-${game.home.code}`)}-${format}.png`,
     brandTag: 'SAN DIEGO FOOTBALL NETWORK',
-    brandLogoSrc: SDFN_GRAPHIC_LOGO_PATH,
     badgeText: `${game.statusText.toUpperCase()} · ${getLeagueBadgeLabel(game).toUpperCase()}`,
     eventTitle: game.eventName
       ? game.eventName.toUpperCase()
@@ -243,7 +238,6 @@ export function buildArticleGraphicSpec(
     height: dims.height,
     filename: `sdfn-${sanitizeFilenameSlug(article.id)}-${format}.png`,
     brandTag: 'SAN DIEGO FOOTBALL NETWORK',
-    brandLogoSrc: SDFN_GRAPHIC_LOGO_PATH,
     featureLogos: resolveArticleGraphicLogos(article, team),
     leagueBadge: `${formatLeagueDisplayLabel(article.league).toUpperCase()} · ${article.publishedAgo.toUpperCase()}`,
     kicker: article.kicker,
@@ -477,8 +471,7 @@ function drawMastheadAndFooter(
   brandTag: string,
   rightTag: string,
   footerLeft: string,
-  footerRight: string,
-  brandLogo: HTMLImageElement | null
+  footerRight: string
 ) {
   const padX = 64;
 
@@ -486,58 +479,22 @@ function drawMastheadAndFooter(
   ctx.fillStyle = '#663333';
   ctx.fillRect(0, 0, width, 10);
 
-  // Brand Logo + Wordmark Masthead
+  // Brand badge masthead
   ctx.save();
-  let leftEndX = padX;
-  const hasBrandLogo = brandLogo && brandLogo.naturalWidth > 0 && brandLogo.naturalHeight > 0;
-  if (hasBrandLogo) {
-    const pillH = 54;
-    const logoH = 34;
-    const logoW = Math.round((brandLogo.naturalWidth / brandLogo.naturalHeight) * logoH);
-    const pillW = logoW + 28;
-    const pillY = 44;
+  ctx.font = 'italic 800 30px "Barlow Condensed", sans-serif';
+  const badgeTextW = ctx.measureText(brandTag).width;
+  const badgeW = badgeTextW + 36;
+  drawRoundedRect(ctx, padX, 46, badgeW, 50, 6);
+  ctx.fillStyle = '#663333';
+  ctx.fill();
 
-    drawRoundedRect(ctx, padX, pillY, pillW, pillH, 8);
-    ctx.fillStyle = '#f8f9fa';
-    ctx.fill();
-    ctx.strokeStyle = '#663333';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(brandTag, padX + 18, 72);
+  const leftEndX = padX + badgeW;
 
-    ctx.drawImage(brandLogo, padX + 14, pillY + (pillH - logoH) / 2, logoW, logoH);
-
-    // Subtle divider & compact full brand caption beside logo
-    const divX = padX + pillW + 16;
-    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(divX, pillY + 12);
-    ctx.lineTo(divX, pillY + pillH - 12);
-    ctx.stroke();
-
-    ctx.font = '800 22px "Barlow Condensed", sans-serif';
-    ctx.fillStyle = '#f3f4f6';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    const caption = 'SAN DIEGO FOOTBALL';
-    ctx.fillText(caption, divX + 14, pillY + pillH / 2 + 1);
-    leftEndX = divX + 14 + ctx.measureText(caption).width;
-  } else {
-    ctx.font = 'italic 800 30px "Barlow Condensed", sans-serif';
-    const badgeTextW = ctx.measureText(brandTag).width;
-    const badgeW = badgeTextW + 36;
-    drawRoundedRect(ctx, padX, 46, badgeW, 50, 6);
-    ctx.fillStyle = '#663333';
-    ctx.fill();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(brandTag, padX + 18, 72);
-    leftEndX = padX + badgeW;
-  }
-
-  // Right league/status tag (shrink gracefully if long so it never collides with masthead logo)
+  // Right league/status tag (shrink gracefully if long so it never collides with masthead badge)
   const maxRightW = Math.max(180, width - padX - leftEndX - 24);
   let tagSize = 20;
   ctx.font = `600 ${tagSize}px "IBM Plex Mono", monospace`;
@@ -552,7 +509,7 @@ function drawMastheadAndFooter(
   ctx.fillText(fittedTag, width - padX, 71);
   ctx.restore();
 
-  // Footer hairline + mini SDFN logo + copy
+  // Footer hairline + copy
   const footerY = height - 88;
   ctx.save();
   ctx.strokeStyle = 'rgba(255,255,255,0.14)';
@@ -562,25 +519,11 @@ function drawMastheadAndFooter(
   ctx.lineTo(width - padX, footerY);
   ctx.stroke();
 
-  let footerTextX = padX;
-  if (hasBrandLogo) {
-    const miniH = 18;
-    const miniW = Math.round((brandLogo.naturalWidth / brandLogo.naturalHeight) * miniH);
-    const pillW = miniW + 16;
-    const pillH = 30;
-    const pillY = height - 46 - pillH / 2;
-    drawRoundedRect(ctx, padX, pillY, pillW, pillH, 5);
-    ctx.fillStyle = 'rgba(248,249,250,0.95)';
-    ctx.fill();
-    ctx.drawImage(brandLogo, padX + 8, pillY + (pillH - miniH) / 2, miniW, miniH);
-    footerTextX = padX + pillW + 14;
-  }
-
   ctx.font = '700 22px "DM Sans", sans-serif';
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(footerLeft, footerTextX, height - 46);
+  ctx.fillText(footerLeft, padX, height - 46);
 
   ctx.font = '500 20px "DM Sans", sans-serif';
   ctx.fillStyle = '#a6abb1';
@@ -647,8 +590,7 @@ export async function renderGameGraphicCanvas(
   }
   ctx.restore();
 
-  const [brandLogo, awayImg, homeImg] = await Promise.all([
-    loadImageSafe(spec.brandLogoSrc),
+  const [awayImg, homeImg] = await Promise.all([
     loadImageSafe(spec.away.logoSrc),
     loadImageSafe(spec.home.logoSrc),
   ]);
@@ -660,8 +602,7 @@ export async function renderGameGraphicCanvas(
     spec.brandTag,
     spec.badgeText,
     spec.footerLeft,
-    spec.footerRight,
-    brandLogo
+    spec.footerRight
   );
 
   // Event & Venue Header
@@ -868,8 +809,7 @@ export async function renderArticleGraphicCanvas(
   const innerW = width - padX * 2;
   const isTall = format === '1080x1350';
 
-  const [brandLogo, photo, ...loadedFeatureImgs] = await Promise.all([
-    loadImageSafe(spec.brandLogoSrc),
+  const [photo, ...loadedFeatureImgs] = await Promise.all([
     loadImageSafe(spec.imageUrl),
     ...spec.featureLogos.map((badge) => loadImageSafe(badge.logoSrc)),
   ]);
@@ -985,8 +925,7 @@ export async function renderArticleGraphicCanvas(
     spec.brandTag,
     spec.leagueBadge,
     spec.footerLeft,
-    spec.footerRight,
-    brandLogo
+    spec.footerRight
   );
 
   // Story Headline + Deck + Key Numbers

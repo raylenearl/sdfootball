@@ -6,7 +6,6 @@ import { SD_ARTICLES, SD_GAMES, SD_TEAMS } from '../data/sdSportsData';
 import { NATIONAL_GAMES } from '../data/nationalGamesData';
 import {
   GRAPHIC_DIMENSIONS,
-  SDFN_GRAPHIC_LOGO_PATH,
   buildArticleGraphicSpec,
   buildGameGraphicSpec,
   resolveArticleGraphicLogos,
@@ -67,11 +66,8 @@ test('Article graphic specs and text wrapping handle top stories cleanly', () =>
   assert.equal(specTeam.width, 1080);
   assert.equal(specTeam.height, 1080);
   assert.equal(specTeam.bgGradient[1], sdsuTeam?.primaryColor);
-  assert.equal(specLead.brandLogoSrc, SDFN_GRAPHIC_LOGO_PATH);
-  assert.equal(specTeam.brandLogoSrc, SDFN_GRAPHIC_LOGO_PATH);
-
-  const sdfnFile = path.join(process.cwd(), 'public', SDFN_GRAPHIC_LOGO_PATH.replace(/^\//, ''));
-  assert.ok(fs.existsSync(sdfnFile), 'Expected official SDFN logo PNG in public/');
+  assert.equal('brandLogoSrc' in specLead, false);
+  assert.equal('brandLogoSrc' in specTeam, false);
 
   const leadLogos = resolveArticleGraphicLogos(lead);
   assert.deepEqual(
