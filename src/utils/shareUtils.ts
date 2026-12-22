@@ -85,3 +85,30 @@ export async function triggerNativeShare(
   await copyFn(payload.url);
   return { status: 'copied' };
 }
+
+export function buildFacebookShareUrl(url: string): string {
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+}
+
+export function buildXShareUrl(
+  payload: Pick<SharePayload, 'title' | 'url'>,
+  via = 'sdfootball'
+): string {
+  const cleanTitle = payload.title
+    .replace(/\s*\|\s*San Diego Football Network\s*$/i, '')
+    .trim();
+  const maxTextLen = 200;
+  const text =
+    cleanTitle.length > maxTextLen
+      ? `${cleanTitle.slice(0, maxTextLen - 1).trimEnd()}…`
+      : cleanTitle;
+  const params = new URLSearchParams({
+    text,
+    url: payload.url,
+  });
+  if (via) {
+    params.set('via', via);
+  }
+  return `https://x.com/intent/tweet?${params.toString()}`;
+}
+

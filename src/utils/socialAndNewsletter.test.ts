@@ -6,13 +6,17 @@ import { SD_ARTICLES, SD_GAMES, SD_TEAMS } from '../data/sdSportsData';
 import { NATIONAL_GAMES } from '../data/nationalGamesData';
 import {
   GRAPHIC_DIMENSIONS,
+  SDFN_GRAPHIC_LOGO_PATH,
   buildArticleGraphicSpec,
   buildGameGraphicSpec,
+  resolveArticleGraphicLogos,
   wrapWordsToLines,
 } from './graphicExport';
 import {
   buildArticleSharePayload,
+  buildFacebookShareUrl,
   buildGameSharePayload,
+  buildXShareUrl,
   triggerNativeShare,
 } from './shareUtils';
 import {
@@ -63,6 +67,30 @@ test('Article graphic specs and text wrapping handle top stories cleanly', () =>
   assert.equal(specTeam.width, 1080);
   assert.equal(specTeam.height, 1080);
   assert.equal(specTeam.bgGradient[1], sdsuTeam?.primaryColor);
+  assert.equal(specLead.brandLogoSrc, SDFN_GRAPHIC_LOGO_PATH);
+  assert.equal(specTeam.brandLogoSrc, SDFN_GRAPHIC_LOGO_PATH);
+
+  const sdfnFile = path.join(process.cwd(), 'public', SDFN_GRAPHIC_LOGO_PATH.replace(/^\//, ''));
+  assert.ok(fs.existsSync(sdfnFile), 'Expected official SDFN logo PNG in public/');
+
+  const leadLogos = resolveArticleGraphicLogos(lead);
+  assert.deepEqual(
+    leadLogos.map((l) => l.code),
+    ['CAR', 'BUF', 'DET', 'SF']
+  );
+  assert.equal(specTeam.featureLogos.length, 1);
+
+  const jucoArticle = SD_ARTICLES.find((a) => a.id === 'a-sd-juco-fb-roundup');
+  assert.ok(jucoArticle);
+  assert.equal(resolveArticleGraphicLogos(jucoArticle!).length, 4);
+
+  for (const a of SD_ARTICLES) {
+    const t = SD_TEAMS.find((team) => team.id === a.teamId);
+    for (const logo of resolveArticleGraphicLogos(a, t)) {
+      const diskPath = path.join(process.cwd(), 'public', logo.logoSrc.replace(/^\//, ''));
+      assert.ok(fs.existsSync(diskPath), `Missing logo file for ${a.id}: ${logo.logoSrc}`);
+    }
+  }
 
   const wrapped = wrapWordsToLines(
     ['San', 'Diego', 'Football', 'Network', 'covers', 'every', 'county', 'program'],
@@ -117,6 +145,20 @@ test('Share helpers build article and game payloads, invoke native share, handle
   });
   assert.equal(fallbackOutcome.status, 'copied');
   assert.equal(copiedValue, artPayload.url);
+
+  const fbUrl = buildFacebookShareUrl(artPayload.url);
+  assert.equal(
+    fbUrl,
+    'https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sdfootball.net%2Farticles%2Ftest'
+  );
+
+  const xUrl = new URL(buildXShareUrl(artPayload));
+  assert.equal(xUrl.origin, 'https://x.com');
+  assert.equal(xUrl.pathname, '/intent/tweet');
+  assert.equal(xUrl.searchParams.get('url'), artPayload.url);
+  assert.equal(xUrl.searchParams.get('via'), 'sdfootball');
+  assert.ok(xUrl.searchParams.get('text')?.includes(SD_ARTICLES[0].title));
+  assert.ok(!xUrl.searchParams.get('text')?.includes('| San Diego Football Network'));
 });
 
 test('Newsletter email validation and Firestore subscriber doc ID match blueprint and security rules constraints', () => {

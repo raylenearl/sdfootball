@@ -8,6 +8,7 @@ import { CopyLinkButton } from './CopyLinkButton';
 import { DownloadGraphicButton } from './DownloadGraphicButton';
 import { EditorialVisual } from './EditorialVisual';
 import { ShareButton } from './ShareButton';
+import { SocialShareLinks } from './SocialShareLinks';
 
 interface HomeFeedProps {
   articles: Article[];
@@ -219,6 +220,11 @@ export function HomeFeed({
                       downloadArticleGraphic(leadArticle, findTeam(leadArticle.teamId), fmt)
                     }
                   />
+                  <SocialShareLinks
+                    compact
+                    variant="light"
+                    payload={buildArticleSharePayload(leadArticle, getArticleUrl(leadArticle))}
+                  />
                   <ShareButton
                     compact
                     variant="light"
@@ -305,6 +311,12 @@ export function HomeFeed({
                               downloadArticleGraphic(article, findTeam(article.teamId), fmt)
                             }
                           />
+                          <SocialShareLinks
+                            compact
+                            iconOnly
+                            variant="light"
+                            payload={buildArticleSharePayload(article, getArticleUrl(article))}
+                          />
                           <ShareButton
                             compact
                             variant="light"
@@ -389,10 +401,25 @@ export function HomeFeed({
                           </button>
                         </div>
 
-                        <div className="mt-3 flex items-center gap-2 text-[11px] text-[#767a80]">
-                          <span>{article.publishedAgo}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{article.readTime}</span>
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#767a80]">
+                          <div className="flex items-center gap-2">
+                            <span>{article.publishedAgo}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{article.readTime}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <SocialShareLinks
+                              compact
+                              iconOnly
+                              variant="light"
+                              payload={buildArticleSharePayload(article, getArticleUrl(article))}
+                            />
+                            <ShareButton
+                              compact
+                              variant="light"
+                              payload={buildArticleSharePayload(article, getArticleUrl(article))}
+                            />
+                          </div>
                         </div>
                       </div>
                     </article>

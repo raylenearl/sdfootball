@@ -13,6 +13,7 @@ import { TeamLogo } from './TeamLogo';
 import { CopyLinkButton } from './CopyLinkButton';
 import { DownloadGraphicButton } from './DownloadGraphicButton';
 import { ShareButton } from './ShareButton';
+import { SocialShareLinks } from './SocialShareLinks';
 
 interface GamecastModalProps {
   game: Game;
@@ -104,6 +105,11 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
           </button>
           {shareUrl && (
             <div className="order-3 sm:order-2 w-full sm:w-auto flex flex-wrap items-center gap-2 shrink-0">
+              <SocialShareLinks
+                payload={buildGameSharePayload(game, shareUrl)}
+                variant="dark"
+                iconOnly
+              />
               <ShareButton payload={buildGameSharePayload(game, shareUrl)} variant="dark" />
               <CopyLinkButton url={shareUrl} label="Copy Link" variant="dark" />
             </div>

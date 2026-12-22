@@ -4,6 +4,80 @@ import { formatLeagueDisplayLabel, getLeagueBadgeLabel } from './sportsLogic';
 
 export type GraphicFormat = '1080x1080' | '1080x1350';
 
+export const SDFN_GRAPHIC_LOGO_PATH = '/assets/aistudio/SDFN_44865966.png';
+
+export interface GraphicLogoBadge {
+  code: string;
+  label: string;
+  logoSrc: string;
+}
+
+const ARTICLE_GRAPHIC_BADGE_CODES: Record<string, { code: string; label: string }[]> = {
+  'hero-sd-bowls': [
+    { code: 'STAN', label: 'Stanford Cardinal' },
+    { code: 'ORST', label: 'Oregon State Beavers' },
+    { code: 'DUKE', label: 'Duke Blue Devils' },
+    { code: 'ARIZ', label: 'Arizona Wildcats' },
+  ],
+  'sdfn-cif-state': [
+    { code: 'SAINTS', label: 'St. Augustine Saints' },
+    { code: 'CCHS', label: 'Cathedral Catholic Dons' },
+  ],
+  'nfl-week15-recap': [
+    { code: 'CAR', label: 'Carolina Panthers' },
+    { code: 'BUF', label: 'Buffalo Bills' },
+    { code: 'DET', label: 'Detroit Lions' },
+    { code: 'SF', label: 'San Francisco 49ers' },
+  ],
+};
+
+const ARTICLE_GRAPHIC_TEAM_GROUPS: Record<string, { teamId: keyof typeof TEAM_LOGO_PATHS; code: string; label: string }[]> = {
+  'juco-fb-night': [
+    { teamId: 'swc-fb', code: 'SWC', label: 'Southwestern Jaguars' },
+    { teamId: 'mesa-fb', code: 'MESA', label: 'San Diego Mesa Olympians' },
+    { teamId: 'grossmont-fb', code: 'GC', label: 'Grossmont Griffins' },
+    { teamId: 'palomar-fb', code: 'PAL', label: 'Palomar Comets' },
+  ],
+};
+
+export function resolveArticleGraphicLogos(article: Article, team?: Team): GraphicLogoBadge[] {
+  const group = ARTICLE_GRAPHIC_TEAM_GROUPS[article.visualKey];
+  if (group) {
+    return group
+      .map((entry) => {
+        const logoSrc = TEAM_LOGO_PATHS[entry.teamId];
+        return logoSrc ? { code: entry.code, label: entry.label, logoSrc } : null;
+      })
+      .filter((item): item is GraphicLogoBadge => item !== null);
+  }
+
+  const featured = ARTICLE_GRAPHIC_BADGE_CODES[article.visualKey];
+  if (featured) {
+    return featured
+      .map((entry) => {
+        const logoSrc = TEAM_CODE_LOGO_PATHS[entry.code];
+        return logoSrc ? { code: entry.code, label: entry.label, logoSrc } : null;
+      })
+      .filter((item): item is GraphicLogoBadge => item !== null);
+  }
+
+  const resolvedTeamId = team?.id ?? article.teamId;
+  if (resolvedTeamId) {
+    const logoSrc = TEAM_LOGO_PATHS[resolvedTeamId];
+    if (logoSrc) {
+      return [
+        {
+          code: team?.monogram ?? resolvedTeamId.toUpperCase().slice(0, 4),
+          label: team?.shortName ?? resolvedTeamId,
+          logoSrc,
+        },
+      ];
+    }
+  }
+
+  return [];
+}
+
 export const GRAPHIC_DIMENSIONS: Record<
   GraphicFormat,
   { width: number; height: number; label: string; shortLabel: string }
@@ -28,6 +102,7 @@ export interface GameGraphicSpec {
   height: number;
   filename: string;
   brandTag: string;
+  brandLogoSrc: string;
   badgeText: string;
   eventTitle: string;
   dateVenueLine: string;
@@ -65,6 +140,8 @@ export interface ArticleGraphicSpec {
   height: number;
   filename: string;
   brandTag: string;
+  brandLogoSrc: string;
+  featureLogos: GraphicLogoBadge[];
   leagueBadge: string;
   kicker: string;
   title: string;
@@ -116,6 +193,7 @@ export function buildGameGraphicSpec(
     height: dims.height,
     filename: `sdfn-${sanitizeFilenameSlug(`${game.away.code}-at-${game.home.code}`)}-${format}.png`,
     brandTag: 'SAN DIEGO FOOTBALL NETWORK',
+    brandLogoSrc: SDFN_GRAPHIC_LOGO_PATH,
     badgeText: `${game.statusText.toUpperCase()} · ${getLeagueBadgeLabel(game).toUpperCase()}`,
     eventTitle: game.eventName
       ? game.eventName.toUpperCase()
@@ -165,6 +243,8 @@ export function buildArticleGraphicSpec(
     height: dims.height,
     filename: `sdfn-${sanitizeFilenameSlug(article.id)}-${format}.png`,
     brandTag: 'SAN DIEGO FOOTBALL NETWORK',
+    brandLogoSrc: SDFN_GRAPHIC_LOGO_PATH,
+    featureLogos: resolveArticleGraphicLogos(article, team),
     leagueBadge: `${formatLeagueDisplayLabel(article.league).toUpperCase()} · ${article.publishedAgo.toUpperCase()}`,
     kicker: article.kicker,
     title: article.title,
@@ -338,6 +418,58 @@ function drawImageCover(
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
+function drawLogoContain(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number
+) {
+  const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+  const dw = img.naturalWidth * scale;
+  const dh = img.naturalHeight * scale;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function drawFeatureLogoStrip(
+  ctx: CanvasRenderingContext2D,
+  logos: { badge: GraphicLogoBadge; img: HTMLImageElement | null }[],
+  rightEdgeX: number,
+  bottomEdgeY: number,
+  size: number,
+  gap: number
+) {
+  const valid = logos.filter((item) => item.img && item.img.naturalWidth > 0 && item.img.naturalHeight > 0);
+  if (valid.length === 0) return;
+
+  const totalW = valid.length * size + (valid.length - 1) * gap;
+  const startX = rightEdgeX - totalW;
+  const y = bottomEdgeY - size;
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.42)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 6;
+
+  valid.forEach((item, idx) => {
+    const x = startX + idx * (size + gap);
+    drawRoundedRect(ctx, x, y, size, size, Math.round(size * 0.16));
+    ctx.fillStyle = 'rgba(255,255,255,0.97)';
+    ctx.fill();
+    ctx.save();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const pad = size * 0.13;
+    drawLogoContain(ctx, item.img!, x + pad, y + pad, size - pad * 2, size - pad * 2);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
 function drawMastheadAndFooter(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -345,7 +477,8 @@ function drawMastheadAndFooter(
   brandTag: string,
   rightTag: string,
   footerLeft: string,
-  footerRight: string
+  footerRight: string,
+  brandLogo: HTMLImageElement | null
 ) {
   const padX = 64;
 
@@ -353,28 +486,73 @@ function drawMastheadAndFooter(
   ctx.fillStyle = '#663333';
   ctx.fillRect(0, 0, width, 10);
 
-  // Wordmark badge
+  // Brand Logo + Wordmark Masthead
   ctx.save();
-  ctx.font = 'italic 800 30px "Barlow Condensed", sans-serif';
-  const badgeTextW = ctx.measureText(brandTag).width;
-  const badgeW = badgeTextW + 36;
-  drawRoundedRect(ctx, padX, 46, badgeW, 50, 6);
-  ctx.fillStyle = '#663333';
-  ctx.fill();
+  let leftEndX = padX;
+  const hasBrandLogo = brandLogo && brandLogo.naturalWidth > 0 && brandLogo.naturalHeight > 0;
+  if (hasBrandLogo) {
+    const pillH = 54;
+    const logoH = 34;
+    const logoW = Math.round((brandLogo.naturalWidth / brandLogo.naturalHeight) * logoH);
+    const pillW = logoW + 28;
+    const pillY = 44;
 
-  ctx.fillStyle = '#ffffff';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(brandTag, padX + 18, 72);
+    drawRoundedRect(ctx, padX, pillY, pillW, pillH, 8);
+    ctx.fillStyle = '#f8f9fa';
+    ctx.fill();
+    ctx.strokeStyle = '#663333';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
 
-  // Right league/status tag
-  ctx.font = '600 22px "IBM Plex Mono", monospace';
+    ctx.drawImage(brandLogo, padX + 14, pillY + (pillH - logoH) / 2, logoW, logoH);
+
+    // Subtle divider & compact full brand caption beside logo
+    const divX = padX + pillW + 16;
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(divX, pillY + 12);
+    ctx.lineTo(divX, pillY + pillH - 12);
+    ctx.stroke();
+
+    ctx.font = '800 22px "Barlow Condensed", sans-serif';
+    ctx.fillStyle = '#f3f4f6';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const caption = 'SAN DIEGO FOOTBALL';
+    ctx.fillText(caption, divX + 14, pillY + pillH / 2 + 1);
+    leftEndX = divX + 14 + ctx.measureText(caption).width;
+  } else {
+    ctx.font = 'italic 800 30px "Barlow Condensed", sans-serif';
+    const badgeTextW = ctx.measureText(brandTag).width;
+    const badgeW = badgeTextW + 36;
+    drawRoundedRect(ctx, padX, 46, badgeW, 50, 6);
+    ctx.fillStyle = '#663333';
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(brandTag, padX + 18, 72);
+    leftEndX = padX + badgeW;
+  }
+
+  // Right league/status tag (shrink gracefully if long so it never collides with masthead logo)
+  const maxRightW = Math.max(180, width - padX - leftEndX - 24);
+  let tagSize = 20;
+  ctx.font = `600 ${tagSize}px "IBM Plex Mono", monospace`;
+  while (tagSize > 14 && ctx.measureText(rightTag).width > maxRightW) {
+    tagSize -= 1;
+    ctx.font = `600 ${tagSize}px "IBM Plex Mono", monospace`;
+  }
+  const fittedTag = wrapCanvasText(ctx, rightTag, maxRightW, 1)[0] ?? rightTag;
   ctx.fillStyle = '#d4af37';
   ctx.textAlign = 'right';
-  ctx.fillText(rightTag, width - padX, 72);
+  ctx.textBaseline = 'middle';
+  ctx.fillText(fittedTag, width - padX, 71);
   ctx.restore();
 
-  // Footer hairline + copy
+  // Footer hairline + mini SDFN logo + copy
   const footerY = height - 88;
   ctx.save();
   ctx.strokeStyle = 'rgba(255,255,255,0.14)';
@@ -384,11 +562,25 @@ function drawMastheadAndFooter(
   ctx.lineTo(width - padX, footerY);
   ctx.stroke();
 
+  let footerTextX = padX;
+  if (hasBrandLogo) {
+    const miniH = 18;
+    const miniW = Math.round((brandLogo.naturalWidth / brandLogo.naturalHeight) * miniH);
+    const pillW = miniW + 16;
+    const pillH = 30;
+    const pillY = height - 46 - pillH / 2;
+    drawRoundedRect(ctx, padX, pillY, pillW, pillH, 5);
+    ctx.fillStyle = 'rgba(248,249,250,0.95)';
+    ctx.fill();
+    ctx.drawImage(brandLogo, padX + 8, pillY + (pillH - miniH) / 2, miniW, miniH);
+    footerTextX = padX + pillW + 14;
+  }
+
   ctx.font = '700 22px "DM Sans", sans-serif';
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(footerLeft, padX, height - 46);
+  ctx.fillText(footerLeft, footerTextX, height - 46);
 
   ctx.font = '500 20px "DM Sans", sans-serif';
   ctx.fillStyle = '#a6abb1';
@@ -455,6 +647,12 @@ export async function renderGameGraphicCanvas(
   }
   ctx.restore();
 
+  const [brandLogo, awayImg, homeImg] = await Promise.all([
+    loadImageSafe(spec.brandLogoSrc),
+    loadImageSafe(spec.away.logoSrc),
+    loadImageSafe(spec.home.logoSrc),
+  ]);
+
   drawMastheadAndFooter(
     ctx,
     width,
@@ -462,7 +660,8 @@ export async function renderGameGraphicCanvas(
     spec.brandTag,
     spec.badgeText,
     spec.footerLeft,
-    spec.footerRight
+    spec.footerRight,
+    brandLogo
   );
 
   // Event & Venue Header
@@ -509,11 +708,6 @@ export async function renderGameGraphicCanvas(
   ctx.lineTo(width - padX - 28, cursorY + rowHeight + 1);
   ctx.stroke();
   ctx.restore();
-
-  const [awayImg, homeImg] = await Promise.all([
-    loadImageSafe(spec.away.logoSrc),
-    loadImageSafe(spec.home.logoSrc),
-  ]);
 
   const rows = [
     { data: spec.away, img: awayImg, won: spec.awayWon, y: cursorY },
@@ -674,7 +868,15 @@ export async function renderArticleGraphicCanvas(
   const innerW = width - padX * 2;
   const isTall = format === '1080x1350';
 
-  const photo = await loadImageSafe(spec.imageUrl);
+  const [brandLogo, photo, ...loadedFeatureImgs] = await Promise.all([
+    loadImageSafe(spec.brandLogoSrc),
+    loadImageSafe(spec.imageUrl),
+    ...spec.featureLogos.map((badge) => loadImageSafe(badge.logoSrc)),
+  ]);
+  const featureLogosWithImgs = spec.featureLogos.map((badge, i) => ({
+    badge,
+    img: loadedFeatureImgs[i] ?? null,
+  }));
 
   // Full background base
   const bg = ctx.createLinearGradient(0, 0, width, height);
@@ -694,38 +896,86 @@ export async function renderArticleGraphicCanvas(
     ctx.fillStyle = scrim;
     ctx.fillRect(0, 118, width, photoH);
     ctx.restore();
+
+    if (featureLogosWithImgs.length > 0) {
+      const badgeSize = featureLogosWithImgs.length > 2 ? 78 : 92;
+      drawFeatureLogoStrip(
+        ctx,
+        featureLogosWithImgs,
+        width - padX,
+        118 + photoH - 72,
+        badgeSize,
+        12
+      );
+    }
   } else {
     // Editorial team/brand geometric gradient block when article has no photo
     const heroH = isTall ? 460 : 350;
-    const heroGrad = ctx.createLinearGradient(padX, 130, width - padX, 130 + heroH);
+    const heroTop = 130;
+    const heroGrad = ctx.createLinearGradient(padX, heroTop, width - padX, heroTop + heroH);
     heroGrad.addColorStop(0, spec.bgGradient[1]);
     heroGrad.addColorStop(1, '#1c1e22');
     ctx.save();
-    drawRoundedRect(ctx, padX, 130, innerW, heroH, 16);
+    drawRoundedRect(ctx, padX, heroTop, innerW, heroH, 16);
     ctx.fillStyle = heroGrad;
     ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.16)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    // Subtle field yard lines inside editorial card
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1.5;
+    for (let lx = padX + 120; lx < width - padX; lx += 160) {
+      ctx.beginPath();
+      ctx.moveTo(lx, heroTop);
+      ctx.lineTo(lx, heroTop + heroH);
+      ctx.stroke();
+    }
+
+    const count = featureLogosWithImgs.filter((f) => f.img && f.img.naturalWidth > 0).length;
+    const logoSize = count === 1 ? (isTall ? 176 : 156) : count === 2 ? (isTall ? 136 : 122) : 96;
+    const logoGap = 14;
+    const reservedRightW = count > 0 ? count * logoSize + (count - 1) * logoGap + 28 : 0;
+
     // Featured graphic callout inside visual card
     ctx.font = '700 22px "IBM Plex Mono", monospace';
     ctx.fillStyle = '#f5c542';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText(spec.leagueBadge, padX + 36, 166);
+    ctx.fillText(spec.leagueBadge, padX + 36, heroTop + 36);
 
     ctx.font = `800 ${isTall ? 72 : 62}px "Barlow Condensed", sans-serif`;
     ctx.fillStyle = '#ffffff';
     const bigCallout =
       spec.keyNumbers[0] ? `${spec.keyNumbers[0].value}` : team?.record ? `${team.shortName} · ${team.record}` : 'SAN DIEGO FOOTBALL';
-    const calloutLines = wrapCanvasText(ctx, bigCallout, innerW - 72, 2);
-    let cy = 220;
+    const calloutLines = wrapCanvasText(ctx, bigCallout, Math.max(260, innerW - 72 - reservedRightW), 2);
+    let cy = heroTop + 92;
     for (const line of calloutLines) {
       ctx.fillText(line, padX + 36, cy);
       cy += isTall ? 76 : 66;
     }
+
+    if (spec.keyNumbers[0]?.label || article.kicker) {
+      ctx.font = '500 22px "DM Sans", sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      const subText = spec.keyNumbers[0]?.label ?? article.kicker;
+      const subLines = wrapCanvasText(ctx, subText, Math.max(260, innerW - 72 - reservedRightW), 1);
+      ctx.fillText(subLines[0] ?? '', padX + 36, heroTop + heroH - 58);
+    }
+
     ctx.restore();
+
+    if (count > 0) {
+      drawFeatureLogoStrip(
+        ctx,
+        featureLogosWithImgs,
+        width - padX - 34,
+        heroTop + heroH - 36,
+        logoSize,
+        logoGap
+      );
+    }
   }
 
   drawMastheadAndFooter(
@@ -735,7 +985,8 @@ export async function renderArticleGraphicCanvas(
     spec.brandTag,
     spec.leagueBadge,
     spec.footerLeft,
-    spec.footerRight
+    spec.footerRight,
+    brandLogo
   );
 
   // Story Headline + Deck + Key Numbers

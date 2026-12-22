@@ -8,6 +8,7 @@ import { EditorialVisual } from './EditorialVisual';
 import { CopyLinkButton } from './CopyLinkButton';
 import { DownloadGraphicButton } from './DownloadGraphicButton';
 import { ShareButton } from './ShareButton';
+import { SocialShareLinks } from './SocialShareLinks';
 
 interface ArticleModalProps {
   article: Article;
@@ -86,6 +87,11 @@ export function ArticleModal({
           <div className="order-3 sm:order-2 w-full sm:w-auto flex flex-wrap items-center gap-2 shrink-0">
             {shareUrl && (
               <>
+                <SocialShareLinks
+                  payload={buildArticleSharePayload(article, shareUrl)}
+                  variant="light"
+                  iconOnly
+                />
                 <ShareButton payload={buildArticleSharePayload(article, shareUrl)} variant="light" />
                 <CopyLinkButton url={shareUrl} label="Copy Link" variant="light" />
               </>
@@ -277,6 +283,22 @@ export function ArticleModal({
                 {article.pullQuote}
               </p>
             </blockquote>
+          )}
+
+          {shareUrl && (
+            <div className="mt-8 rounded-lg border border-[#e9eaec] bg-[#fafafa] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-semibold text-[#45484c]">
+                Share this story
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <SocialShareLinks
+                  payload={buildArticleSharePayload(article, shareUrl)}
+                  variant="light"
+                />
+                <ShareButton payload={buildArticleSharePayload(article, shareUrl)} variant="light" />
+                <CopyLinkButton url={shareUrl} label="Copy Link" variant="light" />
+              </div>
+            </div>
           )}
 
           {related.length > 0 && (
