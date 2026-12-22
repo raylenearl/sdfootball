@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import type { Article, Game, StandingsGroup, TeamId } from '../types';
-import { filterUpcomingBowlGames, formatLeagueDisplayLabel } from '../utils/sportsLogic';
+import {
+  filterUpcomingBowlGames,
+  formatLeagueDisplayLabel,
+  orderArticlesByDate,
+} from '../utils/sportsLogic';
 
 interface RightRailProps {
   articles: Article[];
@@ -25,7 +29,7 @@ export function RightRail({
 }: RightRailProps) {
   const [miniTab, setMiniTab] = useState<'pro' | 'college' | 'juco'>('pro');
 
-  const topHeadlines = articles.slice(0, 7);
+  const topHeadlines = orderArticlesByDate(articles).slice(0, 7);
   const visibleStandings = standings.filter((s) => s.miniGroup === miniTab).slice(0, 3);
   const bowlGames = filterUpcomingBowlGames(upcomingGames).filter((g) => g.isSanDiegoEvent);
   const nextGames = upcomingGames.filter((g) => !g.isSanDiegoEvent).slice(0, 4);

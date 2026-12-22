@@ -39,8 +39,10 @@ import {
   groupGamesByStatus,
   isSanDiegoGame,
   matchesScoreSection,
+  orderArticlesByDate,
   orderScheduleGames,
   orderScoreTickerGames,
+  parseArticleDateSortKey,
   searchSanDiegoSports,
   toggleIdInList,
 } from './sportsLogic';
@@ -822,6 +824,40 @@ test('scoreboard status filters expose FINAL and UPCOMING and order each list ac
   );
   assert.equal(finalOnlyTimeline.anchorIndex, 1);
   assert.equal(finalOnlyTimeline.games[finalOnlyTimeline.anchorIndex].id, 'final-new');
+});
+
+test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, month-only labels, and season recaps', () => {
+  const ordered = orderArticlesByDate(SD_ARTICLES);
+  assert.deepEqual(
+    ordered.slice(0, 7).map((a) => a.id),
+    [
+      'a-sdsu-2027-noncon-schedule',
+      'a-nfl-week15-recap-2026',
+      'a-sd-bowl-week',
+      'a-sdsu-fb-pac12',
+      'a-sdfn-top26-dl-2026',
+      'a-sdfn-cif-state-dec-2026',
+      'a-sdfn-top26-qbs-2026',
+    ]
+  );
+
+  // Verify non-decreasing reverse chronological sort keys across all articles
+  for (let i = 1; i < ordered.length; i++) {
+    const prev = parseArticleDateSortKey(ordered[i - 1].publishedAgo);
+    const curr = parseArticleDateSortKey(ordered[i].publishedAgo);
+    assert.ok(
+      prev.timestamp > curr.timestamp ||
+        (prev.timestamp === curr.timestamp && prev.precision >= curr.precision),
+      `Expected ${ordered[i - 1].id} (${ordered[i - 1].publishedAgo}) to sort before ${ordered[i].id} (${ordered[i].publishedAgo})`
+    );
+  }
+
+  // Exact day outranks month-only label when both fall on the 1st of a month
+  const dec1 = parseArticleDateSortKey('Dec 1, 2026');
+  const decMonth = parseArticleDateSortKey('Dec 2026');
+  assert.equal(dec1.timestamp, decMonth.timestamp);
+  assert.ok(dec1.precision > decMonth.precision);
+  assert.equal(SD_ARTICLES[0]?.id, 'a-nfl-week15-recap-2026', 'Source SD_ARTICLES order must not be mutated');
 });
 
 

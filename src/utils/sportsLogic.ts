@@ -557,6 +557,94 @@ export function getRelatedArticles(articles: Article[], current: Article, limit 
   return [...sameTeam, ...sameCategory, ...rest].slice(0, limit);
 }
 
+const MONTH_INDEX: Record<string, number> = {
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+};
+
+/**
+ * Converts an article display date (e.g. "Dec 21, 2026", "Dec 2026", "2026 Recap")
+ * into a sortable [timestampMs, precision] key so exact dates always rank ahead
+ * of month-only or year-only labels within the same period.
+ */
+export function parseArticleDateSortKey(publishedAgo: string): {
+  timestamp: number;
+  precision: number;
+} {
+  const raw = publishedAgo.trim();
+  const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) {
+    return {
+      timestamp: Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3])),
+      precision: 3,
+    };
+  }
+
+  const fullDateMatch = raw.match(/^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (fullDateMatch) {
+    const month = MONTH_INDEX[fullDateMatch[1].toLowerCase()];
+    if (month !== undefined) {
+      return {
+        timestamp: Date.UTC(Number(fullDateMatch[3]), month, Number(fullDateMatch[2])),
+        precision: 3,
+      };
+    }
+  }
+
+  const monthYearMatch = raw.match(/^([A-Za-z]+)\.?\s+(\d{4})$/);
+  if (monthYearMatch) {
+    const month = MONTH_INDEX[monthYearMatch[1].toLowerCase()];
+    if (month !== undefined) {
+      return {
+        timestamp: Date.UTC(Number(monthYearMatch[2]), month, 1),
+        precision: 2,
+      };
+    }
+  }
+
+  const yearMatch = raw.match(/\b(\d{4})\b/);
+  if (yearMatch) {
+    return {
+      timestamp: Date.UTC(Number(yearMatch[1]), 0, 1),
+      precision: 1,
+    };
+  }
+
+  return { timestamp: 0, precision: 0 };
+}
+
+export function orderArticlesByDate(articles: Article[]): Article[] {
+  return [...articles].sort((a, b) => {
+    const ka = parseArticleDateSortKey(a.publishedAgo);
+    const kb = parseArticleDateSortKey(b.publishedAgo);
+    if (ka.timestamp !== kb.timestamp) return kb.timestamp - ka.timestamp;
+    if (ka.precision !== kb.precision) return kb.precision - ka.precision;
+    return 0;
+  });
+}
+
 export function safeReadStorage<T>(key: string, fallback: T): T {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return fallback;
