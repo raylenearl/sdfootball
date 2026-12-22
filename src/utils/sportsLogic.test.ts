@@ -381,6 +381,20 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
   assert.equal(snfGame?.status, 'final');
   assert.equal(snfGame?.away.score, 27);
   assert.equal(snfGame?.home.score, 24);
+
+  const mnfGame = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-ne-kc-2026');
+  assert.equal(mnfGame?.status, 'final');
+  assert.equal(mnfGame?.away.score, 23);
+  assert.equal(mnfGame?.home.score, 20);
+  assert.equal(mnfGame?.away.record, '8-6');
+  assert.equal(mnfGame?.home.record, '9-5');
+  assert.deepEqual(mnfGame?.away.lineScores, [7, 6, 0, 10]);
+  assert.deepEqual(mnfGame?.home.lineScores, [7, 7, 6, 0]);
+
+  const mnfRow = article?.schedule?.items.find((item) => item.week === 'MNF');
+  assert.equal(mnfRow?.matchup, 'New England 23 (8-6) at Kansas City 20 (9-5)');
+  assert.ok(mnfRow?.note?.includes('DeVito 255 yds, 2 TD'));
+  assert.ok(article?.sections?.some((s) => /Monday Night Football: DeVito Leads Patriots Past Chiefs, 23-20/i.test(s.heading ?? '')));
 });
 
 test('SDSU 2027 non-conference schedule article includes all four opponents, open date, and resolves cleanly via routes', () => {
@@ -831,8 +845,8 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   assert.deepEqual(
     ordered.slice(0, 7).map((a) => a.id),
     [
-      'a-sdsu-2027-noncon-schedule',
       'a-nfl-week15-recap-2026',
+      'a-sdsu-2027-noncon-schedule',
       'a-sd-bowl-week',
       'a-sdsu-fb-pac12',
       'a-sdfn-top26-dl-2026',

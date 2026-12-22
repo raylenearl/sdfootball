@@ -123,7 +123,7 @@ const GRAPHIC_META: Record<
     accent: '#f5c542',
     label: 'NFL WEEK 15 RECAP & HONORS',
     bigStat: 'WEEK 15',
-    statLabel: 'Bills, Panthers & Jaguars Clinch · Lions Beat Vikings on SNF · Players of the Week',
+    statLabel: 'Patriots Stun Chiefs 23–20 on MNF · Bills, Panthers & Jaguars Clinch · Players of the Week',
     venue: 'Dec. 17–21, 2026',
   },
   'sdsu-2027-noncon': {
