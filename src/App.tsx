@@ -64,6 +64,7 @@ import { HeaderAdBanner } from './components/HeaderAdBanner';
 import { HomeFeed } from './components/HomeFeed';
 import { LeftRail } from './components/LeftRail';
 import { MyTeamsModal } from './components/MyTeamsModal';
+import { NewsletterSignupCard } from './components/NewsletterSignupCard';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { RightRail } from './components/RightRail';
 import { ScheduleView } from './components/ScheduleView';
@@ -742,6 +743,9 @@ export default function App() {
               ))}
             </div>
           </div>
+        </div>
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 pb-6">
+          <NewsletterSignupCard variant="footer" source="footer" />
         </div>
         <div className="border-t border-white/10">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8e939a]">

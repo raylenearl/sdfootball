@@ -1,9 +1,13 @@
 import { useEffect } from 'react';
 import { Bookmark, X } from 'lucide-react';
 import type { Article, Team, TeamId } from '../types';
+import { downloadArticleGraphic } from '../utils/graphicExport';
+import { buildArticleSharePayload } from '../utils/shareUtils';
 import { formatLeagueDisplayLabel } from '../utils/sportsLogic';
 import { EditorialVisual } from './EditorialVisual';
 import { CopyLinkButton } from './CopyLinkButton';
+import { DownloadGraphicButton } from './DownloadGraphicButton';
+import { ShareButton } from './ShareButton';
 
 interface ArticleModalProps {
   article: Article;
@@ -50,30 +54,46 @@ export function ArticleModal({
         className="bg-white rounded-xl border border-[#dcdee0] w-full max-w-6xl max-h-[92vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-[#e9eaec] px-5 sm:px-8 py-3 flex items-center justify-between gap-3">
-          {article.teamId ? (
-            <button
-              type="button"
-              onClick={() => {
-                onSelectTeam(article.teamId!);
-                onClose();
-              }}
-              className="text-xs font-bold text-[#663333] hover:underline cursor-pointer truncate"
-            >
-              {article.kicker}
-            </button>
-          ) : (
-            <span className="text-xs font-bold text-[#663333] truncate">
-              {article.kicker}
-            </span>
-          )}
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-[#e9eaec] px-4 sm:px-8 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+          <div className="min-w-0 flex-1 order-1">
+            {article.teamId ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectTeam(article.teamId!);
+                  onClose();
+                }}
+                className="text-xs font-bold text-[#663333] hover:underline cursor-pointer truncate block max-w-full text-left"
+              >
+                {article.kicker}
+              </button>
+            ) : (
+              <span className="text-xs font-bold text-[#663333] truncate block">
+                {article.kicker}
+              </span>
+            )}
+          </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {shareUrl && <CopyLinkButton url={shareUrl} label="Copy Link" variant="light" />}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close article"
+            className="order-2 sm:order-3 p-1.5 rounded hover:bg-[#f2f3f5] text-[#595c60] hover:text-[#151617] cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          <div className="order-3 sm:order-2 w-full sm:w-auto flex flex-wrap items-center gap-2 shrink-0">
+            {shareUrl && (
+              <>
+                <ShareButton payload={buildArticleSharePayload(article, shareUrl)} variant="light" />
+                <CopyLinkButton url={shareUrl} label="Copy Link" variant="light" />
+              </>
+            )}
             <button
               type="button"
               onClick={() => onToggleSave(article.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 isSaved
                   ? 'bg-[#663333] text-white'
                   : 'bg-[#f2f3f5] text-[#151617] hover:bg-[#e5e7ea]'
@@ -81,14 +101,6 @@ export function ArticleModal({
             >
               <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
               {isSaved ? 'Saved' : 'Save Story'}
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close article"
-              className="p-1.5 rounded hover:bg-[#f2f3f5] text-[#595c60] hover:text-[#151617] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -101,27 +113,34 @@ export function ArticleModal({
             {article.deck}
           </p>
 
-          <div className="mt-4 pb-5 border-b border-[#e9eaec] flex flex-wrap items-center gap-2 text-xs text-[#595c60]">
-            <span>{article.publishedAgo}</span>
-            <span aria-hidden="true">·</span>
-            <span>{article.readTime}</span>
-            {article.sourceName && (
-              <>
-                <span aria-hidden="true">·</span>
-                {article.sourceUrl ? (
-                  <a
-                    href={article.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[#663333] hover:underline"
-                  >
-                    {article.sourceName}
-                  </a>
-                ) : (
-                  <span className="font-semibold text-[#663333]">{article.sourceName}</span>
-                )}
-              </>
-            )}
+          <div className="mt-4 pb-5 border-b border-[#e9eaec] flex flex-wrap items-center justify-between gap-3 text-xs text-[#595c60]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span>{article.publishedAgo}</span>
+              <span aria-hidden="true">·</span>
+              <span>{article.readTime}</span>
+              {article.sourceName && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  {article.sourceUrl ? (
+                    <a
+                      href={article.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#663333] hover:underline"
+                    >
+                      {article.sourceName}
+                    </a>
+                  ) : (
+                    <span className="font-semibold text-[#663333]">{article.sourceName}</span>
+                  )}
+                </>
+              )}
+            </div>
+            <DownloadGraphicButton
+              showFormatToggle
+              variant="light"
+              onDownload={(fmt) => downloadArticleGraphic(article, team, fmt)}
+            />
           </div>
 
           <figure className="mt-5">

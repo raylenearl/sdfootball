@@ -1,7 +1,13 @@
 import { Bookmark } from 'lucide-react';
 import type { Article, Game, SportCategory, Team, TeamId } from '../types';
+import { downloadArticleGraphic } from '../utils/graphicExport';
+import { getCanonicalUrl, getRouteMeta } from '../utils/routes';
+import { buildArticleSharePayload } from '../utils/shareUtils';
 import { filterUpcomingBowlGames } from '../utils/sportsLogic';
+import { CopyLinkButton } from './CopyLinkButton';
+import { DownloadGraphicButton } from './DownloadGraphicButton';
 import { EditorialVisual } from './EditorialVisual';
+import { ShareButton } from './ShareButton';
 
 interface HomeFeedProps {
   articles: Article[];
@@ -44,6 +50,17 @@ export function HomeFeed({
   const upcomingBowlGames = filterUpcomingBowlGames(upcomingGames);
 
   const findTeam = (id?: TeamId) => (id ? teams.find((t) => t.id === id) : undefined);
+  const getArticleUrl = (article: Article) =>
+    getCanonicalUrl(
+      getRouteMeta({
+        activeTab: 'home',
+        selectedTeam: null,
+        teamSubTab: 'home',
+        selectedVenue: null,
+        activeArticle: article,
+        activeGame: null,
+      }).canonicalPath
+    );
 
   return (
     <div className="w-full flex-1 min-w-0 max-w-full space-y-3.5">
@@ -187,10 +204,32 @@ export function HomeFeed({
                 </p>
               </button>
 
-              <div className="mt-4 pt-3.5 border-t border-[#e9eaec] flex flex-wrap items-center gap-2 text-xs text-[#595c60]">
-                <span>{leadArticle.publishedAgo}</span>
-                <span aria-hidden="true">·</span>
-                <span>{leadArticle.readTime}</span>
+              <div className="mt-4 pt-3.5 border-t border-[#e9eaec] flex flex-wrap items-center justify-between gap-2 text-xs text-[#595c60]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>{leadArticle.publishedAgo}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{leadArticle.readTime}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <DownloadGraphicButton
+                    compact
+                    variant="light"
+                    ariaLabel={`Download Graphic for ${leadArticle.title}`}
+                    onDownload={(fmt) =>
+                      downloadArticleGraphic(leadArticle, findTeam(leadArticle.teamId), fmt)
+                    }
+                  />
+                  <ShareButton
+                    compact
+                    variant="light"
+                    payload={buildArticleSharePayload(leadArticle, getArticleUrl(leadArticle))}
+                  />
+                  <CopyLinkButton
+                    url={getArticleUrl(leadArticle)}
+                    label="Copy Link"
+                    variant="light"
+                  />
+                </div>
               </div>
             </div>
           </article>
@@ -251,10 +290,27 @@ export function HomeFeed({
                           {article.deck}
                         </p>
                       </button>
-                      <div className="mt-3 pt-2.5 border-t border-[#e9eaec] flex items-center gap-2 text-[11px] text-[#767a80]">
-                        <span>{article.publishedAgo}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{article.readTime}</span>
+                      <div className="mt-3 pt-2.5 border-t border-[#e9eaec] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#767a80]">
+                        <div className="flex items-center gap-2">
+                          <span>{article.publishedAgo}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{article.readTime}</span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <DownloadGraphicButton
+                            compact
+                            variant="light"
+                            ariaLabel={`Download Graphic for ${article.title}`}
+                            onDownload={(fmt) =>
+                              downloadArticleGraphic(article, findTeam(article.teamId), fmt)
+                            }
+                          />
+                          <ShareButton
+                            compact
+                            variant="light"
+                            payload={buildArticleSharePayload(article, getArticleUrl(article))}
+                          />
+                        </div>
                       </div>
                     </div>
                   </article>

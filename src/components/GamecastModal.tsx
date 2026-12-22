@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
+import { downloadGameGraphic } from '../utils/graphicExport';
+import { buildGameSharePayload } from '../utils/shareUtils';
 import { formatGameCardHeader, getLeagueBadgeLabel } from '../utils/sportsLogic';
 import {
   buildFallbackGameRecap,
@@ -9,6 +11,8 @@ import {
 } from '../utils/liveScoreSync';
 import { TeamLogo } from './TeamLogo';
 import { CopyLinkButton } from './CopyLinkButton';
+import { DownloadGraphicButton } from './DownloadGraphicButton';
+import { ShareButton } from './ShareButton';
 
 interface GamecastModalProps {
   game: Game;
@@ -80,8 +84,8 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
         className="bg-white rounded-xl border border-[#dcdee0] w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 bg-[#2b2c2d] text-white px-5 py-3 flex items-center justify-between gap-3">
-          <div className="text-xs font-semibold flex items-center gap-2 min-w-0">
+        <div className="sticky top-0 z-10 bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+          <div className="order-1 text-xs font-semibold flex items-center gap-2 min-w-0 flex-1">
             <span className={`truncate ${isLive ? 'text-[#ff453a]' : 'text-white/90'}`}>
               {formatGameCardHeader(game)}
             </span>
@@ -90,17 +94,20 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
               {getLeagueBadgeLabel(game)}
             </span>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            {shareUrl && <CopyLinkButton url={shareUrl} label="Copy Link" variant="dark" />}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close gamecast"
-              className="p-1.5 rounded hover:bg-white/10 text-white/80 hover:text-white cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close gamecast"
+            className="order-2 sm:order-3 p-1.5 rounded hover:bg-white/10 text-white/80 hover:text-white cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+          {shareUrl && (
+            <div className="order-3 sm:order-2 w-full sm:w-auto flex flex-wrap items-center gap-2 shrink-0">
+              <ShareButton payload={buildGameSharePayload(game, shareUrl)} variant="dark" />
+              <CopyLinkButton url={shareUrl} label="Copy Link" variant="dark" />
+            </div>
+          )}
         </div>
 
         <div className="p-5 sm:p-6 space-y-5">
@@ -172,6 +179,19 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
               <div className="text-xs text-[#767a80] tabular-nums">{game.home.record}</div>
             </div>
           </div>
+
+          {isFinal && (
+            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-[#e9eaec] bg-[#fafafa] px-3.5 py-2.5">
+              <span className="text-xs font-semibold text-[#45484c]">
+                Shareable Score Graphic (IG Stories / X / Threads)
+              </span>
+              <DownloadGraphicButton
+                showFormatToggle
+                variant="accent"
+                onDownload={(fmt) => downloadGameGraphic(game, fmt)}
+              />
+            </div>
+          )}
 
           {isLive && (game.liveSituation || game.lastPlay || game.winProbability) && (
             <div className="rounded-lg border border-[#e9eaec] bg-[#fafafa] p-3.5 space-y-2.5">

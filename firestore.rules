@@ -42,6 +42,14 @@ service cloud.firestore {
       );
     }
 
+    function isValidNewsletterCadence(val) {
+      return val is string && (val == 'weekly' || val == 'gameday' || val == 'both');
+    }
+
+    function isValidNewsletterSource(val) {
+      return val is string && (val == 'right_rail' || val == 'footer');
+    }
+
     function isBootstrappedAdmin() {
       return isVerified() && request.auth.token.email == 'sdfootballnetwork@gmail.com';
     }
@@ -129,6 +137,25 @@ service cloud.firestore {
         data.updatedAt == request.time;
     }
 
+    function isValidNewsletterSubscriber(data, subscriberId) {
+      return data.keys().hasAll([
+          'subscriberId', 'email', 'cadence', 'source', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'subscriberId', 'email', 'cadence', 'source', 'createdAt'
+        ]) &&
+        isValidId(data.subscriberId) &&
+        data.subscriberId == subscriberId &&
+        data.email is string &&
+        data.email.size() >= 5 &&
+        data.email.size() <= 160 &&
+        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        isValidNewsletterCadence(data.cadence) &&
+        isValidNewsletterSource(data.source) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
     // 4. Scoreboard overrides (public non-PII read, verified admin write)
     match /scoreOverrides/{gameId} {
       allow get: if isValidId(gameId);
@@ -190,14 +217,27 @@ service cloud.firestore {
         isAdmin();
     }
 
-    // 6. Admin allowlist (read own or admin; zero client writes)
+    // 6. Newsletter subscribers (public write-once create, PII isolated to admin-only read/delete)
+    match /newsletterSubscribers/{subscriberId} {
+      allow get: if isSignedIn() && isValidId(subscriberId) && isAdmin();
+      allow list: if isSignedIn() && request.query.limit <= 250 && isAdmin() && existing().subscriberId is string;
+
+      allow create: if isValidId(subscriberId) &&
+        isValidNewsletterSubscriber(incoming(), subscriberId);
+
+      allow update: if false;
+
+      allow delete: if isSignedIn() && isValidId(subscriberId) && isAdmin();
+    }
+
+    // 7. Admin allowlist (read own or admin; zero client writes)
     match /admins/{userId} {
       allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
       allow list: if false;
       allow create, update, delete: if false;
     }
 
-    // 7. Connection probe doc (read-only health check; zero writes)
+    // 8. Connection probe doc (read-only health check; zero writes)
     match /test/connection {
       allow get: if true;
       allow list, write: if false;

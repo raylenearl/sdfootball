@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { Game, ScoreSectionFilter, ScoreStatusFilter, Team, TeamId } from '../types';
+import { downloadGameGraphic } from '../utils/graphicExport';
+import { getCanonicalUrl, getRouteMeta } from '../utils/routes';
+import { buildGameSharePayload } from '../utils/shareUtils';
 import {
   SCORE_SECTION_OPTIONS,
   SCORE_STATUS_OPTIONS,
@@ -11,6 +14,8 @@ import {
   isSanDiegoGame,
   matchesScoreSection,
 } from '../utils/sportsLogic';
+import { DownloadGraphicButton } from './DownloadGraphicButton';
+import { ShareButton } from './ShareButton';
 import { TeamLogo } from './TeamLogo';
 
 interface ScoresViewProps {
@@ -161,19 +166,46 @@ function GameScoreCard({
         </div>
       </div>
 
-      <div className="mt-3 pt-2.5 border-t border-[#e9eaec] flex items-center justify-between gap-2 text-xs">
-        <span className="text-[#767a80] truncate">{game.venueName}</span>
-        <button
-          type="button"
-          onClick={() => onSelectGame(game)}
-          className="px-3 py-1.5 rounded-md bg-[#f2f3f5] hover:bg-[#663333] hover:text-white text-[#151617] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          {game.status === 'upcoming'
-            ? 'Game Preview'
-            : game.status === 'final'
-              ? 'Recap & Box Score'
-              : 'Box Score'}
-        </button>
+      <div className="mt-3 pt-2.5 border-t border-[#e9eaec] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-[#767a80] truncate max-w-[200px]">{game.venueName}</span>
+        <div className="flex flex-wrap items-center gap-1.5 ml-auto">
+          {game.status === 'final' && (
+            <DownloadGraphicButton
+              compact
+              variant="light"
+              ariaLabel={`Download Graphic for ${game.away.code} at ${game.home.code}`}
+              onDownload={(fmt) => downloadGameGraphic(game, fmt)}
+            />
+          )}
+          <ShareButton
+            compact
+            variant="light"
+            payload={buildGameSharePayload(
+              game,
+              getCanonicalUrl(
+                getRouteMeta({
+                  activeTab: 'scores',
+                  selectedTeam: null,
+                  teamSubTab: 'home',
+                  selectedVenue: null,
+                  activeArticle: null,
+                  activeGame: game,
+                }).canonicalPath
+              )
+            )}
+          />
+          <button
+            type="button"
+            onClick={() => onSelectGame(game)}
+            className="px-3 py-1 rounded-md bg-[#f2f3f5] hover:bg-[#663333] hover:text-white text-[#151617] text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {game.status === 'upcoming'
+              ? 'Game Preview'
+              : game.status === 'final'
+                ? 'Recap & Box Score'
+                : 'Box Score'}
+          </button>
+        </div>
       </div>
     </div>
   );
