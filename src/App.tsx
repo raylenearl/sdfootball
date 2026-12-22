@@ -60,6 +60,7 @@ import {
 } from './utils/sportsLogic';
 import { ArticleModal } from './components/ArticleModal';
 import { GamecastModal } from './components/GamecastModal';
+import { HeaderAdBanner } from './components/HeaderAdBanner';
 import { HomeFeed } from './components/HomeFeed';
 import { LeftRail } from './components/LeftRail';
 import { MyTeamsModal } from './components/MyTeamsModal';
@@ -502,6 +503,8 @@ export default function App() {
         onSelectTab={handleSelectNavTab}
         onOpenSearch={() => setSearchOpen(true)}
       />
+
+      {activeTab !== 'admin' && <HeaderAdBanner />}
 
       <main className="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-5 overflow-x-clip">
         {selectedTeam ? (

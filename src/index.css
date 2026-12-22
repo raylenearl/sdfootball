@@ -74,3 +74,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Collapse unfilled Google AdSense units cleanly without leaving blank gaps */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+aside[aria-label="Advertisement"]:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+

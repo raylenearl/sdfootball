@@ -707,6 +707,20 @@ test('Google AdSense ads.txt, verification tags, and /privacy route are configur
     'Expected Google AdSense script tag in index.html'
   );
 
+  const appSource = fs.readFileSync(path.join(process.cwd(), 'src/App.tsx'), 'utf8');
+  const adBannerMatches = appSource.match(/<HeaderAdBanner\b/g) ?? [];
+  assert.equal(adBannerMatches.length, 1, 'Expected exactly one HeaderAdBanner in App.tsx');
+  assert.ok(appSource.indexOf('<TopNav') < appSource.indexOf('<HeaderAdBanner'));
+  assert.ok(appSource.indexOf('<HeaderAdBanner') < appSource.indexOf('<main'));
+  assert.ok(appSource.includes("activeTab !== 'admin' && <HeaderAdBanner />"));
+
+  const bannerSource = fs.readFileSync(path.join(process.cwd(), 'src/components/HeaderAdBanner.tsx'), 'utf8');
+  assert.ok(bannerSource.includes("ADSENSE_CLIENT_ID = 'ca-pub-7599205605454488'"));
+  assert.ok(bannerSource.includes("ADSENSE_HEADER_SLOT_ID = '3885280705'"));
+  assert.ok(bannerSource.includes('data-ad-format="auto"'));
+  assert.ok(bannerSource.includes('data-full-width-responsive="true"'));
+  assert.ok(bannerSource.includes('VITE_ADSENSE_HEADER_SLOT'));
+
   const parsed = parseAppRoute('/privacy', {
     teams: SD_TEAMS,
     articles: SD_ARTICLES,
