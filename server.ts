@@ -102,8 +102,52 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
-  const summaryCache = new Map<string, { fetchedAtMs: number; data: unknown }>();
-  const SUMMARY_TTL_MS = 20_000;
+  const summaryCache = new Map<
+    string,
+    { fetchedAtMs: number; ttlMs: number; data: unknown }
+  >();
+  const summaryInFlight = new Map<string, Promise<unknown>>();
+  const SUMMARY_LIVE_TTL_MS = 20_000;
+  const SUMMARY_FINAL_TTL_MS = 10 * 60_000;
+  const SUMMARY_TIMEOUT_MS = 10_000;
+
+  async function fetchEspnSummaryJson(url: string): Promise<unknown> {
+    let lastErr: unknown;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const upstream = await fetch(url, {
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': 'SanDiegoFootballNetwork/1.0',
+          },
+          signal: AbortSignal.timeout(SUMMARY_TIMEOUT_MS),
+        });
+        if (!upstream.ok) {
+          const err = new Error(`HTTP ${upstream.status} from ESPN summary`);
+          (err as Error & { status?: number }).status = upstream.status;
+          throw err;
+        }
+        return await upstream.json();
+      } catch (err) {
+        lastErr = err;
+        const status = (err as { status?: number })?.status;
+        // Do not retry non-transient 4xx responses
+        if (typeof status === 'number' && status >= 400 && status < 500) {
+          throw err;
+        }
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 250));
+        }
+      }
+    }
+    throw lastErr;
+  }
+
+  function isTimeoutError(err: unknown): boolean {
+    if (!err || typeof err !== 'object') return false;
+    const name = (err as { name?: string }).name;
+    return name === 'TimeoutError' || name === 'AbortError';
+  }
 
   app.get('/api/game-summary', async (req, res) => {
     const league = String(req.query.league ?? '').toUpperCase();
@@ -118,38 +162,57 @@ async function startServer() {
 
     const cacheKey = `${league}:${eventId}`;
     const hit = summaryCache.get(cacheKey);
-    if (hit && Date.now() - hit.fetchedAtMs < SUMMARY_TTL_MS) {
+    if (hit && Date.now() - hit.fetchedAtMs < hit.ttlMs) {
       res.setHeader('Cache-Control', 'no-cache');
       res.json(hit.data);
       return;
     }
 
+    let pending = summaryInFlight.get(cacheKey);
+    if (!pending) {
+      const url = `${ESPN_SUMMARY_BASE[league]}?event=${encodeURIComponent(eventId)}`;
+      pending = fetchEspnSummaryJson(url)
+        .then((data) => {
+          const completed = Boolean(
+            (data as { header?: { competitions?: { status?: { type?: { completed?: boolean } } }[] } })
+              ?.header?.competitions?.[0]?.status?.type?.completed
+          );
+          if (summaryCache.size > 100) {
+            const oldestKey = summaryCache.keys().next().value;
+            if (oldestKey) summaryCache.delete(oldestKey);
+          }
+          summaryCache.set(cacheKey, {
+            fetchedAtMs: Date.now(),
+            ttlMs: completed ? SUMMARY_FINAL_TTL_MS : SUMMARY_LIVE_TTL_MS,
+            data,
+          });
+          return data;
+        })
+        .finally(() => {
+          summaryInFlight.delete(cacheKey);
+        });
+      summaryInFlight.set(cacheKey, pending);
+    }
+
     try {
-      const upstream = await fetch(
-        `${ESPN_SUMMARY_BASE[league]}?event=${encodeURIComponent(eventId)}`,
-        {
-          headers: {
-            Accept: 'application/json',
-            'User-Agent': 'SanDiegoFootballNetwork/1.0',
-          },
-          signal: AbortSignal.timeout(8000),
-        }
-      );
-      if (!upstream.ok) {
-        res.status(502).json({ error: 'Game summary is temporarily unavailable.' });
-        return;
-      }
-      const data = await upstream.json();
-      if (summaryCache.size > 100) {
-        const oldestKey = summaryCache.keys().next().value;
-        if (oldestKey) summaryCache.delete(oldestKey);
-      }
-      summaryCache.set(cacheKey, { fetchedAtMs: Date.now(), data });
+      const data = await pending;
       res.setHeader('Cache-Control', 'no-cache');
       res.json(data);
     } catch (err) {
-      console.error('[game-summary] fetch error:', err);
-      res.status(502).json({ error: 'Unable to reach game summary feed.' });
+      if (hit) {
+        // Serve stale cached summary cleanly rather than failing the user
+        res.setHeader('Cache-Control', 'no-cache');
+        res.json(hit.data);
+        return;
+      }
+      if (isTimeoutError(err)) {
+        console.warn(`[game-summary] upstream timeout for ${cacheKey}`);
+        res.status(504).json({ error: 'Game summary request timed out.' });
+        return;
+      }
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`[game-summary] upstream unavailable for ${cacheKey}: ${msg}`);
+      res.status(502).json({ error: 'Game summary is temporarily unavailable.' });
     }
   });
 

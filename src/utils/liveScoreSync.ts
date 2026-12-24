@@ -1016,6 +1016,16 @@ export function parseEspnGameSummary(
   };
 }
 
+const SUMMARY_CLIENT_TTL_MS = 60_000;
+const gameSummaryCache = new Map<string, { fetchedAtMs: number; summary: LiveGameSummary }>();
+const gameSummaryInFlight = new Map<string, Promise<LiveGameSummary | null>>();
+
+function getTimeoutSignal(ms: number): AbortSignal | undefined {
+  return typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+    ? AbortSignal.timeout(ms)
+    : undefined;
+}
+
 export async function fetchGameSummary(
   league: Exclude<LeagueId, 'ALL'>,
   eventId: string,
@@ -1025,36 +1035,71 @@ export async function fetchGameSummary(
   if (league !== 'NFL' && league !== 'NCAAF' && league !== 'FCS') return null;
   if (!/^\d+$/.test(eventId)) return null;
 
+  const cacheKey = `${league}:${eventId}:${awayCode}:${homeCode}`;
+  const cached = gameSummaryCache.get(cacheKey);
+  if (cached && Date.now() - cached.fetchedAtMs < SUMMARY_CLIENT_TTL_MS) {
+    return cached.summary;
+  }
+
+  const inFlight = gameSummaryInFlight.get(cacheKey);
+  if (inFlight) return inFlight;
+
   const parseOrNull = (json: unknown) =>
     parseEspnGameSummary(json as EspnSummaryPayload, awayCode, homeCode);
 
-  if (!isStaticGitHubHost() && !apiProxyUnavailable) {
+  const task = (async (): Promise<LiveGameSummary | null> => {
+    if (!isStaticGitHubHost() && !apiProxyUnavailable) {
+      try {
+        const res = await fetch(
+          `/api/game-summary?league=${encodeURIComponent(league)}&eventId=${encodeURIComponent(eventId)}`,
+          {
+            headers: { Accept: 'application/json' },
+            signal: getTimeoutSignal(12_000),
+          }
+        );
+        const ct = res.headers.get('content-type') ?? '';
+        if (res.ok && ct.includes('application/json')) {
+          const parsed = parseOrNull(await res.json());
+          if (parsed) {
+            gameSummaryCache.set(cacheKey, { fetchedAtMs: Date.now(), summary: parsed });
+            return parsed;
+          }
+          return null;
+        }
+        // Only disable proxy when the route truly doesn't exist (static host)
+        if (res.status === 404 || !ct.includes('application/json')) {
+          apiProxyUnavailable = true;
+        } else {
+          // Transient 502/504 from proxy: return cached value if available
+          return cached?.summary ?? null;
+        }
+      } catch {
+        // Timeout or transient network failure should not poison /api/live-scores
+        return cached?.summary ?? null;
+      }
+    }
+
     try {
       const res = await fetch(
-        `/api/game-summary?league=${encodeURIComponent(league)}&eventId=${encodeURIComponent(eventId)}`,
-        { headers: { Accept: 'application/json' } }
+        `${ESPN_SUMMARY_BASE[league]}?event=${encodeURIComponent(eventId)}`,
+        { signal: getTimeoutSignal(6500) }
       );
-      const ct = res.headers.get('content-type') ?? '';
-      if (res.ok && ct.includes('application/json')) {
-        return parseOrNull(await res.json());
+      if (!res.ok) return cached?.summary ?? null;
+      const parsed = parseOrNull(await res.json());
+      if (parsed) {
+        gameSummaryCache.set(cacheKey, { fetchedAtMs: Date.now(), summary: parsed });
+        return parsed;
       }
-      if (res.status === 404 || !ct.includes('application/json')) {
-        apiProxyUnavailable = true;
-      }
+      return null;
     } catch {
-      apiProxyUnavailable = true;
+      return cached?.summary ?? null;
     }
-  }
+  })().finally(() => {
+    gameSummaryInFlight.delete(cacheKey);
+  });
 
-  try {
-    const res = await fetch(
-      `${ESPN_SUMMARY_BASE[league]}?event=${encodeURIComponent(eventId)}`
-    );
-    if (!res.ok) return null;
-    return parseOrNull(await res.json());
-  } catch {
-    return null;
-  }
+  gameSummaryInFlight.set(cacheKey, task);
+  return task;
 }
 
 export function leagueToCategories(
