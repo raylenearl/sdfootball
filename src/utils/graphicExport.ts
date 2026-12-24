@@ -28,6 +28,10 @@ const ARTICLE_GRAPHIC_BADGE_CODES: Record<string, { code: string; label: string 
     { code: 'DET', label: 'Detroit Lions' },
     { code: 'SF', label: 'San Francisco 49ers' },
   ],
+  'poinsettia-bowl-recap': [
+    { code: 'STAN', label: 'Stanford Cardinal' },
+    { code: 'ORST', label: 'Oregon State Beavers' },
+  ],
 };
 
 const ARTICLE_GRAPHIC_TEAM_GROUPS: Record<string, { teamId: keyof typeof TEAM_LOGO_PATHS; code: string; label: string }[]> = {

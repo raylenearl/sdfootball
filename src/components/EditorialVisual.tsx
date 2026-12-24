@@ -142,6 +142,14 @@ const GRAPHIC_META: Record<
     statLabel: 'at North Dakota State · at Eastern Michigan · vs. Villanova · vs. Hawaiʻi',
     venue: 'Fargo · Ypsilanti · Snapdragon',
   },
+  'poinsettia-bowl-recap': {
+    bg: 'linear-gradient(135deg, #2a0a0d 0%, #8C1515 52%, #b83a08 100%)',
+    accent: '#f5c542',
+    label: '2026 SDCCU POINSETTIA BOWL · FINAL',
+    bigStat: 'STAN 50, ORST 35',
+    statLabel: 'Record 85 Combined Pts · Ford 3 TD (Off. MVP) · Kenney 5/5 FG · Galvan (Def. MVP)',
+    venue: 'Snapdragon Stadium · Att. 23,202',
+  },
 };
 
 export function EditorialVisual({

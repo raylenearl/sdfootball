@@ -179,7 +179,8 @@ export type ArticleVisualKey =
   | 'sdfn-cif-state'
   | 'sdfn-rebellion-2027'
   | 'nfl-week15-recap'
-  | 'sdsu-2027-noncon';
+  | 'sdsu-2027-noncon'
+  | 'poinsettia-bowl-recap';
 
 export interface Article {
   id: string;

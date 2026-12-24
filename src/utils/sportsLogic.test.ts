@@ -282,6 +282,11 @@ test('2026 Poinsettia Bowl and Holiday Bowl are scheduled at Snapdragon Stadium 
   assert.equal(poinsettia.away.code, 'STAN');
   assert.equal(poinsettia.home.code, 'ORST');
   assert.equal(poinsettia.network, 'The CW');
+  assert.equal(poinsettia.status, 'final');
+  assert.equal(poinsettia.away.score, 50);
+  assert.equal(poinsettia.home.score, 35);
+  assert.equal(poinsettia.scoringPlays.length, 15);
+  assert.equal(poinsettia.attendance, '23,202');
 
   assert.equal(holiday.venueName, 'Snapdragon Stadium');
   assert.equal(holiday.away.code, 'DUKE');
@@ -457,8 +462,8 @@ test('grouping games by status partitions all 101 football games without drops',
   const grouped = groupGamesByStatus(SD_GAMES);
   const total = grouped.live.length + grouped.final.length + grouped.upcoming.length;
   assert.equal(total, SD_GAMES.length);
-  assert.equal(grouped.upcoming.length, 4);
-  assert.equal(grouped.final.length, 97);
+  assert.equal(grouped.upcoming.length, 3);
+  assert.equal(grouped.final.length, 98);
 });
 
 test('search matches updated 2026 players, December sdfootball.net stories, coaches, and venues', () => {
@@ -661,11 +666,11 @@ test('orderScoreTickerGames arranges games chronologically so past games scroll 
   assert.equal(noLiveTimeline.games[noLiveTimeline.anchorIndex].id, 'final-just-ended');
 });
 
-test('filterUpcomingBowlGames includes Poinsettia, Hawaii, and Holiday Bowls and excludes high school all-star games', () => {
+test('filterUpcomingBowlGames includes upcoming Hawaii and Holiday Bowls and excludes completed Poinsettia Bowl and high school all-star games', () => {
   const bowls = filterUpcomingBowlGames(SD_GAMES);
   assert.deepEqual(
     bowls.map((g) => g.id),
-    ['g-poinsettia-bowl-2026', 'g-sdsu-fb-bowl', 'g-holiday-bowl-2026']
+    ['g-sdsu-fb-bowl', 'g-holiday-bowl-2026']
   );
   assert.equal(
     bowls.some((g) => g.id === 'g-sdfnl-all-star-2026'),
@@ -675,7 +680,7 @@ test('filterUpcomingBowlGames includes Poinsettia, Hawaii, and Holiday Bowls and
   const sanDiegoHostedBowls = bowls.filter((g) => g.isSanDiegoEvent);
   assert.deepEqual(
     sanDiegoHostedBowls.map((g) => g.id),
-    ['g-poinsettia-bowl-2026', 'g-holiday-bowl-2026']
+    ['g-holiday-bowl-2026']
   );
 });
 
@@ -842,8 +847,9 @@ test('scoreboard status filters expose FINAL and UPCOMING and order each list ac
 test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, month-only labels, and season recaps', () => {
   const ordered = orderArticlesByDate(SD_ARTICLES);
   assert.deepEqual(
-    ordered.slice(0, 8).map((a) => a.id),
+    ordered.slice(0, 9).map((a) => a.id),
     [
+      'a-poinsettia-bowl-recap-2026',
       'a-sdfn-top26-ol-2026',
       'a-nfl-week15-recap-2026',
       'a-sdsu-2027-noncon-schedule',
@@ -871,7 +877,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-sdfn-top26-ol-2026', 'Source SD_ARTICLES order must not be mutated');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-poinsettia-bowl-recap-2026', 'Source SD_ARTICLES order must not be mutated');
 });
 
 
