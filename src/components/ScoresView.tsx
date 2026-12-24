@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Game, ScoreSectionFilter, ScoreStatusFilter, Team, TeamId } from '../types';
 import { downloadGameGraphic } from '../utils/graphicExport';
+import { fetchGameSummary } from '../utils/liveScoreSync';
 import { getCanonicalUrl, getRouteMeta } from '../utils/routes';
 import { buildGameSharePayload } from '../utils/shareUtils';
 import {
@@ -174,7 +175,17 @@ function GameScoreCard({
               compact
               variant="light"
               ariaLabel={`Download Graphic for ${game.away.code} at ${game.home.code}`}
-              onDownload={(fmt) => downloadGameGraphic(game, fmt)}
+              onDownload={async (fmt) => {
+                const summary = game.espnEventId
+                  ? await fetchGameSummary(
+                      game.league,
+                      game.espnEventId,
+                      game.away.code,
+                      game.home.code
+                    ).catch(() => null)
+                  : null;
+                return downloadGameGraphic(game, fmt, summary);
+              }}
             />
           )}
           <ShareButton

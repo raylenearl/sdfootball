@@ -194,7 +194,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
               <DownloadGraphicButton
                 showFormatToggle
                 variant="accent"
-                onDownload={(fmt) => downloadGameGraphic(game, fmt)}
+                onDownload={(fmt) => downloadGameGraphic(game, fmt, summary)}
               />
             </div>
           )}

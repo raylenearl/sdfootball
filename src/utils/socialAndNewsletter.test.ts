@@ -48,6 +48,74 @@ test('Game graphic specs support 1080x1080 and 1080x1350 with winner detection a
   assert.equal(tall.filename, 'sdfn-ne-at-kc-1080x1350.png');
   assert.equal(GRAPHIC_DIMENSIONS['1080x1080'].width, 1080);
   assert.equal(GRAPHIC_DIMENSIONS['1080x1350'].height, 1350);
+  assert.equal(sq.topPerformersMode, 'single');
+  assert.equal(sq.topPerformerName, 'Tommy DeVito');
+  assert.equal(sq.topPerformerTeamCode, 'NE');
+
+  const sfLac = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-sf-lac-2026');
+  assert.ok(sfLac, 'Expected SF at LAC game with team stats');
+  const sfSq = buildGameGraphicSpec(sfLac!, '1080x1080');
+  const sfTall = buildGameGraphicSpec(sfLac!, '1080x1350');
+  assert.equal(sfSq.teamStats.length, 4);
+  assert.equal(sfTall.teamStats.length, 5);
+  assert.equal(sfSq.teamStatsTitle, 'TEAM STATS');
+
+  const withSummary = buildGameGraphicSpec(mnf!, '1080x1350', {
+    statComparison: [
+      { label: 'Total Yards', awayValue: '362', homeValue: '248', awayShare: 59 },
+      { label: 'Passing Yards', awayValue: '255', homeValue: '109', awayShare: 70 },
+      { label: 'Rushing Yards', awayValue: '107', homeValue: '139', awayShare: 43 },
+      { label: 'First Downs', awayValue: '22', homeValue: '15', awayShare: 59 },
+      { label: 'Turnovers', awayValue: '0', homeValue: '1', awayShare: 100 },
+      { label: 'Penalties', awayValue: '4-35', homeValue: '6-50', awayShare: 58 },
+    ],
+    scoringPlays: [],
+    teamLeaders: [
+      {
+        teamCode: 'NE',
+        leaders: [
+          { category: 'Passing', name: 'Tommy DeVito', teamCode: 'NE', line: '23/36, 255 YDS, 2 TD' },
+          { category: 'Rushing', name: 'Rhamondre Stevenson', teamCode: 'NE', line: '18 CAR, 76 YDS' },
+          { category: 'Receiving', name: 'Hunter Henry', teamCode: 'NE', line: '6 REC, 84 YDS, TD' },
+        ],
+      },
+      {
+        teamCode: 'KC',
+        leaders: [
+          { category: 'Passing', name: 'Patrick Mahomes', teamCode: 'KC', line: '15/27, 109 YDS, 0 TD' },
+          { category: 'Rushing', name: 'Kenneth Walker', teamCode: 'KC', line: '21 CAR, 113 YDS, 2 TD' },
+          { category: 'Receiving', name: 'Travis Kelce', teamCode: 'KC', line: '5 REC, 49 YDS' },
+        ],
+      },
+    ],
+    recapParagraphs: [],
+  });
+  assert.equal(withSummary.topPerformersMode, 'teams');
+  assert.equal(withSummary.topPerformerLabel, 'TOP PERFORMERS');
+  assert.equal(withSummary.teamLeaders.length, 2);
+  assert.equal(withSummary.teamLeaders[0].leaders.length, 3);
+  assert.equal(withSummary.teamStats.length, 5);
+  assert.equal(withSummary.teamStats[4].awayShare, 92);
+
+  const sqSummary = buildGameGraphicSpec(mnf!, '1080x1080', {
+    statComparison: [
+      { label: 'Total Yards', awayValue: '362', homeValue: '248', awayShare: 59 },
+      { label: 'Passing Yards', awayValue: '255', homeValue: '109', awayShare: 70 },
+    ],
+    scoringPlays: [],
+    teamLeaders: [
+      {
+        teamCode: 'NE',
+        leaders: [
+          { category: 'Passing', name: 'Tommy DeVito', teamCode: 'NE', line: '23/36, 255 YDS, 2 TD' },
+          { category: 'Rushing', name: 'Rhamondre Stevenson', teamCode: 'NE', line: '18 CAR, 76 YDS' },
+          { category: 'Receiving', name: 'Hunter Henry', teamCode: 'NE', line: '6 REC, 84 YDS, TD' },
+        ],
+      },
+    ],
+    recapParagraphs: [],
+  });
+  assert.equal(sqSummary.teamLeaders[0].leaders.length, 2);
 });
 
 test('Article graphic specs and text wrapping handle top stories cleanly', () => {

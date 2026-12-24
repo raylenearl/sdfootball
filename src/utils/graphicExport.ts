@@ -1,5 +1,6 @@
 import { TEAM_CODE_LOGO_PATHS, TEAM_LOGO_PATHS } from '../data/sdSportsData';
-import type { Article, Game, Team } from '../types';
+import type { Article, Game, StatComparison, Team } from '../types';
+import type { LiveGameSummary, LiveLeader } from './liveScoreSync';
 import { formatLeagueDisplayLabel, getLeagueBadgeLabel } from './sportsLogic';
 
 export type GraphicFormat = '1080x1080' | '1080x1350';
@@ -126,6 +127,14 @@ export interface GameGraphicSpec {
   homeLineScores: (number | string)[];
   topPerformerLabel: string;
   topPerformerLine: string;
+  topPerformerName: string;
+  topPerformerTeamCode: string;
+  topPerformerStatLine: string;
+  topPerformersMode: 'teams' | 'leaders' | 'single';
+  teamLeaders: { teamCode: string; leaders: LiveLeader[] }[];
+  liveLeaders: LiveLeader[];
+  teamStats: StatComparison[];
+  teamStatsTitle: string;
   headlineNote: string;
   footerLeft: string;
   footerRight: string;
@@ -164,9 +173,11 @@ function sanitizeFilenameSlug(raw: string): string {
 
 export function buildGameGraphicSpec(
   game: Game,
-  format: GraphicFormat = '1080x1080'
+  format: GraphicFormat = '1080x1080',
+  summary?: LiveGameSummary | null
 ): GameGraphicSpec {
   const dims = GRAPHIC_DIMENSIONS[format];
+  const isTall = format === '1080x1350';
   const awayScoreNum = game.away.score ?? 0;
   const homeScoreNum = game.home.score ?? 0;
   const hasFinalScores =
@@ -182,6 +193,38 @@ export function buildGameGraphicSpec(
     game.home.logoUrl ??
     (game.home.teamId ? TEAM_LOGO_PATHS[game.home.teamId] : undefined) ??
     TEAM_CODE_LOGO_PATHS[game.home.code];
+
+  const rawStats =
+    summary && summary.statComparison.length > 0
+      ? summary.statComparison
+      : game.statComparison ?? [];
+  const maxStats = isTall ? 5 : 4;
+  const teamStats = rawStats.slice(0, maxStats).map((s) => ({
+    ...s,
+    awayShare: Math.max(8, Math.min(92, Number.isFinite(s.awayShare) ? s.awayShare : 50)),
+  }));
+
+  const rawTeamLeaders = summary?.teamLeaders?.filter((tl) => tl.leaders.length > 0) ?? [];
+  const maxPerTeam = isTall ? 3 : teamStats.length > 0 ? 2 : 3;
+  const teamLeaders = rawTeamLeaders.slice(0, 2).map((tl) => ({
+    teamCode: tl.teamCode,
+    leaders: tl.leaders.slice(0, maxPerTeam),
+  }));
+
+  const liveLeaders = (game.liveLeaders ?? []).slice(0, 3);
+  const topPerformersMode: GameGraphicSpec['topPerformersMode'] =
+    teamLeaders.length > 0 ? 'teams' : liveLeaders.length > 0 ? 'leaders' : 'single';
+
+  const topPerformerLabel =
+    topPerformersMode === 'teams'
+      ? 'TOP PERFORMERS'
+      : topPerformersMode === 'leaders'
+        ? 'STAT LEADERS'
+        : game.status === 'upcoming'
+          ? 'PLAYER TO WATCH'
+          : game.isNational || game.isSanDiegoEvent
+            ? 'TOP PERFORMER'
+            : 'SAN DIEGO SPOTLIGHT';
 
   return {
     format,
@@ -215,8 +258,16 @@ export function buildGameGraphicSpec(
     lineScoreHeaders: game.periodHeaders ?? [],
     awayLineScores: game.away.lineScores ?? [],
     homeLineScores: game.home.lineScores ?? [],
-    topPerformerLabel: game.isNational ? 'TOP PERFORMER' : 'SAN DIEGO SPOTLIGHT',
+    topPerformerLabel,
     topPerformerLine: `${game.topPerformer.name} (${game.topPerformer.teamCode}) — ${game.topPerformer.line}`,
+    topPerformerName: game.topPerformer.name,
+    topPerformerTeamCode: game.topPerformer.teamCode,
+    topPerformerStatLine: game.topPerformer.line,
+    topPerformersMode,
+    teamLeaders,
+    liveLeaders,
+    teamStats,
+    teamStatsTitle: game.status === 'upcoming' ? 'SEASON COMPARISON' : 'TEAM STATS',
     headlineNote: game.headlineNote,
     footerLeft: 'sdfootball.net',
     footerRight: '@sandiegofootballnetwork  ·  @sdfootball',
@@ -550,15 +601,29 @@ async function triggerCanvasPngDownload(canvas: HTMLCanvasElement, filename: str
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+function ensureReadableBarColor(hex: string, fallback: string): string {
+  const clean = (hex || '').trim().replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(clean)) return fallback;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  if (lum >= 0.16) return `#${clean}`;
+  // Lift very dark navy/black team colors so split comparison bars stay crisp on dark cards
+  const lift = (c: number) => Math.min(255, Math.round(c + (255 - c) * 0.36));
+  return `rgb(${lift(r)}, ${lift(g)}, ${lift(b)})`;
+}
+
 export async function renderGameGraphicCanvas(
   game: Game,
-  format: GraphicFormat = '1080x1080'
+  format: GraphicFormat = '1080x1080',
+  summary?: LiveGameSummary | null
 ): Promise<{ canvas: HTMLCanvasElement; spec: GameGraphicSpec }> {
   if (typeof document !== 'undefined' && document.fonts?.ready) {
     await document.fonts.ready;
   }
 
-  const spec = buildGameGraphicSpec(game, format);
+  const spec = buildGameGraphicSpec(game, format, summary);
   const canvas = document.createElement('canvas');
   canvas.width = spec.width;
   canvas.height = spec.height;
@@ -569,6 +634,13 @@ export async function renderGameGraphicCanvas(
   const padX = 64;
   const innerW = width - padX * 2;
   const isTall = format === '1080x1350';
+  const hasStats = spec.teamStats.length > 0;
+  const hasTeamLeaders = spec.topPerformersMode === 'teams';
+  const compactMode = !isTall && (hasStats || hasTeamLeaders);
+  const hasLineScore =
+    spec.lineScoreHeaders.length > 0 &&
+    spec.awayLineScores.length > 0 &&
+    spec.homeLineScores.length > 0;
 
   // Background gradient
   const bg = ctx.createLinearGradient(0, 0, width, height);
@@ -606,31 +678,31 @@ export async function renderGameGraphicCanvas(
   );
 
   // Event & Venue Header
-  let cursorY = 148;
+  let cursorY = isTall ? 132 : compactMode ? 124 : 144;
   ctx.save();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
-  ctx.font = '800 50px "Barlow Condensed", sans-serif';
+  ctx.font = `800 ${compactMode ? 42 : 48}px "Barlow Condensed", sans-serif`;
   ctx.fillStyle = '#ffffff';
-  const eventLines = wrapCanvasText(ctx, spec.eventTitle, innerW, 2);
+  const eventLines = wrapCanvasText(ctx, spec.eventTitle, innerW, compactMode ? 1 : 2);
   for (const line of eventLines) {
     ctx.fillText(line, padX, cursorY);
-    cursorY += 54;
+    cursorY += compactMode ? 44 : 50;
   }
 
-  ctx.font = '500 22px "DM Sans", sans-serif';
+  ctx.font = `500 ${compactMode ? 19 : 21}px "DM Sans", sans-serif`;
   ctx.fillStyle = '#b4b8be';
-  const metaLines = wrapCanvasText(ctx, spec.dateVenueLine, innerW, 2);
+  const metaLines = wrapCanvasText(ctx, spec.dateVenueLine, innerW, compactMode ? 1 : 2);
   for (const line of metaLines) {
-    ctx.fillText(line, padX, cursorY + 4);
-    cursorY += 30;
+    ctx.fillText(line, padX, cursorY + 2);
+    cursorY += compactMode ? 24 : 28;
   }
   ctx.restore();
 
   // Scoreboard Matchup Container
-  cursorY += isTall ? 32 : 20;
-  const logoSize = isTall ? 128 : 112;
-  const rowHeight = isTall ? 156 : 138;
+  cursorY += compactMode ? 12 : isTall ? 20 : 18;
+  const logoSize = compactMode ? 80 : isTall ? 100 : 108;
+  const rowHeight = compactMode ? 102 : isTall ? 126 : 134;
   const boxH = rowHeight * 2 + 2;
 
   ctx.save();
@@ -656,53 +728,49 @@ export async function renderGameGraphicCanvas(
   ];
 
   for (const row of rows) {
-    const logoX = padX + 30;
+    const logoX = padX + 26;
     const logoY = row.y + (rowHeight - logoSize) / 2;
     drawTeamLogoBadge(ctx, row.img, row.data.code, row.data.color, logoX, logoY, logoSize);
 
     // Winner bar accent
     if (row.won) {
       ctx.fillStyle = '#d4af37';
-      ctx.fillRect(padX, row.y + 24, 6, rowHeight - 48);
+      ctx.fillRect(padX, row.y + 18, 6, rowHeight - 36);
     }
 
-    const textX = logoX + logoSize + 28;
-    const scoreX = width - padX - 32;
-    const maxNameW = scoreX - textX - 150;
+    const textX = logoX + logoSize + 24;
+    const scoreX = width - padX - 28;
+    const maxNameW = scoreX - textX - 138;
 
     ctx.save();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     const centerY = row.y + rowHeight / 2;
 
-    ctx.font = `${row.won ? '800' : '700'} ${isTall ? 44 : 40}px "Barlow Condensed", sans-serif`;
+    ctx.font = `${row.won ? '800' : '700'} ${compactMode ? 36 : 42}px "Barlow Condensed", sans-serif`;
     ctx.fillStyle = row.won ? '#ffffff' : '#d2d5d9';
     const nameLines = wrapCanvasText(ctx, row.data.name, maxNameW, 1);
-    ctx.fillText(nameLines[0] ?? row.data.code, textX, centerY - (row.data.record ? 14 : 0));
+    ctx.fillText(nameLines[0] ?? row.data.code, textX, centerY - (row.data.record ? (compactMode ? 12 : 14) : 0));
 
     if (row.data.record) {
-      ctx.font = '600 22px "IBM Plex Mono", monospace';
+      ctx.font = `600 ${compactMode ? 18 : 20}px "IBM Plex Mono", monospace`;
       ctx.fillStyle = '#9ca0a6';
-      ctx.fillText(row.data.record, textX, centerY + 24);
+      ctx.fillText(row.data.record, textX, centerY + (compactMode ? 19 : 22));
     }
 
     // Score numeral
     ctx.textAlign = 'right';
-    ctx.font = `800 ${isTall ? 104 : 94}px "Barlow Condensed", sans-serif`;
+    ctx.font = `800 ${compactMode ? 76 : 92}px "Barlow Condensed", sans-serif`;
     ctx.fillStyle = row.won ? '#ffffff' : '#8e939a';
-    ctx.fillText(row.data.score, scoreX, centerY + 4);
+    ctx.fillText(row.data.score, scoreX, centerY + 3);
     ctx.restore();
   }
 
-  cursorY += boxH + (isTall ? 32 : 22);
+  cursorY += boxH + (compactMode ? 14 : 18);
 
   // Optional Quarter/Period Line Score Table
-  if (
-    spec.lineScoreHeaders.length > 0 &&
-    spec.awayLineScores.length > 0 &&
-    spec.homeLineScores.length > 0
-  ) {
-    const lsH = 128;
+  if (hasLineScore) {
+    const lsH = compactMode ? 94 : 108;
     ctx.save();
     drawRoundedRect(ctx, padX, cursorY, innerW, lsH, 12);
     ctx.fillStyle = 'rgba(0,0,0,0.32)';
@@ -712,75 +780,317 @@ export async function renderGameGraphicCanvas(
     ctx.stroke();
 
     const cols = [...spec.lineScoreHeaders, 'T'];
-    const colStart = padX + 210;
-    const colStep = (innerW - 236) / cols.length;
+    const colStart = padX + 196;
+    const colStep = (innerW - 220) / cols.length;
+    const hdrY = cursorY + (compactMode ? 22 : 25);
+    const awayY = cursorY + (compactMode ? 52 : 58);
+    const homeY = cursorY + (compactMode ? 78 : 88);
 
-    ctx.font = '600 20px "IBM Plex Mono", monospace';
+    ctx.font = `600 ${compactMode ? 16 : 18}px "IBM Plex Mono", monospace`;
     ctx.fillStyle = '#9ca0a6';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('LINE SCORE', padX + 24, cursorY + 28);
+    ctx.fillText('LINE SCORE', padX + 22, hdrY);
 
     ctx.textAlign = 'center';
     cols.forEach((hdr, i) => {
       ctx.fillStyle = hdr === 'T' ? '#d4af37' : '#9ca0a6';
-      ctx.fillText(hdr, colStart + colStep * i + colStep / 2, cursorY + 28);
+      ctx.fillText(hdr, colStart + colStep * i + colStep / 2, hdrY);
     });
 
     const lsRows = [
-      { code: spec.away.code, scores: spec.awayLineScores, total: spec.away.score, won: spec.awayWon, y: cursorY + 66 },
-      { code: spec.home.code, scores: spec.homeLineScores, total: spec.home.score, won: spec.homeWon, y: cursorY + 102 },
+      { code: spec.away.code, scores: spec.awayLineScores, total: spec.away.score, won: spec.awayWon, y: awayY },
+      { code: spec.home.code, scores: spec.homeLineScores, total: spec.home.score, won: spec.homeWon, y: homeY },
     ];
     for (const r of lsRows) {
       ctx.textAlign = 'left';
-      ctx.font = '700 22px "DM Sans", sans-serif';
+      ctx.font = `700 ${compactMode ? 19 : 21}px "DM Sans", sans-serif`;
       ctx.fillStyle = r.won ? '#ffffff' : '#c9cccf';
-      ctx.fillText(r.code, padX + 24, r.y);
+      ctx.fillText(r.code, padX + 22, r.y);
 
       ctx.textAlign = 'center';
-      ctx.font = '600 22px "IBM Plex Mono", monospace';
+      ctx.font = `600 ${compactMode ? 19 : 21}px "IBM Plex Mono", monospace`;
       r.scores.forEach((val, idx) => {
         ctx.fillStyle = r.won ? '#e9eaec' : '#9ca0a6';
         ctx.fillText(String(val), colStart + colStep * idx + colStep / 2, r.y);
       });
-      ctx.font = '700 24px "IBM Plex Mono", monospace';
+      ctx.font = `700 ${compactMode ? 21 : 23}px "IBM Plex Mono", monospace`;
       ctx.fillStyle = r.won ? '#ffffff' : '#c9cccf';
       ctx.fillText(r.total, colStart + colStep * (cols.length - 1) + colStep / 2, r.y);
     }
     ctx.restore();
-    cursorY += lsH + (isTall ? 32 : 20);
+    cursorY += lsH + (compactMode ? 14 : 18);
   }
 
-  // Top Performer + Headline Recap
-  const remainingH = height - 108 - cursorY;
-  if (remainingH > 90) {
+  const bottomLimit = height - 106;
+
+  // Top Performers Card (Team Leaders 2-col, Live Stat Leaders 3-col, or Spotlight Card)
+  if (spec.topPerformersMode === 'teams' && spec.teamLeaders.length > 0) {
+    const maxRows = Math.max(...spec.teamLeaders.map((tl) => tl.leaders.length));
+    const itemH = compactMode ? 44 : 50;
+    const headerH = compactMode ? 36 : 42;
+    const cardH = headerH + 14 + maxRows * itemH + 10;
+
+    if (cursorY + cardH <= bottomLimit) {
+      ctx.save();
+      drawRoundedRect(ctx, padX, cursorY, innerW, cardH, 12);
+      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Gold header label
+      ctx.font = `700 ${compactMode ? 16 : 18}px "IBM Plex Mono", monospace`;
+      ctx.fillStyle = '#d4af37';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(spec.topPerformerLabel, padX + 22, cursorY + headerH / 2 + 2);
+
+      // Divider under label
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX + 22, cursorY + headerH);
+      ctx.lineTo(width - padX - 22, cursorY + headerH);
+      ctx.stroke();
+
+      const cols = spec.teamLeaders.length;
+      const colW = (innerW - 44 - (cols > 1 ? 28 : 0)) / cols;
+
+      spec.teamLeaders.forEach((tl, cIdx) => {
+        const cx = padX + 22 + cIdx * (colW + 28);
+        if (cIdx > 0) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+          ctx.beginPath();
+          ctx.moveTo(cx - 14, cursorY + headerH + 10);
+          ctx.lineTo(cx - 14, cursorY + cardH - 12);
+          ctx.stroke();
+        }
+        tl.leaders.forEach((ldr, rIdx) => {
+          const ry = cursorY + headerH + 12 + rIdx * itemH;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+
+          ctx.font = `700 ${compactMode ? 17 : 19}px "DM Sans", sans-serif`;
+          ctx.fillStyle = '#ffffff';
+          const leftLabel = wrapCanvasText(ctx, ldr.name, colW - 96, 1)[0] ?? ldr.name;
+          ctx.fillText(leftLabel, cx, ry);
+
+          ctx.textAlign = 'right';
+          ctx.font = `600 ${compactMode ? 13 : 14}px "IBM Plex Mono", monospace`;
+          ctx.fillStyle = '#d4af37';
+          ctx.fillText(`${tl.teamCode} · ${ldr.category.toUpperCase().slice(0, 4)}`, cx + colW, ry + 3);
+
+          ctx.textAlign = 'left';
+          ctx.font = `500 ${compactMode ? 15 : 17}px "IBM Plex Mono", monospace`;
+          ctx.fillStyle = '#b9bdc2';
+          const statStr = wrapCanvasText(ctx, ldr.line, colW, 1)[0] ?? ldr.line;
+          ctx.fillText(statStr, cx, ry + (compactMode ? 21 : 24));
+        });
+      });
+
+      ctx.restore();
+      cursorY += cardH + (compactMode ? 14 : 18);
+    }
+  } else if (spec.topPerformersMode === 'leaders' && spec.liveLeaders.length > 0) {
+    const cardH = compactMode ? 104 : 118;
+    if (cursorY + cardH <= bottomLimit) {
+      ctx.save();
+      drawRoundedRect(ctx, padX, cursorY, innerW, cardH, 12);
+      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = `700 ${compactMode ? 16 : 18}px "IBM Plex Mono", monospace`;
+      ctx.fillStyle = '#d4af37';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(spec.topPerformerLabel, padX + 22, cursorY + 14);
+
+      const cols = spec.liveLeaders.length;
+      const colW = (innerW - 44) / cols;
+      spec.liveLeaders.forEach((ldr, idx) => {
+        const cx = padX + 22 + idx * colW;
+        if (idx > 0) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+          ctx.beginPath();
+          ctx.moveTo(cx - 10, cursorY + 42);
+          ctx.lineTo(cx - 10, cursorY + cardH - 14);
+          ctx.stroke();
+        }
+        ctx.font = '600 13px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#9ca0a6';
+        ctx.fillText(`${ldr.category.toUpperCase()} · ${ldr.teamCode}`, cx + (idx > 0 ? 6 : 0), cursorY + 42);
+
+        ctx.font = `700 ${compactMode ? 18 : 20}px "DM Sans", sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        const nm = wrapCanvasText(ctx, ldr.name, colW - 22, 1)[0] ?? ldr.name;
+        ctx.fillText(nm, cx + (idx > 0 ? 6 : 0), cursorY + 60);
+
+        ctx.font = `500 ${compactMode ? 15 : 16}px "IBM Plex Mono", monospace`;
+        ctx.fillStyle = '#c9cccf';
+        const ln = wrapCanvasText(ctx, ldr.line, colW - 22, 1)[0] ?? ldr.line;
+        ctx.fillText(ln, cx + (idx > 0 ? 6 : 0), cursorY + 84);
+      });
+      ctx.restore();
+      cursorY += cardH + (compactMode ? 14 : 18);
+    }
+  } else {
+    // Spotlight single Top Performer card
+    const maxLineCount = compactMode ? 2 : 3;
+    ctx.save();
+    ctx.font = `500 ${compactMode ? 18 : 21}px "IBM Plex Mono", monospace`;
+    const statLines = wrapCanvasText(ctx, spec.topPerformerStatLine, innerW - 56, maxLineCount);
+    const cardH = (compactMode ? 72 : 82) + statLines.length * (compactMode ? 24 : 28);
+    ctx.restore();
+
+    if (cursorY + cardH <= bottomLimit) {
+      ctx.save();
+      drawRoundedRect(ctx, padX, cursorY, innerW, cardH, 12);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Left gold spotlight accent
+      ctx.fillStyle = '#d4af37';
+      ctx.fillRect(padX, cursorY + 14, 5, cardH - 28);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `700 ${compactMode ? 15 : 17}px "IBM Plex Mono", monospace`;
+      ctx.fillStyle = '#d4af37';
+      ctx.fillText(spec.topPerformerLabel, padX + 24, cursorY + 14);
+
+      ctx.font = `700 ${compactMode ? 23 : 26}px "DM Sans", sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      const titleText = `${spec.topPerformerName} · ${spec.topPerformerTeamCode}`;
+      const fittedTitle = wrapCanvasText(ctx, titleText, innerW - 48, 1)[0] ?? titleText;
+      ctx.fillText(fittedTitle, padX + 24, cursorY + (compactMode ? 36 : 40));
+
+      ctx.font = `500 ${compactMode ? 18 : 21}px "IBM Plex Mono", monospace`;
+      ctx.fillStyle = '#c9cccf';
+      let sy = cursorY + (compactMode ? 66 : 74);
+      for (const line of statLines) {
+        ctx.fillText(line, padX + 24, sy);
+        sy += compactMode ? 24 : 28;
+      }
+      ctx.restore();
+      cursorY += cardH + (compactMode ? 14 : 18);
+    }
+  }
+
+  // Team Stats Split-Bar Comparison Card
+  if (spec.teamStats.length > 0) {
+    const availH = bottomLimit - cursorY;
+    const headerH = compactMode ? 36 : 42;
+    const rowH = compactMode ? 38 : 46;
+    const fitCount = Math.min(
+      spec.teamStats.length,
+      Math.floor((availH - headerH - 18) / rowH)
+    );
+
+    if (fitCount >= 2) {
+      const statsToDraw = spec.teamStats.slice(0, fitCount);
+      const cardH = headerH + 10 + statsToDraw.length * rowH + 10;
+      const awayBar = ensureReadableBarColor(spec.away.color, '#7b8aa1');
+      const homeBar = ensureReadableBarColor(spec.home.color, '#d4af37');
+
+      ctx.save();
+      drawRoundedRect(ctx, padX, cursorY, innerW, cardH, 12);
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Header row: AWAY code | TEAM STATS | HOME code
+      const hdrCenterY = cursorY + headerH / 2 + 2;
+      ctx.textBaseline = 'middle';
+      ctx.font = `700 ${compactMode ? 16 : 18}px "IBM Plex Mono", monospace`;
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = awayBar;
+      ctx.fillText(spec.away.code, padX + 22, hdrCenterY);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#d4af37';
+      ctx.fillText(spec.teamStatsTitle, width / 2, hdrCenterY);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = homeBar;
+      ctx.fillText(spec.home.code, width - padX - 22, hdrCenterY);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX + 22, cursorY + headerH);
+      ctx.lineTo(width - padX - 22, cursorY + headerH);
+      ctx.stroke();
+
+      const barW = innerW - 44;
+      const barH = compactMode ? 7 : 8;
+      statsToDraw.forEach((row, idx) => {
+        const ry = cursorY + headerH + 10 + idx * rowH;
+        ctx.textBaseline = 'top';
+
+        ctx.font = `700 ${compactMode ? 17 : 19}px "IBM Plex Mono", monospace`;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.fillText(wrapCanvasText(ctx, row.awayValue, barW * 0.34, 1)[0] ?? row.awayValue, padX + 22, ry);
+
+        ctx.textAlign = 'center';
+        ctx.font = `500 ${compactMode ? 15 : 17}px "DM Sans", sans-serif`;
+        ctx.fillStyle = '#a6abb1';
+        ctx.fillText(row.label, width / 2, ry + 1);
+
+        ctx.textAlign = 'right';
+        ctx.font = `700 ${compactMode ? 17 : 19}px "IBM Plex Mono", monospace`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(wrapCanvasText(ctx, row.homeValue, barW * 0.34, 1)[0] ?? row.homeValue, width - padX - 22, ry);
+
+        const barY = ry + (compactMode ? 24 : 28);
+        const awayW = Math.max(8, Math.round((row.awayShare / 100) * barW));
+        const homeW = Math.max(8, barW - awayW - 3);
+
+        drawRoundedRect(ctx, padX + 22, barY, barW, barH, 4);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fill();
+
+        drawRoundedRect(ctx, padX + 22, barY, awayW, barH, 4);
+        ctx.fillStyle = awayBar;
+        ctx.fill();
+
+        drawRoundedRect(ctx, padX + 22 + awayW + 3, barY, homeW, barH, 4);
+        ctx.fillStyle = homeBar;
+        ctx.fill();
+      });
+      ctx.restore();
+      cursorY += cardH + (compactMode ? 12 : 16);
+    }
+  }
+
+  // Headline Recap note whenever vertical room remains
+  const linesAvail = Math.floor((bottomLimit - cursorY) / 30);
+  if (linesAvail >= 1 && spec.headlineNote) {
     ctx.save();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-
-    ctx.font = '700 20px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#d4af37';
-    ctx.fillText(spec.topPerformerLabel, padX, cursorY);
-    cursorY += 30;
-
-    ctx.font = '700 26px "DM Sans", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    const perfLines = wrapCanvasText(ctx, spec.topPerformerLine, innerW, isTall ? 2 : 1);
-    for (const line of perfLines) {
+    ctx.font = `400 ${compactMode ? 20 : 22}px "DM Sans", sans-serif`;
+    ctx.fillStyle = '#b9bdc2';
+    const noteLines = wrapCanvasText(
+      ctx,
+      spec.headlineNote,
+      innerW,
+      Math.min(isTall ? 3 : 2, linesAvail)
+    );
+    for (const line of noteLines) {
       ctx.fillText(line, padX, cursorY);
-      cursorY += 34;
-    }
-
-    const linesAvail = Math.floor((height - 110 - (cursorY + 14)) / 32);
-    if (linesAvail >= 1) {
-      ctx.font = '400 23px "DM Sans", sans-serif';
-      ctx.fillStyle = '#b9bdc2';
-      const noteLines = wrapCanvasText(ctx, spec.headlineNote, innerW, Math.min(isTall ? 4 : 2, linesAvail));
-      cursorY += 12;
-      for (const line of noteLines) {
-        ctx.fillText(line, padX, cursorY);
-        cursorY += 31;
-      }
+      cursorY += compactMode ? 26 : 30;
     }
     ctx.restore();
   }
@@ -1002,9 +1312,10 @@ export async function renderArticleGraphicCanvas(
 
 export async function downloadGameGraphic(
   game: Game,
-  format: GraphicFormat = '1080x1080'
+  format: GraphicFormat = '1080x1080',
+  summary?: LiveGameSummary | null
 ): Promise<string> {
-  const { canvas, spec } = await renderGameGraphicCanvas(game, format);
+  const { canvas, spec } = await renderGameGraphicCanvas(game, format, summary);
   await triggerCanvasPngDownload(canvas, spec.filename);
   return spec.filename;
 }
