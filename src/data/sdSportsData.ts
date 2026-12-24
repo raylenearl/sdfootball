@@ -2386,8 +2386,10 @@ export const SD_ARTICLES: Article[] = [
     readTime: '5 min read',
     sourceName: 'San Diego Football Network',
     visualKey: 'poinsettia-bowl-recap',
-    imageAlt: '2026 SDCCU Poinsettia Bowl final score graphic: Stanford 50, Oregon State 35 at Snapdragon Stadium',
-    caption: 'Stanford defeated Oregon State 50–35 before 23,202 fans at Snapdragon Stadium on December 23, 2026 in the revived 13th SDCCU Poinsettia Bowl — setting a bowl record with 85 combined points.',
+    imageUrl: '/assets/aistudio/image2_8641a0fc.jpeg',
+    imageObjectPosition: 'object-top',
+    imageAlt: 'Stanford wide receiver #0 Caden High leaps high with both hands to haul in a sideline catch during the 2026 SDCCU Poinsettia Bowl at Snapdragon Stadium (Photo Credit: Nicole Noel Photography)',
+    caption: 'Stanford wide receiver Caden High (#0) goes up high for a catch along the sideline during the Cardinal’s 50–35 victory over Oregon State in the 2026 SDCCU Poinsettia Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography.',
     isLead: true,
     body: [
       'SAN DIEGO — After a nine-year hiatus, the SDCCU Poinsettia Bowl returned to Mission Valley with fireworks. Playing in front of 23,202 fans under clear 58-degree skies at Snapdragon Stadium on Wednesday night, Stanford pulled away from longtime West Coast rival Oregon State for a 50–35 victory in the highest-scoring game in Poinsettia Bowl history.',
@@ -2410,6 +2412,11 @@ export const SD_ARTICLES: Article[] = [
           'Warren said he revisited old Stanford install tape of Luck running the exact concept during bowl prep. “They gave us the option and the opportunity. We weren’t going to shy away from taking it over the top on the first play,” Warren said. “For Jay to run a great route, with great protection up front by the offensive line, it was really cool. We came out firing and emptied the clip.”',
           'Offensive MVP Micah Ford kept the pressure on all evening, taking a short throw from Warren 53 yards for a touchdown with 1:00 left in the first quarter before powering in from 1 yard out in the second quarter and 4 yards out on the opening snap of the fourth. M. Mitchell Jr. added an 11-yard rushing score with 2:46 left to push Stanford to 50 points.',
         ],
+        photo: {
+          url: '/assets/aistudio/image1__1__339986a0.jpeg',
+          alt: 'A Stanford ball carrier absorbs a sideline tackle from Oregon State defender #4 during the 2026 SDCCU Poinsettia Bowl at Snapdragon Stadium (Photo Credit: Nicole Noel Photography)',
+          caption: 'Stanford fights for tough yardage against Oregon State’s defense along the sideline in the highest-scoring Poinsettia Bowl in history at Snapdragon Stadium. Photo Credit: Nicole Noel Photography.',
+        },
       },
       {
         heading: 'Kenney’s Record Foot and Galvan’s Three-Pick Defense Take Over',
@@ -2430,6 +2437,11 @@ export const SD_ARTICLES: Article[] = [
           'Inside the Oregon State locker room, senior linebacker Aiden Sullivan praised Shephard’s culture shift — “This is the beginning for this university” — while Reichle voiced full support for Murphy: “We all trust Maalik. He’s a fighter, and it says a lot about his character. Hopefully the seniors set a good example for the young guys, and they can learn from this.”',
           'Beyond the scoreboard, title sponsor SDCCU’s return to the revived Poinsettia Bowl benefited the San Diego County Office of Education with a $20,000 contribution toward a countywide financial education hub. Snapdragon Stadium now turns around to host the 47th Holiday Bowl between #14 Arizona and Duke on Monday, December 28.',
         ],
+        photo: {
+          url: '/assets/aistudio/image0_b03b4b4e.jpeg',
+          alt: 'Oregon State #10 Logan Knapp celebrates on the field during the 2026 SDCCU Poinsettia Bowl at Snapdragon Stadium (Photo Credit: Nicole Noel Photography)',
+          caption: 'Oregon State #10 Logan Knapp celebrates on the turf at Snapdragon Stadium during the Beavers’ record-breaking offensive night in the 2026 SDCCU Poinsettia Bowl. Photo Credit: Nicole Noel Photography.',
+        },
       },
     ],
     schedule: {

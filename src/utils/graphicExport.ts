@@ -442,13 +442,27 @@ function drawTeamLogoBadge(
   ctx.restore();
 }
 
+function parseVerticalAnchor(objectPosition?: string): number {
+  if (!objectPosition) return 0.28;
+  if (objectPosition.includes('object-top')) return 0;
+  if (objectPosition.includes('object-bottom')) return 1;
+  if (objectPosition.includes('object-center')) return 0.5;
+  const pctMatch = objectPosition.match(/object-\[[^_]+_(\d+(?:\.\d+)?)%\]/);
+  if (pctMatch) {
+    const parsed = Number.parseFloat(pctMatch[1]);
+    if (!Number.isNaN(parsed)) return Math.max(0, Math.min(1, parsed / 100));
+  }
+  return 0.28;
+}
+
 function drawImageCover(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
   x: number,
   y: number,
   w: number,
-  h: number
+  h: number,
+  verticalAnchor = 0.28
 ) {
   const imgRatio = img.naturalWidth / img.naturalHeight;
   const boxRatio = w / h;
@@ -462,7 +476,7 @@ function drawImageCover(
     sx = (img.naturalWidth - sw) / 2;
   } else {
     sh = img.naturalWidth / boxRatio;
-    sy = (img.naturalHeight - sh) * 0.28;
+    sy = (img.naturalHeight - sh) * verticalAnchor;
   }
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
@@ -1142,7 +1156,15 @@ export async function renderArticleGraphicCanvas(
   if (photo && photo.naturalWidth > 0) {
     const photoH = isTall ? 580 : 460;
     ctx.save();
-    drawImageCover(ctx, photo, 0, 118, width, photoH);
+    drawImageCover(
+      ctx,
+      photo,
+      0,
+      118,
+      width,
+      photoH,
+      parseVerticalAnchor(article.imageObjectPosition)
+    );
     const scrim = ctx.createLinearGradient(0, 118, 0, 118 + photoH);
     scrim.addColorStop(0, 'rgba(17,18,20,0.45)');
     scrim.addColorStop(0.45, 'rgba(17,18,20,0.18)');

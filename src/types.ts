@@ -202,7 +202,15 @@ export interface Article {
   isLead?: boolean;
   isSecondary?: boolean;
   body: string[];
-  sections?: { heading?: string; paragraphs: string[] }[];
+  sections?: {
+    heading?: string;
+    paragraphs: string[];
+    photo?: {
+      url: string;
+      alt: string;
+      caption: string;
+    };
+  }[];
   schedule?: {
     title: string;
     items: { week: string; date: string; matchup: string; note?: string }[];

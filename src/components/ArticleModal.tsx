@@ -195,6 +195,19 @@ export function ArticleModal({
                       <p key={pIdx}>{para}</p>
                     ))}
                   </div>
+                  {section.photo && (
+                    <figure className="pt-2">
+                      <img
+                        src={section.photo.url}
+                        alt={section.photo.alt}
+                        loading="lazy"
+                        className="block w-auto max-w-full h-auto max-h-[640px] mx-auto rounded-lg"
+                      />
+                      <figcaption className="mt-2 text-xs text-[#767a80]">
+                        {section.photo.caption}
+                      </figcaption>
+                    </figure>
+                  )}
                 </section>
               ))}
             </div>
