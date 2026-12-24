@@ -25,6 +25,10 @@ const VISUAL_BADGE_CODES: Record<string, { code: string; name: string }[]> = {
     { code: 'DET', name: 'Detroit Lions' },
     { code: 'SF', name: 'San Francisco 49ers' },
   ],
+  'poinsettia-bowl-recap': [
+    { code: 'STAN', name: 'Stanford Cardinal' },
+    { code: 'ORST', name: 'Oregon State Beavers' },
+  ],
 };
 
 const GRAPHIC_META: Record<
