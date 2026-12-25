@@ -63,7 +63,6 @@ import { ArticleModal } from './components/ArticleModal';
 import { GamecastModal } from './components/GamecastModal';
 import { HeaderAdBanner } from './components/HeaderAdBanner';
 import { HomeFeed } from './components/HomeFeed';
-import { LeftRail } from './components/LeftRail';
 import { MyTeamsModal } from './components/MyTeamsModal';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { RightRail } from './components/RightRail';
@@ -72,6 +71,7 @@ import { ScoreManagerView } from './components/ScoreManagerView';
 import { ScoreboardStrip } from './components/ScoreboardStrip';
 import { ScoresView } from './components/ScoresView';
 import { SearchModal } from './components/SearchModal';
+import { SidebarUtilityCards } from './components/SidebarUtilityCards';
 import { SDFN_ARCHIVES_URL, SDFN_SOCIALS, SocialIcon } from './components/SocialLinks';
 import { StandingsView } from './components/StandingsView';
 import { TeamHubView } from './components/TeamHubView';
@@ -514,20 +514,7 @@ export default function App() {
 
       <main className="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-5 overflow-x-clip">
         {selectedTeam ? (
-          <div className="flex flex-col lg:flex-row gap-5 items-start">
-            <div className="hidden lg:block">
-              <LeftRail
-                teams={SD_TEAMS}
-                venues={SD_VENUES}
-                followedIds={followedIds}
-                savedCount={savedIds.length}
-                selectedTeamId={selectedTeamId}
-                onSelectTeam={handleSelectTeam}
-                onToggleFollow={handleToggleFollow}
-                onOpenMyTeams={() => setMyTeamsOpen(true)}
-                onSelectVenue={handleSelectVenue}
-              />
-            </div>
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
             <div className="flex-1 min-w-0 w-full">
               <TeamHubView
                 team={selectedTeam}
@@ -555,11 +542,9 @@ export default function App() {
                 onSelectArticle={handleSelectArticle}
               />
             </div>
-          </div>
-        ) : activeTab === 'home' ? (
-          <div className="flex flex-col lg:flex-row gap-5 items-start">
-            <div className="hidden lg:block">
-              <LeftRail
+
+            <aside className="space-y-4 w-full lg:w-[340px] xl:w-[372px] shrink-0">
+              <SidebarUtilityCards
                 teams={SD_TEAMS}
                 venues={SD_VENUES}
                 followedIds={followedIds}
@@ -570,8 +555,10 @@ export default function App() {
                 onOpenMyTeams={() => setMyTeamsOpen(true)}
                 onSelectVenue={handleSelectVenue}
               />
-            </div>
-
+            </aside>
+          </div>
+        ) : activeTab === 'home' ? (
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
             <HomeFeed
               articles={homeArticles}
               teams={SD_TEAMS}
@@ -591,9 +578,17 @@ export default function App() {
               standings={SD_STANDINGS}
               upcomingGames={upcomingGames}
               upcomingBowlGames={upcomingBowlWatchGames}
+              teams={SD_TEAMS}
+              venues={SD_VENUES}
+              followedIds={followedIds}
+              savedCount={savedIds.length}
+              selectedTeamId={selectedTeamId}
               onSelectArticle={handleSelectArticle}
               onSelectGame={handleSelectGame}
               onSelectTeam={handleSelectTeam}
+              onToggleFollow={handleToggleFollow}
+              onOpenMyTeams={() => setMyTeamsOpen(true)}
+              onSelectVenue={handleSelectVenue}
               onOpenStandings={() => handleSelectNavTab('standings')}
               onOpenSchedule={() => handleSelectNavTab('schedule')}
             />

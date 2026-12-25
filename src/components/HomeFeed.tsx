@@ -197,10 +197,10 @@ export function HomeFeed({
                 onClick={() => onSelectArticle(leadArticle)}
                 className="block text-left mt-2 cursor-pointer"
               >
-                <h1 className="text-[28px] sm:text-[36px] font-bold leading-[1.08] tracking-tight text-[#151617] group-hover:text-[#663333] transition-colors text-balance">
+                <h1 className="text-[28px] sm:text-[36px] lg:text-[38px] font-bold leading-[1.08] tracking-tight text-[#151617] group-hover:text-[#663333] transition-colors text-balance">
                   {leadArticle.title}
                 </h1>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#45484c] max-w-3xl">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#45484c] max-w-4xl">
                   {leadArticle.deck}
                 </p>
               </button>
@@ -351,7 +351,7 @@ export function HomeFeed({
                       <button
                         type="button"
                         onClick={() => onSelectArticle(article)}
-                        className="w-full sm:w-[196px] shrink-0 rounded-md overflow-hidden cursor-pointer"
+                        className="w-full sm:w-[216px] lg:w-[244px] shrink-0 rounded-md overflow-hidden cursor-pointer"
                       >
                         <EditorialVisual
                           article={article}

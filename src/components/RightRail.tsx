@@ -1,20 +1,29 @@
 import { useState } from 'react';
-import type { Article, Game, StandingsGroup, TeamId } from '../types';
+import type { Article, Game, StandingsGroup, Team, TeamId, Venue } from '../types';
 import {
   filterUpcomingBowlGames,
   formatLeagueDisplayLabel,
   getStandingsHighlights,
   orderArticlesByDate,
 } from '../utils/sportsLogic';
+import { FavoriteTeamsCard, VenuesAndSocialCards } from './SidebarUtilityCards';
 
 interface RightRailProps {
   articles: Article[];
   standings: StandingsGroup[];
   upcomingGames: Game[];
   upcomingBowlGames: Game[];
+  teams: Team[];
+  venues: Venue[];
+  followedIds: TeamId[];
+  savedCount: number;
+  selectedTeamId: TeamId | null;
   onSelectArticle: (article: Article) => void;
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
+  onToggleFollow: (teamId: TeamId) => void;
+  onOpenMyTeams: () => void;
+  onSelectVenue: (venueName: string) => void;
   onOpenStandings: () => void;
   onOpenSchedule: () => void;
 }
@@ -24,9 +33,17 @@ export function RightRail({
   standings,
   upcomingGames,
   upcomingBowlGames,
+  teams,
+  venues,
+  followedIds,
+  savedCount,
+  selectedTeamId,
   onSelectArticle,
   onSelectGame,
   onSelectTeam,
+  onToggleFollow,
+  onOpenMyTeams,
+  onSelectVenue,
   onOpenStandings,
   onOpenSchedule,
 }: RightRailProps) {
@@ -39,7 +56,17 @@ export function RightRail({
   const visibleBowlWatch = showAllBowls ? upcomingBowlGames : upcomingBowlGames.slice(0, 6);
 
   return (
-    <aside className="space-y-4 w-full xl:w-[308px] shrink-0">
+    <aside className="space-y-4 w-full lg:w-[340px] xl:w-[372px] shrink-0">
+      <FavoriteTeamsCard
+        teams={teams}
+        followedIds={followedIds}
+        savedCount={savedCount}
+        selectedTeamId={selectedTeamId}
+        onSelectTeam={onSelectTeam}
+        onToggleFollow={onToggleFollow}
+        onOpenMyTeams={onOpenMyTeams}
+      />
+
       <div className="espn-card overflow-hidden">
         <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
           <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
@@ -240,6 +267,11 @@ export function RightRail({
           )}
         </div>
       </div>
+
+      <VenuesAndSocialCards
+        venues={venues}
+        onSelectVenue={onSelectVenue}
+      />
     </aside>
   );
 }
