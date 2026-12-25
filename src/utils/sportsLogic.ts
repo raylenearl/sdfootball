@@ -368,9 +368,17 @@ export function isCollegeBowlGame(game: Game): boolean {
   );
 }
 
-export function filterUpcomingBowlGames(games: Game[]): Game[] {
+export function filterUpcomingBowlGames(games: Game[], referenceTimeMs?: number): Game[] {
+  const cutoffMs = referenceTimeMs !== undefined ? referenceTimeMs - 4 * 60 * 60 * 1000 : null;
   return games
-    .filter((game) => game.status === 'upcoming' && isCollegeBowlGame(game))
+    .filter((game) => {
+      if (game.status !== 'upcoming' || !isCollegeBowlGame(game)) return false;
+      if (cutoffMs !== null) {
+        const kickoffMs = Date.parse(game.isoDate);
+        if (Number.isFinite(kickoffMs) && kickoffMs < cutoffMs) return false;
+      }
+      return true;
+    })
     .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
 }
 

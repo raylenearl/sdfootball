@@ -682,6 +682,22 @@ test('filterUpcomingBowlGames includes upcoming Holiday Bowl and excludes comple
     sanDiegoHostedBowls.map((g) => g.id),
     ['g-holiday-bowl-2026']
   );
+
+  // Combined Bowl Watch slate as of Dec 25, 2026 includes all upcoming Dec 26 – Jan 2 bowls
+  // chronologically and excludes completed/past Dec 21–24 bowls and non-bowl games.
+  const combinedBowls = filterUpcomingBowlGames(
+    [...SD_GAMES, ...NATIONAL_GAMES],
+    Date.parse('2026-12-25T11:30:00-08:00')
+  );
+  assert.equal(combinedBowls.length, 24);
+  assert.equal(combinedBowls[0].eventName, 'Pinstripe Bowl');
+  assert.equal(combinedBowls[combinedBowls.length - 1].eventName, 'Liberty Bowl');
+  assert.ok(combinedBowls.some((g) => g.id === 'g-holiday-bowl-2026'));
+  assert.ok(combinedBowls.some((g) => /Rose Bowl/i.test(g.eventName ?? '')));
+  assert.equal(
+    combinedBowls.some((g) => g.id === 'g-sdfnl-all-star-2026' || g.league === 'NFL'),
+    false
+  );
 });
 
 test('score cards and ticker footers avoid repeating league names like WNFC, IFL, NFL, or Prep', () => {

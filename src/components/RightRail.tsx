@@ -11,6 +11,7 @@ interface RightRailProps {
   articles: Article[];
   standings: StandingsGroup[];
   upcomingGames: Game[];
+  upcomingBowlGames: Game[];
   onSelectArticle: (article: Article) => void;
   onSelectGame: (game: Game) => void;
   onSelectTeam: (teamId: TeamId) => void;
@@ -22,6 +23,7 @@ export function RightRail({
   articles,
   standings,
   upcomingGames,
+  upcomingBowlGames,
   onSelectArticle,
   onSelectGame,
   onSelectTeam,
@@ -29,11 +31,12 @@ export function RightRail({
   onOpenSchedule,
 }: RightRailProps) {
   const [miniTab, setMiniTab] = useState<'pro' | 'college' | 'juco'>('pro');
+  const [showAllBowls, setShowAllBowls] = useState(false);
 
   const topHeadlines = orderArticlesByDate(articles).slice(0, 7);
   const visibleStandings = standings.filter((s) => s.miniGroup === miniTab).slice(0, 3);
   const bowlGames = filterUpcomingBowlGames(upcomingGames).filter((g) => g.isSanDiegoEvent);
-  const nextGames = upcomingGames.filter((g) => !g.isSanDiegoEvent).slice(0, 4);
+  const visibleBowlWatch = showAllBowls ? upcomingBowlGames : upcomingBowlGames.slice(0, 6);
 
   return (
     <aside className="space-y-4 w-full xl:w-[308px] shrink-0">
@@ -181,7 +184,7 @@ export function RightRail({
       <div className="espn-card overflow-hidden">
         <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
           <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
-            SDSU Bowl Watch
+            Bowl Watch
           </h2>
           <button
             type="button"
@@ -192,30 +195,52 @@ export function RightRail({
           </button>
         </div>
 
-        <ul className="divide-y divide-[#e9eaec]">
-          {nextGames.map((game) => (
-            <li key={game.id}>
-              <button
-                type="button"
-                onClick={() => onSelectGame(game)}
-                className="w-full px-4 py-3 text-left hover:bg-[#f7f8f9] transition-colors cursor-pointer"
-              >
-                <div className="flex items-center justify-between text-[11px] text-[#595c60]">
-                  <span className="font-semibold text-[#151617]">
-                    {game.dateLabel} · {game.timeLabel}
-                  </span>
-                  <span>{game.league}</span>
-                </div>
-                <div className="mt-1 text-[13px] font-semibold text-[#151617]">
-                  {game.away.name} at {game.home.name}
-                </div>
-                <div className="mt-0.5 text-[11px] text-[#767a80]">
-                  {game.venueName} · {game.network}
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {visibleBowlWatch.length === 0 ? (
+          <div className="px-4 py-4 text-xs text-[#767a80]">
+            No upcoming bowl games scheduled.
+          </div>
+        ) : (
+          <>
+            <ul className="divide-y divide-[#e9eaec]">
+              {visibleBowlWatch.map((game) => (
+                <li key={game.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectGame(game)}
+                    className="w-full px-4 py-3 text-left hover:bg-[#f7f8f9] transition-colors cursor-pointer group"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold text-[#663333] truncate">
+                        {game.eventName ?? game.statusText}
+                      </span>
+                      <span className="text-[#595c60] shrink-0">{game.network}</span>
+                    </div>
+                    <div className="mt-1 text-[13px] font-semibold text-[#151617] group-hover:text-[#663333] transition-colors">
+                      {game.away.name} vs. {game.home.name}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[#767a80] tabular-nums truncate">
+                      {game.dateLabel} · {game.timeLabel}
+                    </div>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {upcomingBowlGames.length > 6 && (
+              <div className="border-t border-[#e9eaec] bg-[#fafafa]">
+                <button
+                  type="button"
+                  aria-expanded={showAllBowls}
+                  onClick={() => setShowAllBowls((prev) => !prev)}
+                  className="w-full px-4 py-2.5 text-center text-xs font-semibold text-[#663333] hover:bg-[#f2f3f5] transition-colors cursor-pointer"
+                >
+                  {showAllBowls
+                    ? 'Show fewer bowl games'
+                    : `Show all ${upcomingBowlGames.length} bowl games`}
+                </button>
+              </div>
+            )}
+          </>
+        )}
       </div>
     </aside>
   );

@@ -51,6 +51,7 @@ import {
 } from './utils/routes';
 import {
   filterArticles,
+  filterUpcomingBowlGames,
   getRelatedArticles,
   isSanDiegoGame,
   matchesScoreSection,
@@ -353,6 +354,11 @@ export default function App() {
     [sanDiegoGames]
   );
 
+  const upcomingBowlWatchGames = useMemo(
+    () => filterUpcomingBowlGames(allGames, Date.now()),
+    [allGames]
+  );
+
   const selectedTeam = selectedTeamId
     ? SD_TEAMS.find((t) => t.id === selectedTeamId) ?? null
     : null;
@@ -585,6 +591,7 @@ export default function App() {
               articles={SD_ARTICLES}
               standings={SD_STANDINGS}
               upcomingGames={upcomingGames}
+              upcomingBowlGames={upcomingBowlWatchGames}
               onSelectArticle={handleSelectArticle}
               onSelectGame={handleSelectGame}
               onSelectTeam={handleSelectTeam}
