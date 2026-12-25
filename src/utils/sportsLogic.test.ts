@@ -118,7 +118,7 @@ test('favicon files exist in valid ICO and PNG formats rather than raw JPEG byte
 
 test('every single San Diego football team has its complete 2026 results matching its official W-L record', () => {
   const expectedFinalCounts: Record<string, { wins: number; losses: number; upcoming: number }> = {
-    'sdsu-fb': { wins: 6, losses: 7, upcoming: 1 },
+    'sdsu-fb': { wins: 6, losses: 8, upcoming: 0 },
     'usd-fb': { wins: 6, losses: 5, upcoming: 0 },
     'strike-force': { wins: 14, losses: 4, upcoming: 0 },
     'rebellion': { wins: 7, losses: 2, upcoming: 0 },
@@ -462,8 +462,8 @@ test('grouping games by status partitions all 101 football games without drops',
   const grouped = groupGamesByStatus(SD_GAMES);
   const total = grouped.live.length + grouped.final.length + grouped.upcoming.length;
   assert.equal(total, SD_GAMES.length);
-  assert.equal(grouped.upcoming.length, 3);
-  assert.equal(grouped.final.length, 98);
+  assert.equal(grouped.upcoming.length, 2);
+  assert.equal(grouped.final.length, 99);
 });
 
 test('search matches updated 2026 players, December sdfootball.net stories, coaches, and venues', () => {
@@ -666,11 +666,11 @@ test('orderScoreTickerGames arranges games chronologically so past games scroll 
   assert.equal(noLiveTimeline.games[noLiveTimeline.anchorIndex].id, 'final-just-ended');
 });
 
-test('filterUpcomingBowlGames includes upcoming Hawaii and Holiday Bowls and excludes completed Poinsettia Bowl and high school all-star games', () => {
+test('filterUpcomingBowlGames includes upcoming Holiday Bowl and excludes completed Hawaii and Poinsettia Bowls and high school all-star games', () => {
   const bowls = filterUpcomingBowlGames(SD_GAMES);
   assert.deepEqual(
     bowls.map((g) => g.id),
-    ['g-sdsu-fb-bowl', 'g-holiday-bowl-2026']
+    ['g-holiday-bowl-2026']
   );
   assert.equal(
     bowls.some((g) => g.id === 'g-sdfnl-all-star-2026'),
@@ -847,8 +847,9 @@ test('scoreboard status filters expose FINAL and UPCOMING and order each list ac
 test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, month-only labels, and season recaps', () => {
   const ordered = orderArticlesByDate(SD_ARTICLES);
   assert.deepEqual(
-    ordered.slice(0, 9).map((a) => a.id),
+    ordered.slice(0, 10).map((a) => a.id),
     [
+      'a-sdsu-hawaii-bowl-recap-2026',
       'a-poinsettia-bowl-recap-2026',
       'a-sdfn-top26-ol-2026',
       'a-nfl-week15-recap-2026',
@@ -877,7 +878,61 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-poinsettia-bowl-recap-2026', 'Source SD_ARTICLES order must not be mutated');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-sdsu-hawaii-bowl-recap-2026', 'Source SD_ARTICLES order must not be mutated');
+});
+
+test('2026 Sheraton Hawaii Bowl final game record and postgame recap highlight verified stats and local San Diego high school standouts', () => {
+  const bowl = SD_GAMES.find((g) => g.id === 'g-sdsu-fb-bowl');
+  assert.ok(bowl, 'Expected g-sdsu-fb-bowl in SD_GAMES');
+  assert.equal(bowl.status, 'final');
+  assert.equal(bowl.espnEventId, '401874416');
+  assert.equal(bowl.away.code, 'SDSU');
+  assert.equal(bowl.away.score, 25);
+  assert.equal(bowl.away.record, '6-8');
+  assert.deepEqual(bowl.away.lineScores, [7, 18, 0, 0]);
+  assert.equal(bowl.home.code, 'UNLV');
+  assert.equal(bowl.home.score, 47);
+  assert.equal(bowl.home.record, '9-4');
+  assert.deepEqual(bowl.home.lineScores, [14, 12, 14, 7]);
+  assert.equal(bowl.scoringPlays.length, 11);
+
+  const recap = SD_ARTICLES.find((a) => a.id === 'a-sdsu-hawaii-bowl-recap-2026');
+  assert.ok(recap, 'Expected a-sdsu-hawaii-bowl-recap-2026 in SD_ARTICLES');
+  assert.equal(recap.isLead, true);
+  assert.equal(recap.teamId, 'sdsu-fb');
+  assert.equal(recap.visualKey, 'sdsu-hawaii-bowl-recap');
+  assert.equal(recap.schedule?.items.length, 11);
+
+  const fullText = [
+    recap.title,
+    recap.deck,
+    ...recap.body,
+    ...(recap.sections?.flatMap((s) => [s.heading ?? '', ...s.paragraphs]) ?? []),
+  ].join(' ');
+  for (const phrase of [
+    'Lucky Sutton',
+    'Cathedral Catholic',
+    '148',
+    'Carson Diehl',
+    'La Jolla',
+    '53',
+    'Nathan Acevedo',
+    'Lincoln',
+    '33-yard',
+    'Jackson Arnold',
+  ]) {
+    assert.ok(fullText.includes(phrase), `Expected Hawaii Bowl recap to mention "${phrase}"`);
+  }
+  assert.match(fullText, /47[–-]25/, 'Expected Hawaii Bowl recap to mention the 47-25 final score');
+
+  const route = parseAppRoute('/articles/unlv-rolls-past-sdsu-47-25-2026-sheraton-hawaii-bowl', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-sdsu-hawaii-bowl-recap-2026');
 });
 
 

@@ -28,6 +28,7 @@ const SLUG_TO_TEAM_ID: Record<string, TeamId> = Object.entries(TEAM_SLUGS).reduc
 );
 
 export const ARTICLE_SLUGS: Record<string, string> = {
+  'a-sdsu-hawaii-bowl-recap-2026': 'unlv-rolls-past-sdsu-47-25-2026-sheraton-hawaii-bowl',
   'a-poinsettia-bowl-recap-2026': 'stanford-tops-oregon-state-50-35-2026-sdccu-poinsettia-bowl',
   'a-sd-bowl-week': 'poinsettia-bowl-holiday-bowl-snapdragon-stadium',
   'a-nfl-week15-recap-2026': 'nfl-week-15-scores-stats-stories-players-of-the-week',

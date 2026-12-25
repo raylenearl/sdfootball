@@ -29,6 +29,10 @@ const VISUAL_BADGE_CODES: Record<string, { code: string; name: string }[]> = {
     { code: 'STAN', name: 'Stanford Cardinal' },
     { code: 'ORST', name: 'Oregon State Beavers' },
   ],
+  'sdsu-hawaii-bowl-recap': [
+    { code: 'SDSU', name: 'San Diego State Aztecs' },
+    { code: 'UNLV', name: 'UNLV Rebels' },
+  ],
 };
 
 const GRAPHIC_META: Record<
@@ -154,6 +158,14 @@ const GRAPHIC_META: Record<
     statLabel: 'Record 85 Combined Pts · Ford 3 TD (Off. MVP) · Kenney 5/5 FG · Galvan (Def. MVP)',
     venue: 'Snapdragon Stadium · Att. 23,202',
   },
+  'sdsu-hawaii-bowl-recap': {
+    bg: 'linear-gradient(135deg, #16090c 0%, #8B1225 52%, #2b1014 100%)',
+    accent: '#f5c542',
+    label: '2026 SHERATON HAWAIʻI BOWL · FINAL',
+    bigStat: 'UNLV 47, SDSU 25',
+    statLabel: 'Sutton 148 Yds, TD · Diehl 53 Rec Yds · Acevedo 33-Yd TD · UNLV Closes 33–0',
+    venue: 'Ching Complex · Honolulu',
+  },
 };
 
 export function EditorialVisual({
@@ -236,19 +248,7 @@ export function EditorialVisual({
           )}
         </div>
 
-        {teamLogoSrc ? (
-          <span
-            className={`shrink-0 rounded-lg bg-white/95 ring-1 ring-black/15 shadow-md flex items-center justify-center overflow-hidden ${
-              compact ? 'w-9 h-9 p-1' : 'w-11 h-11 @md:w-16 @md:h-16 p-1.5'
-            }`}
-          >
-            <img
-              src={teamLogoSrc}
-              alt={`${team?.shortName ?? 'Team'} logo`}
-              className="w-full h-full object-contain"
-            />
-          </span>
-        ) : featureBadges ? (
+        {featureBadges ? (
           <div className={`shrink-0 flex items-center ${compact ? 'gap-1' : 'gap-1 @md:gap-2'}`}>
             {featureBadges.map((badge) => {
               const src = TEAM_CODE_LOGO_PATHS[badge.code];
@@ -273,6 +273,18 @@ export function EditorialVisual({
               );
             })}
           </div>
+        ) : teamLogoSrc ? (
+          <span
+            className={`shrink-0 rounded-lg bg-white/95 ring-1 ring-black/15 shadow-md flex items-center justify-center overflow-hidden ${
+              compact ? 'w-9 h-9 p-1' : 'w-11 h-11 @md:w-16 @md:h-16 p-1.5'
+            }`}
+          >
+            <img
+              src={teamLogoSrc}
+              alt={`${team?.shortName ?? 'Team'} logo`}
+              className="w-full h-full object-contain"
+            />
+          </span>
         ) : null}
       </div>
     </div>

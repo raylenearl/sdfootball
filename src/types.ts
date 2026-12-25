@@ -180,7 +180,8 @@ export type ArticleVisualKey =
   | 'sdfn-rebellion-2027'
   | 'nfl-week15-recap'
   | 'sdsu-2027-noncon'
-  | 'poinsettia-bowl-recap';
+  | 'poinsettia-bowl-recap'
+  | 'sdsu-hawaii-bowl-recap';
 
 export interface Article {
   id: string;

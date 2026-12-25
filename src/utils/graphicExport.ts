@@ -32,6 +32,10 @@ const ARTICLE_GRAPHIC_BADGE_CODES: Record<string, { code: string; label: string 
     { code: 'STAN', label: 'Stanford Cardinal' },
     { code: 'ORST', label: 'Oregon State Beavers' },
   ],
+  'sdsu-hawaii-bowl-recap': [
+    { code: 'SDSU', label: 'San Diego State Aztecs' },
+    { code: 'UNLV', label: 'UNLV Rebels' },
+  ],
 };
 
 const ARTICLE_GRAPHIC_TEAM_GROUPS: Record<string, { teamId: keyof typeof TEAM_LOGO_PATHS; code: string; label: string }[]> = {
