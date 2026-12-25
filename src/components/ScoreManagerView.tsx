@@ -5,6 +5,7 @@ import {
   Lock,
   LogIn,
   LogOut,
+  Mail,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -32,6 +33,7 @@ import {
   saveScoreOverride,
 } from '../services/scoreStore';
 import { TeamLogo } from './TeamLogo';
+import { AdminSubscribersPanel } from './AdminSubscribersPanel';
 
 interface ScoreManagerViewProps {
   games: Game[];
@@ -475,6 +477,7 @@ export function ScoreManagerView({
   liveSyncSummary,
   onRefreshLive,
 }: ScoreManagerViewProps) {
+  const [adminSection, setAdminSection] = useState<'scores' | 'subscribers'>('scores');
   const [section, setSection] = useState<ScoreSectionFilter>('ALL');
   const [statusFilter, setStatusFilter] = useState<
     'all' | GameStatus | 'edited' | 'custom'
@@ -649,7 +652,7 @@ export function ScoreManagerView({
               Admin
             </h1>
             <p className="text-sm text-[#595c60]">
-              Sign in with the authorized administrator account to update scores and manage games.
+              Sign in with the authorized administrator account to update scores, manage games, and view email subscribers.
             </p>
           </div>
 
@@ -681,7 +684,7 @@ export function ScoreManagerView({
               Admin
             </h1>
             <p className="text-sm text-[#595c60] mt-1">
-              Auto-sync live NFL &amp; NCAA (FBS/FCS) scores, edit any score, and add new games for all visitors.
+              Auto-sync live NFL &amp; NCAA (FBS/FCS) scores, edit any score, add games, and manage newsletter subscribers.
             </p>
           </div>
 
@@ -704,6 +707,42 @@ export function ScoreManagerView({
           </div>
         </div>
 
+        <div
+          role="tablist"
+          aria-label="Admin sections"
+          className="pt-3 border-t border-[#e9eaec] flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={adminSection === 'scores'}
+            onClick={() => setAdminSection('scores')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              adminSection === 'scores'
+                ? 'bg-[#663333] text-white'
+                : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
+            }`}
+          >
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            Scores &amp; Live Sync
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={adminSection === 'subscribers'}
+            onClick={() => setAdminSection('subscribers')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              adminSection === 'subscribers'
+                ? 'bg-[#663333] text-white'
+                : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
+            }`}
+          >
+            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+            Email Subscribers
+          </button>
+        </div>
+
+        {adminSection === 'scores' && (
         <div className="pt-3 border-t border-[#e9eaec] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5 text-xs text-[#45484c]">
             <div className="font-semibold text-[#151617]">
@@ -758,8 +797,13 @@ export function ScoreManagerView({
             </button>
           </div>
         </div>
+        )}
       </div>
 
+      {adminSection === 'subscribers' ? (
+        <AdminSubscribersPanel isAdmin={isAdmin} authReady={authReady} />
+      ) : (
+      <>
       {/* Filters & Add Game button */}
       <div className="espn-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1062,6 +1106,8 @@ export function ScoreManagerView({
             Show more games ({filtered.length - visibleLimit} remaining)
           </button>
         </div>
+      )}
+      </>
       )}
     </div>
   );

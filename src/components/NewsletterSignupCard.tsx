@@ -41,8 +41,13 @@ export function NewsletterSignupCard({ variant, source }: NewsletterSignupCardPr
       setConfirmedEmail(res.email);
       setAlreadySubscribed(res.alreadySubscribed);
       setEmail('');
-    } catch {
-      setErrorMsg('Unable to complete signup right now. Please try again.');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (/quota exceeded/i.test(msg)) {
+        setErrorMsg('Daily signup limit reached. Please try again tomorrow.');
+      } else {
+        setErrorMsg('Unable to complete signup right now. Please try again.');
+      }
     } finally {
       setSubmitting(false);
     }
@@ -68,13 +73,24 @@ export function NewsletterSignupCard({ variant, source }: NewsletterSignupCardPr
           </div>
 
           {confirmedEmail ? (
-            <div className="flex items-center gap-2 text-xs text-white bg-emerald-700/80 border border-emerald-500/40 rounded-md px-3.5 py-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-white bg-emerald-700/80 border border-emerald-500/40 rounded-md px-3.5 py-2 shrink-0">
               <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>
                 {alreadySubscribed
                   ? `${confirmedEmail} is already subscribed to San Diego Football Updates.`
                   : `Subscribed ${confirmedEmail} to San Diego Football Updates.`}
               </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmedEmail(null);
+                  setAlreadySubscribed(false);
+                  setErrorMsg(null);
+                }}
+                className="underline text-emerald-100 hover:text-white font-semibold cursor-pointer"
+              >
+                Add another
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto shrink-0">
@@ -154,14 +170,27 @@ export function NewsletterSignupCard({ variant, source }: NewsletterSignupCardPr
         </p>
 
         {confirmedEmail ? (
-          <div className="rounded-md bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-xs text-emerald-900 flex items-start gap-2">
-            <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="min-w-0">
-              <div className="font-semibold">
-                {alreadySubscribed ? 'Already subscribed' : 'You’re on the list'}
+          <div className="rounded-md bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-xs text-emerald-900 space-y-2">
+            <div className="flex items-start gap-2">
+              <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="font-semibold">
+                  {alreadySubscribed ? 'Already subscribed' : 'You’re on the list'}
+                </div>
+                <div className="text-emerald-800 break-all mt-0.5">{confirmedEmail}</div>
               </div>
-              <div className="text-emerald-800 break-all mt-0.5">{confirmedEmail}</div>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmedEmail(null);
+                setAlreadySubscribed(false);
+                setErrorMsg(null);
+              }}
+              className="text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 underline cursor-pointer"
+            >
+              Subscribe another email
+            </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-2.5">

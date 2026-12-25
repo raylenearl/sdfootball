@@ -22,6 +22,8 @@ import {
   NEWSLETTER_CADENCE_OPTIONS,
   NEWSLETTER_EMAIL_MAX_LENGTH,
   createSubscriberDocId,
+  dedupeSubscribersByEmail,
+  formatSubscribersCsv,
   isValidSubscriberDocId,
   validateNewsletterEmail,
 } from './newsletterValidation';
@@ -249,6 +251,43 @@ test('Newsletter email validation and Firestore subscriber doc ID match blueprin
 
   const rulesSource = fs.readFileSync(path.join(process.cwd(), 'firestore.rules'), 'utf8');
   assert.ok(rulesSource.includes('match /newsletterSubscribers/{subscriberId}'));
+  assert.ok(
+    rulesSource.includes('allow list: if isSignedIn() && request.query.limit <= 250 && isAdmin();')
+  );
   assert.ok(rulesSource.includes('allow update: if false;'));
   assert.ok(rulesSource.includes('isValidNewsletterSubscriber(incoming(), subscriberId)'));
+});
+
+test('Newsletter subscriber deduplication and CSV export neutralize formulas and preserve order', () => {
+  const rows = [
+    {
+      email: 'Fan@Example.com',
+      cadence: 'both' as const,
+      source: 'right_rail' as const,
+      createdAtIso: '2026-12-25T19:00:00.000Z',
+    },
+    {
+      email: 'fan@example.com',
+      cadence: 'weekly' as const,
+      source: 'footer' as const,
+      createdAtIso: '2026-12-24T19:00:00.000Z',
+    },
+    {
+      email: '=SUM(A1:A2)@evil.test',
+      cadence: 'gameday' as const,
+      source: 'footer' as const,
+      createdAtIso: null,
+    },
+  ];
+
+  const deduped = dedupeSubscribersByEmail(rows);
+  assert.equal(deduped.length, 2);
+  assert.equal(deduped[0].cadence, 'both');
+  assert.equal(deduped[1].email, '=SUM(A1:A2)@evil.test');
+
+  const csv = formatSubscribersCsv(deduped);
+  const lines = csv.split('\n');
+  assert.equal(lines[0], 'email,cadence,source,subscribed_at');
+  assert.equal(lines[1], 'fan@example.com,both,right_rail,2026-12-25T19:00:00.000Z');
+  assert.equal(lines[2], "'=sum(a1:a2)@evil.test,gameday,footer,");
 });

@@ -220,7 +220,7 @@ service cloud.firestore {
     // 6. Newsletter subscribers (public write-once create, PII isolated to admin-only read/delete)
     match /newsletterSubscribers/{subscriberId} {
       allow get: if isSignedIn() && isValidId(subscriberId) && isAdmin();
-      allow list: if isSignedIn() && request.query.limit <= 250 && isAdmin() && existing().subscriberId is string;
+      allow list: if isSignedIn() && request.query.limit <= 250 && isAdmin();
 
       allow create: if isValidId(subscriberId) &&
         isValidNewsletterSubscriber(incoming(), subscriberId);
