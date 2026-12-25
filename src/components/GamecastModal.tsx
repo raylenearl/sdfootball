@@ -82,12 +82,12 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-xl border border-[#dcdee0] w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl"
+        className="bg-white rounded-xl border border-[#dcdee0] w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
-          <div className="order-1 text-xs font-semibold flex items-center gap-2 min-w-0 flex-1">
-            <span className={`truncate ${isLive ? 'text-[#ff453a]' : 'text-white/90'}`}>
+        <div className="sticky top-0 z-10 bg-[#2b2c2d] text-white px-4 sm:px-6 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
+          <div className="order-1 text-xs sm:text-[13px] font-semibold flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0 flex-1">
+            <span className={isLive ? 'text-[#ff453a]' : 'text-white/95'}>
               {formatGameCardHeader(game)}
             </span>
             <span className="text-white/50 shrink-0">·</span>
@@ -133,12 +133,12 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                     onSelectTeam(game.away.teamId!);
                     onClose();
                   }}
-                  className="mt-2 font-bold text-sm text-[#151617] hover:text-[#663333] cursor-pointer"
+                  className="mt-2 font-bold text-sm sm:text-base text-[#151617] hover:text-[#663333] cursor-pointer"
                 >
                   {game.away.name}
                 </button>
               ) : (
-                <div className="mt-2 font-bold text-sm text-[#151617]">{game.away.name}</div>
+                <div className="mt-2 font-bold text-sm sm:text-base text-[#151617]">{game.away.name}</div>
               )}
               <div className="text-xs text-[#767a80] tabular-nums">{game.away.record}</div>
             </div>
@@ -175,12 +175,12 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                     onSelectTeam(game.home.teamId!);
                     onClose();
                   }}
-                  className="mt-2 font-bold text-sm text-[#151617] hover:text-[#663333] cursor-pointer"
+                  className="mt-2 font-bold text-sm sm:text-base text-[#151617] hover:text-[#663333] cursor-pointer"
                 >
                   {game.home.name}
                 </button>
               ) : (
-                <div className="mt-2 font-bold text-sm text-[#151617]">{game.home.name}</div>
+                <div className="mt-2 font-bold text-sm sm:text-base text-[#151617]">{game.home.name}</div>
               )}
               <div className="text-xs text-[#767a80] tabular-nums">{game.home.record}</div>
             </div>
@@ -363,7 +363,7 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                     <div className="text-[10.5px] font-semibold text-[#767a80]">
                       {leader.category} · {leader.teamCode}
                     </div>
-                    <div className="text-xs font-bold text-[#151617] mt-0.5 truncate">
+                    <div className="text-xs font-bold text-[#151617] mt-0.5">
                       {leader.name}
                     </div>
                     <div className="font-mono-num text-[11px] text-[#45484c] mt-0.5">
