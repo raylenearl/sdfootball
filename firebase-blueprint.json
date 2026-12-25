@@ -292,44 +292,6 @@
         }
       },
       "required": ["uid", "role"]
-    },
-    "NewsletterSubscriber": {
-      "title": "NewsletterSubscriber",
-      "description": "Reader signup record for San Diego Football Updates weekly recaps and game-day alerts.",
-      "type": "object",
-      "properties": {
-        "subscriberId": {
-          "type": "string",
-          "maxLength": 128,
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_\\-]+$",
-          "description": "Unique identifier for the newsletter subscription document."
-        },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "maxLength": 160,
-          "minLength": 5,
-          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
-          "description": "Subscriber email address."
-        },
-        "cadence": {
-          "type": "string",
-          "enum": ["weekly", "gameday", "both"],
-          "description": "Preferred update cadence."
-        },
-        "source": {
-          "type": "string",
-          "enum": ["right_rail", "footer"],
-          "description": "UI placement where the visitor submitted the signup."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp when the subscription was created."
-        }
-      },
-      "required": ["subscriberId", "email", "cadence", "source", "createdAt"]
     }
   },
   "firestore": {
@@ -344,10 +306,6 @@
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Server-managed admin allowlist (no client writes allowed; owner/admin read only)."
-    },
-    "/newsletterSubscribers/{subscriberId}": {
-      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
-      "description": "Write-once public newsletter signup (no public reads/updates/deletes; admin-only read and delete)."
     }
   }
 }

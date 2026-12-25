@@ -6,7 +6,6 @@ import {
   getStandingsHighlights,
   orderArticlesByDate,
 } from '../utils/sportsLogic';
-import { NewsletterSignupCard } from './NewsletterSignupCard';
 
 interface RightRailProps {
   articles: Article[];
@@ -67,8 +66,6 @@ export function RightRail({
           ))}
         </ul>
       </div>
-
-      <NewsletterSignupCard variant="rail" source="right_rail" />
 
       {bowlGames.length > 0 && (
         <div className="espn-card overflow-hidden">
