@@ -3,6 +3,7 @@ import type { Article, Game, StandingsGroup, TeamId } from '../types';
 import {
   filterUpcomingBowlGames,
   formatLeagueDisplayLabel,
+  getStandingsHighlights,
   orderArticlesByDate,
 } from '../utils/sportsLogic';
 import { NewsletterSignupCard } from './NewsletterSignupCard';
@@ -34,7 +35,7 @@ export function RightRail({
   const [showAllBowls, setShowAllBowls] = useState(false);
 
   const topHeadlines = orderArticlesByDate(articles).slice(0, 7);
-  const visibleStandings = standings.filter((s) => s.miniGroup === miniTab).slice(0, 3);
+  const visibleStandings = standings.filter((s) => s.miniGroup === miniTab);
   const bowlGames = filterUpcomingBowlGames(upcomingGames).filter((g) => g.isSanDiegoEvent);
   const visibleBowlWatch = showAllBowls ? upcomingBowlGames : upcomingBowlGames.slice(0, 6);
 
@@ -107,84 +108,7 @@ export function RightRail({
       <div className="espn-card overflow-hidden">
         <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
           <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
-            San Diego Standings
-          </h2>
-          <button
-            type="button"
-            onClick={onOpenStandings}
-            className="text-[11px] font-semibold text-[#663333] hover:underline cursor-pointer whitespace-nowrap"
-          >
-            Full Tables
-          </button>
-        </div>
-
-        <div className="flex border-b border-[#e9eaec] bg-[#fafafa]" role="tablist" aria-label="Standings snapshot category">
-          {([
-            { id: 'pro', label: 'Pro' },
-            { id: 'college', label: 'College' },
-            { id: 'juco', label: 'JuCo' },
-          ] as const).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={miniTab === tab.id}
-              onClick={() => setMiniTab(tab.id)}
-              className={`flex-1 py-2 text-xs font-semibold transition-colors cursor-pointer border-b-2 ${
-                miniTab === tab.id
-                  ? 'border-[#663333] text-[#151617] bg-white'
-                  : 'border-transparent text-[#595c60] hover:text-[#151617]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="divide-y divide-[#e9eaec]">
-          {visibleStandings.map((group) => {
-            const sdRow = group.rows.find((r) => r.isSanDiego);
-            if (!sdRow) return null;
-            const summary = (() => {
-              const m = sdRow.metrics;
-              if (m.pts !== undefined && m.rec !== undefined) return `${m.rec} (${m.pts} pts)`;
-              if (m.d !== undefined && m.pts !== undefined) return `${m.w}-${m.l}-${m.d} (${m.pts} pts)`;
-              if (m.pct !== undefined) return `${m.w}-${m.l} (${m.pct})`;
-              if (m.conf !== undefined && m.ovr !== undefined) return `${m.ovr} (${m.conf})`;
-              return `${m.w}-${m.l}`;
-            })();
-            return (
-              <div key={group.id} className="px-4 py-3">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[11px] font-semibold text-[#595c60] truncate">
-                    {group.title}
-                  </span>
-                  <span className="text-[11px] font-mono-num text-[#767a80] shrink-0">
-                    #{sdRow.rank}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => sdRow.teamId && onSelectTeam(sdRow.teamId)}
-                  className="w-full flex items-center justify-between text-left hover:text-[#663333] transition-colors cursor-pointer"
-                >
-                  <span className="text-[13px] font-bold text-[#151617] hover:text-[#663333] truncate">
-                    {sdRow.teamName}
-                  </span>
-                  <span className="font-mono-num text-[11.5px] font-semibold text-[#151617] shrink-0 ml-2">
-                    {summary}
-                  </span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="espn-card overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
-          <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
-            Bowl Watch
+            National Bowl Watch
           </h2>
           <button
             type="button"
@@ -241,6 +165,99 @@ export function RightRail({
             )}
           </>
         )}
+      </div>
+
+      <div className="espn-card overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#e9eaec] flex items-center justify-between">
+          <h2 className="text-[14px] font-bold tracking-tight text-[#151617] font-body">
+            San Diego Standings
+          </h2>
+          <button
+            type="button"
+            onClick={onOpenStandings}
+            className="text-[11px] font-semibold text-[#663333] hover:underline cursor-pointer whitespace-nowrap"
+          >
+            Full Tables
+          </button>
+        </div>
+
+        <div className="flex border-b border-[#e9eaec] bg-[#fafafa]" role="tablist" aria-label="Standings snapshot category">
+          {([
+            { id: 'pro', label: 'Pro' },
+            { id: 'college', label: 'College' },
+            { id: 'juco', label: 'JuCo' },
+          ] as const).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={miniTab === tab.id}
+              onClick={() => setMiniTab(tab.id)}
+              className={`flex-1 py-2 text-xs font-semibold transition-colors cursor-pointer border-b-2 ${
+                miniTab === tab.id
+                  ? 'border-[#663333] text-[#151617] bg-white'
+                  : 'border-transparent text-[#595c60] hover:text-[#151617]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="divide-y divide-[#e9eaec]">
+          {visibleStandings.map((group) => {
+            const sdRows = getStandingsHighlights(group);
+            if (sdRows.length === 0) return null;
+            return (
+              <div key={group.id} className="px-4 py-3">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[11px] font-semibold text-[#595c60] truncate">
+                    {group.title}
+                  </span>
+                  {sdRows.length === 1 && (
+                    <span className="text-[11px] font-mono-num text-[#767a80] shrink-0">
+                      #{sdRows[0].rank}
+                    </span>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  {sdRows.map((sdRow) => {
+                    const summary = (() => {
+                      const m = sdRow.metrics;
+                      if (m.pts !== undefined && m.rec !== undefined) return `${m.rec} (${m.pts} pts)`;
+                      if (m.d !== undefined && m.pts !== undefined) return `${m.w}-${m.l}-${m.d} (${m.pts} pts)`;
+                      if (m.pct !== undefined) return `${m.w}-${m.l} (${m.pct})`;
+                      if (m.conf !== undefined && m.ovr !== undefined) return `${m.ovr} (${m.conf})`;
+                      return `${m.w}-${m.l}`;
+                    })();
+                    return (
+                      <button
+                        key={`${group.id}-${sdRow.code}`}
+                        type="button"
+                        onClick={() => sdRow.teamId && onSelectTeam(sdRow.teamId)}
+                        className="w-full flex items-center justify-between gap-2 text-left hover:text-[#663333] transition-colors cursor-pointer group"
+                      >
+                        <span className="flex items-center gap-1.5 min-w-0">
+                          {sdRows.length > 1 && (
+                            <span className="text-[11px] font-mono-num text-[#767a80] w-5 shrink-0">
+                              #{sdRow.rank}
+                            </span>
+                          )}
+                          <span className="text-[13px] font-bold text-[#151617] group-hover:text-[#663333] truncate">
+                            {sdRow.teamName}
+                          </span>
+                        </span>
+                        <span className="font-mono-num text-[11.5px] font-semibold text-[#151617] shrink-0">
+                          {summary}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </aside>
   );

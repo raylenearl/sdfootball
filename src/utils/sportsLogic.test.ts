@@ -36,6 +36,7 @@ import {
   getSanDiegoOutcome,
   getScoreTickerTimeline,
   getStandingsHighlight,
+  getStandingsHighlights,
   groupGamesByStatus,
   isSanDiegoGame,
   matchesScoreSection,
@@ -319,6 +320,16 @@ test('every standings table highlights at least one San Diego football team acro
     assert.ok(highlight, `Expected a San Diego highlight in ${group.id}`);
     assert.equal(highlight?.isSanDiego, true);
   }
+
+  const jucoSanDiegoTeamIds = byGroup.juco.flatMap((group) =>
+    getStandingsHighlights(group).map((row) => row.teamId)
+  );
+  assert.deepEqual(jucoSanDiegoTeamIds, [
+    'swc-fb',
+    'mesa-fb',
+    'palomar-fb',
+    'grossmont-fb',
+  ]);
 });
 
 test('category and league filters narrow football teams, articles, and games correctly', () => {

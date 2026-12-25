@@ -259,6 +259,10 @@ export function getStandingsHighlight(group: StandingsGroup) {
   return group.rows.find((row) => row.isSanDiego) ?? null;
 }
 
+export function getStandingsHighlights(group: StandingsGroup) {
+  return group.rows.filter((row) => row.isSanDiego);
+}
+
 export function getGameTimestampMs(isoDate: string): number {
   const trimmed = isoDate.trim();
   const hasTimezone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed);
