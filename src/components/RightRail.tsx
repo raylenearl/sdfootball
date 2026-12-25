@@ -205,58 +205,42 @@ export function RightRail({
         </div>
 
         <div className="divide-y divide-[#e9eaec]">
-          {visibleStandings.map((group) => {
-            const sdRows = getStandingsHighlights(group);
-            if (sdRows.length === 0) return null;
-            return (
-              <div key={group.id} className="px-4 py-3">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[11px] font-semibold text-[#595c60] truncate">
-                    {group.title}
-                  </span>
-                  {sdRows.length === 1 && (
-                    <span className="text-[11px] font-mono-num text-[#767a80] shrink-0">
-                      #{sdRows[0].rank}
+          {visibleStandings.flatMap((group) =>
+            getStandingsHighlights(group).map((sdRow) => {
+              const summary = (() => {
+                const m = sdRow.metrics;
+                if (m.pts !== undefined && m.rec !== undefined) return `${m.rec} (${m.pts} pts)`;
+                if (m.d !== undefined && m.pts !== undefined) return `${m.w}-${m.l}-${m.d} (${m.pts} pts)`;
+                if (m.pct !== undefined) return `${m.w}-${m.l} (${m.pct})`;
+                if (m.conf !== undefined && m.ovr !== undefined) return `${m.ovr} (${m.conf})`;
+                return `${m.w}-${m.l}`;
+              })();
+              return (
+                <div key={`${group.id}-${sdRow.code}`} className="px-4 py-3">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[11px] font-semibold text-[#595c60] truncate">
+                      {group.title}
                     </span>
-                  )}
+                    <span className="text-[11px] font-mono-num text-[#767a80] shrink-0">
+                      #{sdRow.rank}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => sdRow.teamId && onSelectTeam(sdRow.teamId)}
+                    className="w-full flex items-center justify-between text-left hover:text-[#663333] transition-colors cursor-pointer group"
+                  >
+                    <span className="text-[13px] font-bold text-[#151617] group-hover:text-[#663333] truncate">
+                      {sdRow.teamName}
+                    </span>
+                    <span className="font-mono-num text-[11.5px] font-semibold text-[#151617] shrink-0 ml-2">
+                      {summary}
+                    </span>
+                  </button>
                 </div>
-                <div className="space-y-2">
-                  {sdRows.map((sdRow) => {
-                    const summary = (() => {
-                      const m = sdRow.metrics;
-                      if (m.pts !== undefined && m.rec !== undefined) return `${m.rec} (${m.pts} pts)`;
-                      if (m.d !== undefined && m.pts !== undefined) return `${m.w}-${m.l}-${m.d} (${m.pts} pts)`;
-                      if (m.pct !== undefined) return `${m.w}-${m.l} (${m.pct})`;
-                      if (m.conf !== undefined && m.ovr !== undefined) return `${m.ovr} (${m.conf})`;
-                      return `${m.w}-${m.l}`;
-                    })();
-                    return (
-                      <button
-                        key={`${group.id}-${sdRow.code}`}
-                        type="button"
-                        onClick={() => sdRow.teamId && onSelectTeam(sdRow.teamId)}
-                        className="w-full flex items-center justify-between gap-2 text-left hover:text-[#663333] transition-colors cursor-pointer group"
-                      >
-                        <span className="flex items-center gap-1.5 min-w-0">
-                          {sdRows.length > 1 && (
-                            <span className="text-[11px] font-mono-num text-[#767a80] w-5 shrink-0">
-                              #{sdRow.rank}
-                            </span>
-                          )}
-                          <span className="text-[13px] font-bold text-[#151617] group-hover:text-[#663333] truncate">
-                            {sdRow.teamName}
-                          </span>
-                        </span>
-                        <span className="font-mono-num text-[11.5px] font-semibold text-[#151617] shrink-0">
-                          {summary}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })
+          )}
         </div>
       </div>
     </aside>
