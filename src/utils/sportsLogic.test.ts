@@ -172,9 +172,12 @@ test('every single San Diego football team has its complete 2026 results matchin
   assert.equal(makasi?.venueName, 'SD Mesa College');
 
   const sdfnl = cifGames.find((g) => g.id === 'g-sdfnl-all-star-2026');
-  assert.equal(sdfnl?.status, 'upcoming');
+  assert.equal(sdfnl?.status, 'live');
   assert.equal(sdfnl?.dateLabel, 'Sat, Dec 26');
-  assert.equal(sdfnl?.timeLabel, '5:00 PM PT');
+  assert.equal(sdfnl?.timeLabel, '0:18 - 2nd');
+  assert.equal(sdfnl?.home.score, 21);
+  assert.equal(sdfnl?.away.score, 7);
+  assert.equal(sdfnl?.watchUrl, 'https://www.youtube.com/watch?v=DoeoBP62H78');
   assert.equal(sdfnl?.venueName, 'Mission Bay H.S.');
 });
 
@@ -473,7 +476,8 @@ test('grouping games by status partitions all 101 football games without drops',
   const grouped = groupGamesByStatus(SD_GAMES);
   const total = grouped.live.length + grouped.final.length + grouped.upcoming.length;
   assert.equal(total, SD_GAMES.length);
-  assert.equal(grouped.upcoming.length, 2);
+  assert.equal(grouped.live.length, 1);
+  assert.equal(grouped.upcoming.length, 1);
   assert.equal(grouped.final.length, 99);
 });
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
 import { downloadGameGraphic } from '../utils/graphicExport';
 import { buildGameSharePayload } from '../utils/shareUtils';
@@ -185,6 +185,27 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
               <div className="text-xs text-[#767a80] tabular-nums">{game.home.record}</div>
             </div>
           </div>
+
+          {game.watchUrl && (
+            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-[#e9eaec] bg-[#fafafa] px-4 py-2.5">
+              <span className="text-xs font-semibold text-[#45484c]">
+                {isLive
+                  ? `Live Stream · ${game.network}`
+                  : isFinal
+                    ? `Game Broadcast · ${game.network}`
+                    : `Watch · ${game.network}`}
+              </span>
+              <a
+                href={game.watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#663333] hover:bg-[#4f2525] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                {isLive ? 'Watch Live' : isFinal ? 'Watch Broadcast' : 'Open Stream'}
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          )}
 
           {isFinal && (
             <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-[#e9eaec] bg-[#fafafa] px-3.5 py-2.5">

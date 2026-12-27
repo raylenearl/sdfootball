@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ExternalLink } from 'lucide-react';
 import type { Game, ScoreSectionFilter, ScoreStatusFilter, Team, TeamId } from '../types';
 import { downloadGameGraphic } from '../utils/graphicExport';
 import { fetchGameSummary } from '../utils/liveScoreSync';
@@ -205,6 +206,17 @@ function GameScoreCard({
               )
             )}
           />
+          {game.watchUrl && isLive && (
+            <a
+              href={game.watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#663333] hover:bg-[#4f2525] text-white text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0"
+            >
+              Watch Live
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+          )}
           <button
             type="button"
             onClick={() => onSelectGame(game)}

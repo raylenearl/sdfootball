@@ -139,6 +139,7 @@ export interface Game {
   venueName: string;
   isHome: boolean;
   network: string;
+  watchUrl?: string;
   headlineNote: string;
   away: GameParticipant;
   home: GameParticipant;
