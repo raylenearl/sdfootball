@@ -174,7 +174,7 @@ test('every single San Diego football team has its complete 2026 results matchin
   const sdfnl = cifGames.find((g) => g.id === 'g-sdfnl-all-star-2026');
   assert.equal(sdfnl?.status, 'live');
   assert.equal(sdfnl?.dateLabel, 'Sat, Dec 26');
-  assert.equal(sdfnl?.timeLabel, '0:18 - 2nd');
+  assert.equal(sdfnl?.timeLabel, 'Halftime');
   assert.equal(sdfnl?.home.score, 21);
   assert.equal(sdfnl?.away.score, 7);
   assert.equal(sdfnl?.watchUrl, 'https://www.youtube.com/watch?v=DoeoBP62H78');
