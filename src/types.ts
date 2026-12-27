@@ -182,7 +182,8 @@ export type ArticleVisualKey =
   | 'nfl-week15-recap'
   | 'sdsu-2027-noncon'
   | 'poinsettia-bowl-recap'
-  | 'sdsu-hawaii-bowl-recap';
+  | 'sdsu-hawaii-bowl-recap'
+  | 'sdfnl-all-star-2026-recap';
 
 export interface Article {
   id: string;

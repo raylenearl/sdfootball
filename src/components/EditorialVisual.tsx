@@ -166,6 +166,14 @@ const GRAPHIC_META: Record<
     statLabel: 'Sutton 148 Yds, TD · Diehl 53 Rec Yds · Acevedo 33-Yd TD · UNLV Closes 33–0',
     venue: 'Ching Complex · Honolulu',
   },
+  'sdfnl-all-star-2026-recap': {
+    bg: 'linear-gradient(135deg, #0b1e46 0%, #1d4ed8 52%, #b91c1c 100%)',
+    accent: '#f5c542',
+    label: '2026 SDFNL ALL-STAR GAME · FINAL',
+    bigStat: 'BLUE 28, RED 21',
+    statLabel: 'Roa 3 TD Passes · Joseph 3 TD Catches · 4th-Down Winner (1:22)',
+    venue: 'Mission Bay H.S.',
+  },
 };
 
 export function EditorialVisual({

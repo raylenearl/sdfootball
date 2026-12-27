@@ -719,39 +719,124 @@ const FEATURED_SD_GAMES: Game[] = [
     isSanDiegoEvent: true,
     league: 'CIFSDS',
     categories: ['prep'],
-    status: 'live',
-    statusText: 'In Progress · SDFNL All-Star Game',
+    status: 'final',
+    statusText: 'Final · SDFNL All-Star Game',
     dateLabel: 'Sat, Dec 26',
-    timeLabel: 'In Progress',
+    timeLabel: 'Final',
     isoDate: '2026-12-26T17:00:00',
     venueName: 'Mission Bay H.S.',
     isHome: true,
     network: 'YouTube',
     watchUrl: 'https://www.youtube.com/watch?v=DoeoBP62H78',
-    headlineNote: 'Blue Starz lead Red Starz 21–7 in the 2026 SDFNL All-Star Game at Mission Bay High School.',
+    headlineNote:
+      'Jordan Roa (San Marcos) hits Kymani Joseph (Patrick Henry) on 4th down with 1:22 left for Joseph’s third TD catch as Blue Starz hold off Red Starz 28–21 at Mission Bay H.S.',
     away: {
       code: 'RED',
       name: 'Red Starz',
-      record: 'SDFNL',
-      score: 7,
+      record: 'HC Wayne Cherry',
+      score: 21,
       color: '#B91C1C',
       isSanDiego: true,
+      lineScores: [0, 7, 7, 7],
     },
     home: {
       code: 'BLUE',
       name: 'Blue Starz',
-      record: 'SDFNL',
-      score: 21,
+      record: 'HC Akili Smith',
+      score: 28,
       color: '#1D4ED8',
       isSanDiego: true,
+      lineScores: [14, 7, 0, 7],
     },
     periodHeaders: ['1', '2', '3', '4'],
-    scoringPlays: [],
-    statComparison: [],
+    scoringPlays: [
+      {
+        period: 'Q1',
+        clock: '5:51',
+        teamCode: 'BLUE',
+        description:
+          'Malcholm Ballard (Steele Canyon) TD pass from Jordan Roa (San Marcos) (Gavin Bibler XP)',
+        scoreAfter: '0–7',
+      },
+      {
+        period: 'Q1',
+        clock: '2:23',
+        teamCode: 'BLUE',
+        description:
+          'Kymani Joseph (Patrick Henry) TD pass from Ryder Watson (Point Loma) (Gavin Bibler XP)',
+        scoreAfter: '0–14',
+      },
+      {
+        period: 'Q2',
+        clock: '5:12',
+        teamCode: 'RED',
+        description:
+          'Romeo Pepi (Granite Hills) TD pass from Nico Giusti (Mira Mesa) (Christian Vargas XP)',
+        scoreAfter: '7–14',
+      },
+      {
+        period: 'Q2',
+        clock: '0:19',
+        teamCode: 'BLUE',
+        description:
+          'Kymani Joseph (Patrick Henry) TD pass from Jordan Roa (San Marcos) (Nathan Martinez XP)',
+        scoreAfter: '7–21',
+      },
+      {
+        period: 'Q3',
+        clock: '3:45',
+        teamCode: 'RED',
+        description:
+          'Quentin Uhland (Christian) TD pass from Gavin Caha (Steele Canyon) (Christian Vargas XP)',
+        scoreAfter: '14–21',
+      },
+      {
+        period: 'Q4',
+        clock: '5:22',
+        teamCode: 'RED',
+        description:
+          'Kolten Thornton (Santana) TD pass from Nico Giusti (Mira Mesa) (Christian Vargas XP)',
+        scoreAfter: '21–21',
+      },
+      {
+        period: 'Q4',
+        clock: '1:22',
+        teamCode: 'BLUE',
+        description:
+          'Kymani Joseph (Patrick Henry) 4th-down TD pass from Jordan Roa (San Marcos) (Gavin Bibler XP)',
+        scoreAfter: '21–28',
+      },
+    ],
+    statComparison: [
+      { label: 'TD Passes', awayValue: '3', homeValue: '4', awayShare: 43 },
+      { label: 'Extra Points', awayValue: '3/3', homeValue: '4/4', awayShare: 43 },
+      { label: '1st Half Pts', awayValue: '7', homeValue: '21', awayShare: 25 },
+      { label: '2nd Half Pts', awayValue: '14', homeValue: '7', awayShare: 67 },
+    ],
+    liveLeaders: [
+      {
+        category: 'Receiving',
+        name: 'Kymani Joseph',
+        teamCode: 'BLUE',
+        line: '3 TD catches (Patrick Henry) · 4th-down game-winner',
+      },
+      {
+        category: 'Passing',
+        name: 'Jordan Roa',
+        teamCode: 'BLUE',
+        line: '3 TD passes (San Marcos) · 4th-down game-winner',
+      },
+      {
+        category: 'Passing',
+        name: 'Nico Giusti',
+        teamCode: 'RED',
+        line: '2 TD passes (Mira Mesa) · Q4 game-tying TD',
+      },
+    ],
     topPerformer: {
-      name: 'SDFNL All-Star Showcase',
-      teamCode: 'SDFNL',
-      line: '',
+      name: 'Kymani Joseph',
+      teamCode: 'BLUE',
+      line: '3 TD receptions (Patrick Henry HS) · 4th-down game-winner (1:22)',
     },
   },
   {
@@ -2414,6 +2499,119 @@ export const SD_GAMES: Game[] = [
 ].sort((a, b) => b.isoDate.localeCompare(a.isoDate));
 
 export const SD_ARTICLES: Article[] = [
+  {
+    id: 'a-sdfnl-all-star-recap-2026',
+    league: 'CIFSDS',
+    categories: ['prep'],
+    kicker: '2026 SDFNL All-Star Game · Mission Bay H.S.',
+    title: 'Roa’s 4th-down strike to Joseph lifts Blue Starz past Red Starz 28–21 in 2026 SDFNL All-Star Game',
+    deck: 'Patrick Henry receiver Kymani Joseph hauls in three touchdowns — including the decisive fourth-down score from San Marcos quarterback Jordan Roa with 1:22 left — after Red Starz rally from a 21–7 deficit to tie.',
+    publishedAgo: 'Dec 26, 2026',
+    readTime: '4 min read',
+    sourceName: 'San Diego Football Network',
+    sourceUrl: 'https://www.youtube.com/watch?v=DoeoBP62H78',
+    visualKey: 'sdfnl-all-star-2026-recap',
+    imageUrl: '/assets/aistudio/HYpBf7obsAAXsui_43b2751f.jpeg',
+    imageAlt: '2026 SDFNL All-Star Game official navy, red, and white banner featuring San Diego palm trees and fighter jets',
+    caption: 'Blue Starz edged Red Starz 28–21 in the 2026 SDFNL All-Star Game on Saturday night at Mission Bay High School.',
+    isLead: true,
+    body: [
+      'PACIFIC BEACH — In a showcase loaded with top senior talent from across San Diego County, the 2026 SDFNL All-Star Game came down to one last fourth-down throw under the lights at Mission Bay High School.',
+      'With the score deadlocked at 21–21 late in the fourth quarter, San Marcos quarterback Jordan Roa connected with Patrick Henry wide receiver Kymani Joseph on fourth down for a go-ahead touchdown with 1:22 remaining. Westview’s Gavin Bibler drilled his third extra point of the night to seal a 28–21 victory for head coach Akili Smith’s Blue Starz over head coach Wayne Cherry’s Red Starz.',
+      'Blue Starz bolted out to a commanding 14–0 first-quarter lead and carried a 21–7 cushion into the break behind two Roa touchdown passes and a Ryder Watson (Point Loma) strike to Joseph. Red Starz refused to fold, answering with 14 unanswered points across the third and fourth quarters — capped by Mira Mesa quarterback Nico Giusti’s game-tying touchdown pass to Santana’s Kolten Thornton with 5:22 left — before Roa and Joseph delivered the final word.',
+      'All seven touchdowns in the contest came through the air, with kickers combining to go a perfect 7-for-7 on extra points: Bibler (3/3) and Imperial’s Nathan Martinez (1/1) for Blue Starz, and Eastlake’s Christian Vargas (3/3) for Red Starz.',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'PACIFIC BEACH — The 2026 SDFNL All-Star Game delivered a dramatic finish Saturday night at Mission Bay High School, as Blue Starz withstood a spirited second-half comeback to top Red Starz 28–21.',
+          'Facing fourth down with 1:22 left in a 21–21 game, San Marcos quarterback Jordan Roa found Patrick Henry wide receiver Kymani Joseph for Joseph’s third touchdown reception of the night. Gavin Bibler (Westview) converted the extra point to give head coach Akili Smith’s squad the decisive seven-point margin.',
+        ],
+      },
+      {
+        heading: 'Blue Starz Strike Fast for a 21–7 First-Half Edge',
+        paragraphs: [
+          'Blue Starz opened the showcase sharply, scoring twice in the opening quarter to build a 14–0 advantage. Roa threw the night’s first touchdown pass to Steele Canyon wide receiver Malcholm Ballard at the 5:51 mark of the first quarter (Bibler extra point), and Point Loma quarterback Ryder Watson followed at 2:23 by linking up with Joseph to double the lead (Bibler extra point).',
+          'After Red Starz got on the board in the second quarter, Roa answered just before the break, finding Joseph again with 19 seconds remaining in the half. Imperial’s Nathan Martinez split the uprights on the extra point to restore a 21–7 cushion.',
+          'Roa finished the game with three touchdown passes, spreading the wealth early to Ballard before turning to Joseph in the biggest moments. Joseph accounted for three of Blue Starz’s four touchdowns — catching scoring throws from both Watson and Roa.',
+        ],
+        photo: {
+          url: '/assets/aistudio/HZy0WTNbgAEWsSq_33ef617c.jpeg',
+          alt: 'Official 2026 SDFNL All-Star Game Blue Starz roster coached by Akili Smith',
+          caption: 'Official 2026 SDFNL All-Star Game Blue Starz roster — Head Coach Akili Smith.',
+        },
+      },
+      {
+        heading: 'Red Starz Erase a 14-Point Deficit Before Final Fourth-Down Winner',
+        paragraphs: [
+          'Head coach Wayne Cherry’s Red Starz sparked their offense at 5:12 of the second quarter when Mira Mesa quarterback Nico Giusti connected with Granite Hills wide receiver Romeo Pepi for Red Starz’s opening touchdown (Eastlake’s Christian Vargas extra point), cutting the gap to 14–7 before Blue Starz’s late first-half answer.',
+          'Coming into the third quarter, Red Starz seized momentum. Steele Canyon quarterback Gavin Caha hit Christian High wide receiver Quentin Uhland for a touchdown at 3:45 of the third quarter (Vargas extra point) to pull within 21–14 — the lone score of the third period.',
+          'In the fourth quarter, Giusti engineered the equalizer, delivering his second touchdown pass of the game to Santana wide receiver Kolten Thornton at the 5:22 mark. Vargas knocked through his third straight extra point to knot the game at 21–21, setting the stage for Roa and Joseph’s game-winning fourth-down connection four minutes later.',
+          'All seven scores across the four quarters came via touchdown passes, and every PAT was converted cleanly. Viewers can watch the full broadcast replay on YouTube via the link below.',
+        ],
+        photo: {
+          url: '/assets/aistudio/HZy0WTJbsAAj63u_033424ca.jpeg',
+          alt: 'Official 2026 SDFNL All-Star Game Red Starz roster coached by Wayne Cherry',
+          caption: 'Official 2026 SDFNL All-Star Game Red Starz roster — Head Coach Wayne Cherry.',
+        },
+      },
+    ],
+    schedule: {
+      title: '2026 SDFNL All-Star Game — Scoring Summary (Blue Starz 28, Red Starz 21)',
+      items: [
+        {
+          week: 'Q1 · 5:51',
+          date: 'BLUE 7–0',
+          matchup: 'Jordan Roa to Malcholm Ballard TD pass',
+          note: 'San Marcos to Steele Canyon · Gavin Bibler XP, Westview',
+        },
+        {
+          week: 'Q1 · 2:23',
+          date: 'BLUE 14–0',
+          matchup: 'Ryder Watson to Kymani Joseph TD pass',
+          note: 'Point Loma to Patrick Henry · Gavin Bibler XP, Westview',
+        },
+        {
+          week: 'Q2 · 5:12',
+          date: 'BLUE 14–7',
+          matchup: 'Nico Giusti to Romeo Pepi TD pass',
+          note: 'Mira Mesa to Granite Hills · Christian Vargas XP, Eastlake',
+        },
+        {
+          week: 'Q2 · 0:19',
+          date: 'BLUE 21–7',
+          matchup: 'Jordan Roa to Kymani Joseph TD pass',
+          note: 'San Marcos to Patrick Henry · Nathan Martinez XP, Imperial',
+        },
+        {
+          week: 'Q3 · 3:45',
+          date: 'BLUE 21–14',
+          matchup: 'Gavin Caha to Quentin Uhland TD pass',
+          note: 'Steele Canyon to Christian · Christian Vargas XP, Eastlake',
+        },
+        {
+          week: 'Q4 · 5:22',
+          date: 'TIED 21–21',
+          matchup: 'Nico Giusti to Kolten Thornton TD pass',
+          note: 'Mira Mesa to Santana · Christian Vargas XP, Eastlake',
+        },
+        {
+          week: 'Q4 · 1:22',
+          date: 'BLUE 28–21',
+          matchup: 'Jordan Roa to Kymani Joseph 4th-down TD pass',
+          note: 'San Marcos to Patrick Henry · Gavin Bibler XP, Westview',
+        },
+      ],
+    },
+    pullQuote:
+      'After Red Starz wiped out a 21–7 deficit to tie it at 21–21, Jordan Roa found Kymani Joseph on fourth down with 1:22 left for Joseph’s third touchdown catch and a 28–21 Blue Starz victory.',
+    keyNumbers: [
+      { label: 'Final Score', value: 'BLUE 28–21' },
+      { label: 'Kymani Joseph', value: '3 TD Catches' },
+      { label: 'Jordan Roa', value: '3 TD Passes' },
+      { label: 'Game-Winner', value: '1:22 4Q (4th)' },
+    ],
+  },
   {
     id: 'a-sdsu-hawaii-bowl-recap-2026',
     teamId: 'sdsu-fb',

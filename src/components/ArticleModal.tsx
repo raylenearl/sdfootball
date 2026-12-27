@@ -237,7 +237,7 @@ export function ArticleModal({
                       }`}
                     >
                       <div className="flex items-baseline gap-3 shrink-0">
-                        <span className="font-display font-bold text-[15px] tabular-nums w-14 shrink-0 text-[#663333]">
+                        <span className="font-display font-bold text-[15px] tabular-nums min-w-[72px] shrink-0 text-[#663333] whitespace-nowrap">
                           {item.week}
                         </span>
                         <span className="text-xs sm:text-[13px] font-medium text-[#595c60] tabular-nums whitespace-nowrap">

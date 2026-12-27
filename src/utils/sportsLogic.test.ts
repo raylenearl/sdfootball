@@ -172,11 +172,14 @@ test('every single San Diego football team has its complete 2026 results matchin
   assert.equal(makasi?.venueName, 'SD Mesa College');
 
   const sdfnl = cifGames.find((g) => g.id === 'g-sdfnl-all-star-2026');
-  assert.equal(sdfnl?.status, 'live');
+  assert.equal(sdfnl?.status, 'final');
   assert.equal(sdfnl?.dateLabel, 'Sat, Dec 26');
-  assert.equal(sdfnl?.timeLabel, 'In Progress');
-  assert.equal(sdfnl?.home.score, 21);
-  assert.equal(sdfnl?.away.score, 7);
+  assert.equal(sdfnl?.timeLabel, 'Final');
+  assert.equal(sdfnl?.home.score, 28);
+  assert.equal(sdfnl?.away.score, 21);
+  assert.deepEqual(sdfnl?.away.lineScores, [0, 7, 7, 7]);
+  assert.deepEqual(sdfnl?.home.lineScores, [14, 7, 0, 7]);
+  assert.equal(sdfnl?.scoringPlays.length, 7);
   assert.equal(sdfnl?.watchUrl, 'https://www.youtube.com/watch?v=DoeoBP62H78');
   assert.equal(sdfnl?.venueName, 'Mission Bay H.S.');
   assert.doesNotMatch(JSON.stringify(sdfnl), /halftime/i);
@@ -211,7 +214,8 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   assert.equal(sdfnStories.length, 5);
 
   const prepStories = filterArticles(SD_ARTICLES, { category: 'prep' });
-  assert.equal(prepStories.length, 4);
+  assert.equal(prepStories.length, 5);
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfnl-all-star-recap-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-ol-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-dl-2026'));
@@ -477,9 +481,9 @@ test('grouping games by status partitions all 101 football games without drops',
   const grouped = groupGamesByStatus(SD_GAMES);
   const total = grouped.live.length + grouped.final.length + grouped.upcoming.length;
   assert.equal(total, SD_GAMES.length);
-  assert.equal(grouped.live.length, 1);
+  assert.equal(grouped.live.length, 0);
   assert.equal(grouped.upcoming.length, 1);
-  assert.equal(grouped.final.length, 99);
+  assert.equal(grouped.final.length, 100);
 });
 
 test('search matches updated 2026 players, December sdfootball.net stories, coaches, and venues', () => {
@@ -881,6 +885,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   assert.deepEqual(
     ordered.slice(0, 10).map((a) => a.id),
     [
+      'a-sdfnl-all-star-recap-2026',
       'a-sdsu-hawaii-bowl-recap-2026',
       'a-poinsettia-bowl-recap-2026',
       'a-sdfn-top26-ol-2026',
@@ -890,7 +895,6 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
       'a-sdsu-fb-pac12',
       'a-sdfn-top26-dl-2026',
       'a-sdfn-cif-state-dec-2026',
-      'a-sdfn-top26-qbs-2026',
     ]
   );
 
@@ -910,7 +914,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-sdsu-hawaii-bowl-recap-2026', 'Source SD_ARTICLES order must not be mutated');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-sdfnl-all-star-recap-2026', 'Source SD_ARTICLES order must not be mutated');
 });
 
 test('2026 Sheraton Hawaii Bowl final game record and postgame recap highlight verified stats and local San Diego high school standouts', () => {
@@ -965,6 +969,61 @@ test('2026 Sheraton Hawaii Bowl final game record and postgame recap highlight v
   });
   assert.equal(route.kind, 'article');
   assert.equal(route.articleId, 'a-sdsu-hawaii-bowl-recap-2026');
+});
+
+test('2026 SDFNL All-Star Game final box score and recap match verified roster sheets and scoring summary', () => {
+  const recap = SD_ARTICLES.find((a) => a.id === 'a-sdfnl-all-star-recap-2026');
+  assert.ok(recap, 'Expected a-sdfnl-all-star-recap-2026 in SD_ARTICLES');
+  assert.equal(recap.league, 'CIFSDS');
+  assert.equal(recap.publishedAgo, 'Dec 26, 2026');
+  assert.equal(recap.visualKey, 'sdfnl-all-star-2026-recap');
+  assert.equal(recap.imageUrl, '/assets/aistudio/HYpBf7obsAAXsui_43b2751f.jpeg');
+  assert.equal(recap.sourceUrl, 'https://www.youtube.com/watch?v=DoeoBP62H78');
+  assert.equal(recap.schedule?.items.length, 7);
+
+  const photoUrls = recap.sections?.map((s) => s.photo?.url).filter(Boolean) ?? [];
+  assert.ok(photoUrls.includes('/assets/aistudio/HZy0WTNbgAEWsSq_33ef617c.jpeg'));
+  assert.ok(photoUrls.includes('/assets/aistudio/HZy0WTJbsAAj63u_033424ca.jpeg'));
+
+  const fullText = [
+    recap.title,
+    recap.deck,
+    ...recap.body,
+    ...(recap.sections?.flatMap((s) => [s.heading ?? '', ...s.paragraphs]) ?? []),
+    ...(recap.schedule?.items.flatMap((i) => [i.week, i.date, i.matchup, i.note ?? '']) ?? []),
+  ].join(' ');
+  for (const phrase of [
+    'Jordan Roa',
+    'Kymani Joseph',
+    'Malcholm Ballard',
+    'Ryder Watson',
+    'Nico Giusti',
+    'Romeo Pepi',
+    'Gavin Caha',
+    'Quentin Uhland',
+    'Kolten Thornton',
+    'Steele Canyon',
+    'Gavin Bibler',
+    'Nathan Martinez',
+    'Christian Vargas',
+    'Akili Smith',
+    'Wayne Cherry',
+    '28–21',
+    '1:22',
+  ]) {
+    assert.ok(fullText.includes(phrase), `Expected SDFNL recap to mention "${phrase}"`);
+  }
+
+  assert.doesNotMatch(fullText, /Romeo Papi|Steele Cayon/i);
+
+  const route = parseAppRoute('/articles/blue-starz-edge-red-starz-28-21-2026-sdfnl-all-star-game', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-sdfnl-all-star-recap-2026');
 });
 
 
