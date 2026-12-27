@@ -407,9 +407,11 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                 <span className="text-sm font-bold text-[#151617]">
                   {game.topPerformer.name} · {game.topPerformer.teamCode}
                 </span>
-                <span className="font-mono-num text-xs font-semibold text-[#151617]">
-                  {game.topPerformer.line}
-                </span>
+                {game.topPerformer.line && (
+                  <span className="font-mono-num text-xs font-semibold text-[#151617]">
+                    {game.topPerformer.line}
+                  </span>
+                )}
               </div>
             </div>
           )}

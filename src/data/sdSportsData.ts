@@ -751,7 +751,7 @@ const FEATURED_SD_GAMES: Game[] = [
     topPerformer: {
       name: 'SDFNL All-Star Showcase',
       teamCode: 'SDFNL',
-      line: 'Blue Starz 21, Red Starz 7 · Mission Bay H.S.',
+      line: '',
     },
   },
   {
