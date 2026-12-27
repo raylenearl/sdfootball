@@ -174,11 +174,12 @@ test('every single San Diego football team has its complete 2026 results matchin
   const sdfnl = cifGames.find((g) => g.id === 'g-sdfnl-all-star-2026');
   assert.equal(sdfnl?.status, 'live');
   assert.equal(sdfnl?.dateLabel, 'Sat, Dec 26');
-  assert.equal(sdfnl?.timeLabel, 'Halftime');
+  assert.equal(sdfnl?.timeLabel, 'In Progress');
   assert.equal(sdfnl?.home.score, 21);
   assert.equal(sdfnl?.away.score, 7);
   assert.equal(sdfnl?.watchUrl, 'https://www.youtube.com/watch?v=DoeoBP62H78');
   assert.equal(sdfnl?.venueName, 'Mission Bay H.S.');
+  assert.doesNotMatch(JSON.stringify(sdfnl), /halftime/i);
 });
 
 test('every game in the scoreboard has a unique ID and belongs to a San Diego football team or San Diego championship/bowl event', () => {

@@ -720,16 +720,15 @@ const FEATURED_SD_GAMES: Game[] = [
     league: 'CIFSDS',
     categories: ['prep'],
     status: 'live',
-    statusText: 'Halftime · SDFNL All-Star Game',
+    statusText: 'In Progress · SDFNL All-Star Game',
     dateLabel: 'Sat, Dec 26',
-    timeLabel: 'Halftime',
+    timeLabel: 'In Progress',
     isoDate: '2026-12-26T17:00:00',
     venueName: 'Mission Bay H.S.',
     isHome: true,
     network: 'YouTube',
     watchUrl: 'https://www.youtube.com/watch?v=DoeoBP62H78',
-    liveSituation: 'Halftime · Mission Bay H.S.',
-    headlineNote: 'Blue Starz lead Red Starz 21–7 at halftime of the 2026 SDFNL All-Star Game at Mission Bay High School.',
+    headlineNote: 'Blue Starz lead Red Starz 21–7 in the 2026 SDFNL All-Star Game at Mission Bay High School.',
     away: {
       code: 'RED',
       name: 'Red Starz',
@@ -752,7 +751,7 @@ const FEATURED_SD_GAMES: Game[] = [
     topPerformer: {
       name: 'SDFNL All-Star Showcase',
       teamCode: 'SDFNL',
-      line: 'Blue Starz 21, Red Starz 7 · Halftime · Mission Bay H.S.',
+      line: 'Blue Starz 21, Red Starz 7 · Mission Bay H.S.',
     },
   },
   {
