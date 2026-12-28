@@ -684,6 +684,11 @@ const FEATURED_SD_GAMES: Game[] = [
     venueName: 'Snapdragon Stadium',
     isHome: true,
     network: 'The CW',
+    photo: {
+      url: '/assets/aistudio/IMG_0818_edea7d52.jpeg',
+      alt: 'Arizona Wildcats and Duke Blue Devils warming up on the field at Snapdragon Stadium ahead of The Onion Holiday Bowl in San Diego',
+      caption: 'Pregame warmups at Snapdragon Stadium ahead of the 47th annual The Onion Holiday Bowl between #14 Arizona and Duke in Mission Valley.',
+    },
     headlineNote: '47th Annual Holiday Bowl at Snapdragon Stadium: Noah Fifita (3,705 yds, 29 TD) and #14 Arizona (9-3) chase a 10th win against Manny Diaz’s 17.0 PPG Duke defense and 1,500-yard rusher Nate Sheppard',
     away: {
       code: 'DUKE',
@@ -3079,6 +3084,26 @@ export const SD_ARTICLES: Article[] = [
       'The revived Poinsettia Bowl reunites longtime West Coast rivals Stanford (7-5, ACC) and Oregon State (7-5, Pac-12) for their 91st all-time meeting (Stanford leads 59-28-3). First-year coach Tavita Pritchard guided Stanford to its first bowl berth since 2018 by winning five of its final six games — capped by a 44-28 Big Game triumph over Cal behind quarterback Davis Warren. Across the sideline, first-year Oregon State coach JaMarcus Shephard brings an explosive passing game headlined by wide receiver Jesse Legree (1,541 receiving yards), quarterbacks Braden Atkinson (3,100+ yards) and Malik Murphy, and running back AJ Newberry (551 rushing yards).',
       'Five days later, Snapdragon Stadium turns over for the 47th Holiday Bowl pitting #14 Arizona (9-3, 6-3 Big 12) against Duke (7-5, 4-5 ACC). Brent Brennan’s Wildcats are chasing their 10th victory behind record-setting quarterback Noah Fifita (3,705 passing yards, 29 touchdowns, 6 interceptions), First Team All-Big 12 receiver Isaiah Mizell (1,000+ yards, 10 TDs), and the nation’s top red-zone defense led by linebacker Taye Brown (82 tackles) and Chase Kennedy (6.5 sacks).',
       'Manny Diaz’s Blue Devils bring a classic contrast in styles — allowing just 17.0 points per game defensively while leaning on 1,500-yard rusher Nate Sheppard and quarterback Walker Eget to control tempo in Mission Valley.',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'For the first time since 2016, San Diego is a two-bowl town again. The San Diego Bowl Game Association officially revived the SDCCU Poinsettia Bowl at Snapdragon Stadium for 2026, kicking off a doubleheader week that pairs the returning Pac-12 bowl on Wednesday, December 23 (4:30 PM PT, The CW) with the 47th annual The Onion Holiday Bowl on Monday, December 28 (2:00 PM PT, The CW).',
+          'The revived Poinsettia Bowl reunites longtime West Coast rivals Stanford (7-5, ACC) and Oregon State (7-5, Pac-12) for their 91st all-time meeting (Stanford leads 59-28-3). First-year coach Tavita Pritchard guided Stanford to its first bowl berth since 2018 by winning five of its final six games — capped by a 44-28 Big Game triumph over Cal behind quarterback Davis Warren. Across the sideline, first-year Oregon State coach JaMarcus Shephard brings an explosive passing game headlined by wide receiver Jesse Legree (1,541 receiving yards), quarterbacks Braden Atkinson (3,100+ yards) and Malik Murphy, and running back AJ Newberry (551 rushing yards).',
+        ],
+      },
+      {
+        heading: 'The Onion Holiday Bowl: #14 Arizona vs. Duke at Snapdragon Stadium',
+        paragraphs: [
+          'Five days later, Snapdragon Stadium turns over for the 47th Holiday Bowl pitting #14 Arizona (9-3, 6-3 Big 12) against Duke (7-5, 4-5 ACC). Brent Brennan’s Wildcats are chasing their 10th victory behind record-setting quarterback Noah Fifita (3,705 passing yards, 29 touchdowns, 6 interceptions), First Team All-Big 12 receiver Isaiah Mizell (1,000+ yards, 10 TDs), and the nation’s top red-zone defense led by linebacker Taye Brown (82 tackles) and Chase Kennedy (6.5 sacks).',
+          'Manny Diaz’s Blue Devils bring a classic contrast in styles — allowing just 17.0 points per game defensively while leaning on 1,500-yard rusher Nate Sheppard and quarterback Walker Eget to control tempo in Mission Valley.',
+        ],
+        photo: {
+          url: '/assets/aistudio/IMG_0818_edea7d52.jpeg',
+          alt: 'Arizona Wildcats and Duke Blue Devils warming up on the field at Snapdragon Stadium ahead of The Onion Holiday Bowl in San Diego',
+          caption: 'Arizona and Duke take the field for pregame warmups at Snapdragon Stadium ahead of the 47th annual The Onion Holiday Bowl in Mission Valley.',
+        },
+      },
     ],
     pullQuote: '“For the first time since 2016, Mission Valley hosts two postseason college football bowls in six days.”',
     keyNumbers: [

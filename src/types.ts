@@ -140,6 +140,11 @@ export interface Game {
   isHome: boolean;
   network: string;
   watchUrl?: string;
+  photo?: {
+    url: string;
+    alt: string;
+    caption: string;
+  };
   headlineNote: string;
   away: GameParticipant;
   home: GameParticipant;

@@ -383,6 +383,16 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
   assert.ok(fs.statSync(holidayPhotoDiskPath).size > 10000);
   assert.ok(bowlWeek?.caption.includes('Tré Spivey'));
   assert.ok(bowlWeek?.caption.includes('Photo Credit: Nicole Noel Photography'));
+  const holidayPregameUrl = '/assets/aistudio/IMG_0818_edea7d52.jpeg';
+  const holidayPregameDiskPath = path.join(process.cwd(), 'public', holidayPregameUrl.replace(/^\//, ''));
+  assert.ok(fs.existsSync(holidayPregameDiskPath), `Expected Holiday Bowl pregame photo on disk: ${holidayPregameDiskPath}`);
+  assert.ok(fs.statSync(holidayPregameDiskPath).size > 10000);
+  assert.ok(
+    bowlWeek?.sections?.some((s) => s.photo?.url === holidayPregameUrl),
+    'Expected a-sd-bowl-week to include the Holiday Bowl pregame stadium photo'
+  );
+  const holidayGame = SD_GAMES.find((g) => g.id === 'g-holiday-bowl-2026');
+  assert.equal(holidayGame?.photo?.url, holidayPregameUrl);
   assert.ok(article?.sections && article.sections.length >= 4);
   assert.ok(
     article?.sections?.some((s) => /Players of the Week/i.test(s.heading ?? '')),

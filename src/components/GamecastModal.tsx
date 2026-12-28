@@ -220,6 +220,19 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
             </div>
           )}
 
+          {game.photo && (
+            <figure className="rounded-lg border border-[#e9eaec] bg-[#fafafa] overflow-hidden">
+              <img
+                src={game.photo.url}
+                alt={game.photo.alt}
+                className="block w-full h-auto max-h-[420px] object-cover"
+              />
+              <figcaption className="px-3.5 py-2 text-[11px] leading-snug text-[#595c60] border-t border-[#e9eaec]">
+                {game.photo.caption}
+              </figcaption>
+            </figure>
+          )}
+
           {isLive && (game.liveSituation || game.lastPlay || game.winProbability) && (
             <div className="rounded-lg border border-[#e9eaec] bg-[#fafafa] p-3.5 space-y-2.5">
               {game.liveSituation && (
