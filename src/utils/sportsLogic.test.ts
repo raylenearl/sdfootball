@@ -377,12 +377,12 @@ test('NFL Week 15 recap article covers all 16 matchups, Players of the Week, and
 
   const bowlWeek = SD_ARTICLES.find((a) => a.id === 'a-sd-bowl-week');
   assert.ok(bowlWeek, 'Expected a-sd-bowl-week in SD_ARTICLES');
-  assert.equal(bowlWeek?.imageUrl, '/assets/aistudio/image1_c75c4cde.jpeg');
-  const holidayPhotoDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/image1_c75c4cde.jpeg');
-  assert.ok(fs.existsSync(holidayPhotoDiskPath), `Expected Holiday Bowl photo on disk: ${holidayPhotoDiskPath}`);
+  assert.equal(bowlWeek?.imageUrl, '/assets/aistudio/IMG_0819_af20b5d2.jpeg');
+  const holidayPhotoDiskPath = path.join(process.cwd(), 'public', 'assets/aistudio/IMG_0819_af20b5d2.jpeg');
+  assert.ok(fs.existsSync(holidayPhotoDiskPath), `Expected Holiday Bowl cover photo on disk: ${holidayPhotoDiskPath}`);
   assert.ok(fs.statSync(holidayPhotoDiskPath).size > 10000);
-  assert.ok(bowlWeek?.caption.includes('Tré Spivey'));
-  assert.ok(bowlWeek?.caption.includes('Photo Credit: Nicole Noel Photography'));
+  assert.ok(bowlWeek?.caption.includes('Snapdragon Stadium'));
+  assert.ok(bowlWeek?.caption.includes('The Onion Holiday Bowl'));
   const holidayPregameUrl = '/assets/aistudio/IMG_0818_edea7d52.jpeg';
   const holidayPregameDiskPath = path.join(process.cwd(), 'public', holidayPregameUrl.replace(/^\//, ''));
   assert.ok(fs.existsSync(holidayPregameDiskPath), `Expected Holiday Bowl pregame photo on disk: ${holidayPregameDiskPath}`);
