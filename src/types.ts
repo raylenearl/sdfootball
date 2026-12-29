@@ -123,6 +123,14 @@ export interface StatComparison {
   awayShare: number;
 }
 
+export interface MediaVideo {
+  title: string;
+  url: string;
+  poster?: string;
+  duration?: string;
+  caption: string;
+}
+
 export interface Game {
   id: string;
   sanDiegoTeamId?: TeamId;
@@ -145,6 +153,7 @@ export interface Game {
     alt: string;
     caption: string;
   };
+  video?: MediaVideo;
   headlineNote: string;
   away: GameParticipant;
   home: GameParticipant;
@@ -220,6 +229,7 @@ export interface Article {
       caption: string;
     };
   }[];
+  video?: MediaVideo;
   gallery?: {
     title: string;
     subtitle?: string;

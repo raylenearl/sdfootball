@@ -1106,6 +1106,18 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
     assert.ok(fullText.includes(phrase), `Expected Holiday Bowl story to mention "${phrase}"`);
   }
 
+  assert.equal(recap.video?.url, '/assets/aistudio/HolidayBowl2026_48b58b5a.mov');
+  assert.equal(recap.video?.poster, '/assets/aistudio/IMG_0819_af20b5d2.jpeg');
+  const videoDiskPath = path.join(process.cwd(), 'public', recap.video.url.replace(/^\//, ''));
+  assert.ok(fs.existsSync(videoDiskPath), `Expected highlight video on disk: ${videoDiskPath}`);
+  assert.ok(fs.statSync(videoDiskPath).size > 1_000_000, `Expected non-empty highlight video: ${videoDiskPath}`);
+
+  const holidayGame = SD_GAMES.find((g) => g.id === 'g-holiday-bowl-2026');
+  assert.equal(holidayGame?.video?.url, '/assets/aistudio/HolidayBowl2026_48b58b5a.mov');
+
+  const bowlWeek = SD_ARTICLES.find((a) => a.id === 'a-sd-bowl-week');
+  assert.equal(bowlWeek?.video?.url, '/assets/aistudio/HolidayBowl2026_48b58b5a.mov');
+
   const route = parseAppRoute('/articles/2026-onion-holiday-bowl-halftime-recap-photo-gallery', {
     teams: SD_TEAMS,
     articles: SD_ARTICLES,

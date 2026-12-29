@@ -689,6 +689,13 @@ const FEATURED_SD_GAMES: Game[] = [
       alt: 'Arizona Wildcats and Duke Blue Devils warming up on the field at Snapdragon Stadium ahead of The Onion Holiday Bowl in San Diego',
       caption: 'Pregame warmups at Snapdragon Stadium ahead of the 47th annual The Onion Holiday Bowl between #14 Arizona and Duke in Mission Valley.',
     },
+    video: {
+      title: '2026 The Onion Holiday Bowl — Game Highlights',
+      url: '/assets/aistudio/HolidayBowl2026_48b58b5a.mov',
+      poster: '/assets/aistudio/IMG_0819_af20b5d2.jpeg',
+      duration: '3:31',
+      caption: 'Full highlights from #14 Arizona’s 24–14 win over Duke at Snapdragon Stadium, featuring the pregame military flyover, Kevin O’Connor’s early pass rush, Noah Fifita’s toe-tap TD to Chris Hunter III, Nate Sheppard’s ACC-record 27th TD, Kedrick Reescano’s clinching score, and Arizona’s trophy celebration.',
+    },
     headlineNote: '47th Annual Holiday Bowl at Snapdragon Stadium: Noah Fifita (3,705 yds, 29 TD) and #14 Arizona (9-3) chase a 10th win against Manny Diaz’s 17.0 PPG Duke defense and 1,500-yard rusher Nate Sheppard',
     away: {
       code: 'DUKE',
@@ -2508,9 +2515,9 @@ export const SD_ARTICLES: Article[] = [
     id: 'a-holiday-bowl-halftime-2026',
     league: 'NCAAF',
     categories: ['college'],
-    kicker: 'The Onion Holiday Bowl · Final Recap & Photo Gallery',
+    kicker: 'The Onion Holiday Bowl · Final Recap, Highlights & Photo Gallery',
     title: 'Fifita leads clinching 75-yard drive as #14 Arizona holds off Duke 24–14 in The Onion Holiday Bowl',
-    deck: 'After a historic 3–0 first half and Nate Sheppard’s record-setting fourth-quarter rally, Noah Fifita engineers a 13-play, 6:54 game-sealing touchdown march capped by Kedrick Reescano to give Arizona its fifth 10-win season at Snapdragon Stadium — plus our 9-photo Nicole Noel Photography gallery.',
+    deck: 'After a historic 3–0 first half and Nate Sheppard’s record-setting fourth-quarter rally, Noah Fifita engineers a 13-play, 6:54 game-sealing touchdown march capped by Kedrick Reescano to give Arizona its fifth 10-win season at Snapdragon Stadium — plus game highlights video and our 9-photo Nicole Noel Photography gallery.',
     publishedAgo: 'Dec 28, 2026',
     readTime: '5 min read',
     sourceName: 'San Diego Football Network',
@@ -2554,6 +2561,13 @@ export const SD_ARTICLES: Article[] = [
         ],
       },
     ],
+    video: {
+      title: '2026 The Onion Holiday Bowl — Game Highlights',
+      url: '/assets/aistudio/HolidayBowl2026_48b58b5a.mov',
+      poster: '/assets/aistudio/IMG_0819_af20b5d2.jpeg',
+      duration: '3:31',
+      caption: 'Watch 3:31 of highlights from #14 Arizona’s 24–14 win over Duke at Snapdragon Stadium: the pregame military flyover, Kevin O’Connor’s early pressure, Noah Fifita’s toe-tap TD pass to Chris Hunter III, Nate Sheppard’s ACC-record 27th TD, Kedrick Reescano’s clinching run, and Arizona’s Holiday Bowl trophy celebration.',
+    },
     schedule: {
       title: '2026 The Onion Holiday Bowl — Final Scoring & Box Summary (ARIZ 24, DUKE 14)',
       items: [
@@ -3263,6 +3277,13 @@ export const SD_ARTICLES: Article[] = [
         },
       },
     ],
+    video: {
+      title: '2026 The Onion Holiday Bowl — Game Highlights',
+      url: '/assets/aistudio/HolidayBowl2026_48b58b5a.mov',
+      poster: '/assets/aistudio/IMG_0819_af20b5d2.jpeg',
+      duration: '3:31',
+      caption: 'Watch highlights from the 47th annual The Onion Holiday Bowl at Snapdragon Stadium as #14 Arizona defeated Duke 24–14.',
+    },
     pullQuote: '“For the first time since 2016, Mission Valley hosts two postseason college football bowls in six days.”',
     keyNumbers: [
       { label: 'Poinsettia Bowl', value: 'Dec 23 · 4:30' },

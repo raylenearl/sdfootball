@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink, Film, X } from 'lucide-react';
 import type { Game, TeamId } from '../types';
 import { downloadGameGraphic } from '../utils/graphicExport';
 import { buildGameSharePayload } from '../utils/shareUtils';
@@ -218,6 +218,41 @@ export function GamecastModal({ game, shareUrl, onClose, onSelectTeam }: Gamecas
                 onDownload={(fmt) => downloadGameGraphic(game, fmt, summary)}
               />
             </div>
+          )}
+
+          {game.video && (
+            <section
+              className="rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden"
+              aria-label={game.video.title}
+            >
+              <div className="bg-[#2b2c2d] text-white px-4 py-2.5 border-b border-[#663333] flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Film className="w-3.5 h-3.5 text-[#f5c542] shrink-0" />
+                  <h3 className="text-xs sm:text-[13px] font-bold tracking-tight font-body truncate">
+                    {game.video.title}
+                  </h3>
+                </div>
+                {game.video.duration && (
+                  <span className="text-[11px] font-semibold text-[#f5c542] tabular-nums shrink-0">
+                    {game.video.duration}
+                  </span>
+                )}
+              </div>
+              <div className="bg-black">
+                <video
+                  key={game.video.url}
+                  src={game.video.url}
+                  poster={game.video.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="block w-full aspect-video bg-black object-cover"
+                />
+              </div>
+              <div className="px-3.5 py-2.5 bg-white border-t border-[#e9eaec] text-[11px] leading-snug text-[#595c60]">
+                {game.video.caption}
+              </div>
+            </section>
           )}
 
           {game.photo && (
