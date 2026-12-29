@@ -2512,7 +2512,7 @@ export const SD_ARTICLES: Article[] = [
     title: 'Fifita leads clinching 75-yard drive as #14 Arizona holds off Duke 24–14 in The Onion Holiday Bowl',
     deck: 'After a historic 3–0 first half and Nate Sheppard’s record-setting fourth-quarter rally, Noah Fifita engineers a 13-play, 6:54 game-sealing touchdown march capped by Kedrick Reescano to give Arizona its fifth 10-win season at Snapdragon Stadium — plus our 9-photo Nicole Noel Photography gallery.',
     publishedAgo: 'Dec 28, 2026',
-    readTime: '5 min read',
+    readTime: '6 min read',
     sourceName: 'San Diego Football Network',
     visualKey: 'holiday-bowl-halftime-2026',
     imageUrl: '/assets/aistudio/image1_e62f548e.jpeg',
@@ -2522,31 +2522,35 @@ export const SD_ARTICLES: Article[] = [
     isLead: true,
     body: [
       'MISSION VALLEY — What began as the lowest-scoring first half in Holiday Bowl history ended in fourth-quarter theater at Snapdragon Stadium, as #14 Arizona held off a furious Duke comeback to claim a 24–14 victory in the 47th annual The Onion Holiday Bowl on Monday night.',
-      'The win lifted Arizona to 10–3 — just the fifth 10-win season in program history — in senior quarterback Noah Fifita’s final game as a Wildcat. Fifita completed 28 of 34 passes for 297 yards and a touchdown without an interception, breaking Arizona’s single-season passing touchdown record while engineering a back-breaking 13-play, 75-yard drive spanning 6:54 late in the fourth quarter to put Duke away.',
-      'After Arizona surged ahead 17–0 in the third quarter on Fifita’s 2-yard touchdown pass to Chris Hunter III and Quincy Craig’s 1-yard scoring run, Duke (7–6) roared back behind sophomore running back Nate Sheppard and redshirt freshman quarterback Dan Mahan (23-of-33, 307 yards, 0 INT in his first career start). Sheppard scored twice from 4 yards out — setting the ACC single-season total touchdown record — including a fourth-quarter score sparked by a blocked field goal and Mahan’s 71-yard bomb to Jaivon Solomon that trimmed Arizona’s lead to 17–14 with 8:45 left.',
+      'The win lifted Arizona to 10–3 — just the fifth 10-win season in program history and the Wildcats’ first back-to-back seasons with nine or more wins since 1974–75 — in fifth-year senior quarterback Noah Fifita’s final game as a Wildcat. Fifita completed 28 of 34 passes for 297 yards and a touchdown without an interception, breaking Arizona’s single-season passing touchdown record while engineering a back-breaking 13-play, 75-yard drive spanning 6:54 late in the fourth quarter to put Duke away.',
+      'After Arizona surged ahead 17–0 in the third quarter on Fifita’s 2-yard toe-tap touchdown pass to Chris Hunter III and Quincy Craig’s 1-yard scoring run, Duke (7–6) roared back behind sophomore running back Nate Sheppard and redshirt freshman quarterback Dan Mahan (23-of-33, 307 yards, 0 INT in his first career start). Sheppard scored twice from 4 yards out — reaching 27 touchdowns for the season to break the ACC single-season TD record — including a fourth-quarter score sparked by a blocked field goal and Mahan’s 71-yard bomb to Jaivon Solomon that trimmed Arizona’s lead to 17–14 with 8:45 left.',
       'Fifita immediately responded with his defining drive, finding Hunter III for a crucial 21-yard gain before Kedrick Reescano punched in a 4-yard touchdown with 1:51 remaining to seal the 24–14 final.',
     ],
     sections: [
       {
         paragraphs: [
           'MISSION VALLEY — After 30 minutes of gridlock produced the lowest-scoring first half in Holiday Bowl history, #14 Arizona and Duke traded punches down the stretch at Snapdragon Stadium before Noah Fifita delivered the final blow in a 24–14 Wildcats victory on Monday night.',
-          'The triumph gave Arizona (10–3) only the fifth 10-win season in school history and sent Fifita out as a bowl champion after completing 28 of 34 throws for 297 yards and a touchdown with zero interceptions.',
+          'The triumph gave Arizona (10–3) only the fifth 10-win season in school history — and 19 wins over the past two seasons, giving the Wildcats back-to-back campaigns with at least nine wins for the first time since 1974–75. Fifita finished his career as a bowl champion by completing 28 of 34 throws for 297 yards and a touchdown with zero interceptions.',
+          '“We’ll remember this for the rest of our lives,” Fifita said afterward. “We did something that hasn’t been done in 50 years. We created history.”',
         ],
       },
       {
-        heading: 'Fifita’s 6:54 Clinching March Seals 10-Win Milestone',
+        heading: 'Fifita’s 6:54 Clinching March Seals 10-Win Milestone for Brennan',
         paragraphs: [
           'With its once-commanding 17–0 third-quarter cushion trimmed to 17–14 midway through the fourth quarter, Arizona put the ball in Fifita’s hands at its own 25-yard line with 8:45 remaining. The senior signal-caller calmly dissected Duke’s defense across a 13-play, 75-yard drive that chewed up 6:54 of game clock, highlighted by a clutch 21-yard strike to Chris Hunter III to the Duke 26.',
-          'Running back Kedrick Reescano finished the possession by sweeping left for a 4-yard touchdown with 1:51 remaining, and Michael Salgado-Medina drilled the extra point to restore a two-score lead at 24–14. Arizona finished with a slim 393–384 edge in total yards and won despite losing two fumbles, holding a 30:46–29:14 time-of-possession margin.',
-          'Earlier, after Salgado-Medina’s 26-yard field goal with 34 seconds left in the second quarter broke a scoreless stalemate for a historic 3–0 halftime lead, Arizona erupted for 14 third-quarter points: Fifita hit Hunter III for a 2-yard touchdown pass at 9:34 — breaking Arizona’s single-season passing TD record — and Quincy Craig (nine carries, 44 yards) added a 1-yard TD run at 5:07. Giovanni Richardson (eight catches, 67 yards), Brandon Phelps (two for 59), Shane King (three for 41), and Isaiah Mizell (three catches for 34 yards plus a 24-yard carry) paced Arizona’s balanced attack.',
+          'Running back Kedrick Reescano finished the possession by sweeping left for a 4-yard touchdown with 1:51 remaining, and Michael Salgado-Medina drilled the extra point to restore a two-score lead at 24–14. Arizona finished with a slim 393–384 edge in total yards and won despite losing two fumbles, holding a 30:46–29:14 time-of-possession margin while earning head coach Brent Brennan his first FBS bowl win with the Wildcats.',
+          'Earlier, after Salgado-Medina’s 26-yard field goal with 34 seconds left in the second quarter broke a scoreless stalemate for a historic 3–0 halftime lead, Arizona erupted for 14 third-quarter points. Fifita rolled out and found Hunter III for a replay-validated 2-yard toe-tap touchdown pass at 9:34 — breaking Arizona’s single-season passing TD record — and Quincy Craig (nine carries, 44 yards) added a 1-yard TD run at 5:07. “Once I broke away, I saw Noah getting flushed out,” Hunter III said. “I locked eyes with him. He gave me a chance to make a play at the end of the day.”',
+          'Giovanni Richardson (eight catches, 67 yards), Brandon Phelps (two for 59), Shane King (three for 41), and Isaiah Mizell (three catches for 34 yards plus a 24-yard carry) paced Arizona’s balanced attack. “All of our lives are better because Noah Fifita played and stayed at the University of Arizona,” Brennan said.',
         ],
       },
       {
-        heading: 'Sheppard Breaks ACC Record as Mahan Shines in First Start',
+        heading: 'Sheppard Breaks ACC Record with 27th TD as Diaz Praises Bowl Spirit',
         paragraphs: [
           'Playing without injured starting quarterback Walker Eget, Duke (7–6) got a gutsy 307-yard, zero-turnover performance from redshirt freshman Dan Mahan (23-of-33) and a record-setting night from sophomore tailback Nate Sheppard. Sheppard opened Duke’s scoring with a 4-yard touchdown run at 1:26 of the third quarter to make it 17–7.',
-          'Midway through the fourth, Duke swung momentum in a flash. After blocking Salgado-Medina’s 42-yard field goal attempt at the 9:17 mark, Mahan fired a 71-yard strike down the middle to Jaivon Solomon (four catches, 96 yards) to the Arizona 4-yard line. On the very next snap, Sheppard dashed in from 4 yards out at 8:45 for his second touchdown — setting the ACC single-season total touchdown record — and Gavin Strange’s PAT cut the deficit to 17–14.',
-          'Missed kicks ultimately haunted the Blue Devils, as Strange finished 0-for-3 on field goals — including two first-half misses and a 51-yard attempt that sailed wide with eight seconds left. Jonah Burton (three catches, 49 yards), Brody Keefe (three for 48), and Jake Taylor (four for 43) joined Solomon as Mahan’s top targets, while linebacker Kendall Johnson led all defenders with 10 tackles (two TFL, one pass breakup) and defensive end Kevin O’Connor posted five stops and a first-quarter strip-sack at the Duke 21. Taye Brown (eight tackles), Malcolm Hartzog Jr. (six tackles, one TFL), Lee Molette III (five), and Jay’Vion Cole (four) anchored Arizona’s defense.',
+          'Midway through the fourth, Duke swung momentum in a flash. After blocking Salgado-Medina’s 42-yard field goal attempt at the 9:17 mark, Mahan fired a 71-yard strike down the middle to Jaivon Solomon (four catches, 96 yards) to the Arizona 4-yard line. On the very next snap, Sheppard dashed in from 4 yards out at 8:45 for his second touchdown — his 27th of the season, breaking the ACC single-season total touchdown record — and Gavin Strange’s PAT cut the deficit to 17–14.',
+          'Sheppard, who declined to opt out despite a standout sophomore campaign, pointed to his teammates afterward. “January this year, I signed a contract to play the 2026–2027 season. I’m a man of my word when it comes to that,” Sheppard said. “The biggest part was that those are my brothers out there.”',
+          'Missed kicks ultimately haunted the Blue Devils, as Strange finished 0-for-3 on field goals — including two first-half misses and a 51-yard attempt that sailed wide with eight seconds left. Jonah Burton (three catches, 49 yards), Brody Keefe (three for 48), and Jake Taylor (four for 43) joined Solomon as Mahan’s top targets, while linebacker Kendall Johnson led all defenders with 10 tackles (two TFL, one pass breakup) and defensive end Kevin O’Connor posted five stops and a first-quarter strip-sack at the Duke 21. Senior linebacker Taye Brown (eight tackles), Malcolm Hartzog Jr. (six tackles, one TFL), Lee Molette III (five), and Jay’Vion Cole (four) anchored an Arizona defense guided by coordinator Danny Gonzales’ “11 to the ball” mantra.',
+          'Even in defeat, Duke head coach Manny Diaz hailed the competitiveness of both sidelines: “People talk about how bowl games don’t matter. Tonight mattered. Everybody played like tonight really mattered.”',
         ],
       },
     ],
@@ -2581,7 +2585,7 @@ export const SD_ARTICLES: Article[] = [
           week: 'Q4 · 8:45',
           date: 'ARIZ 17–14',
           matchup: 'Nate Sheppard 4-yard TD run (2 plays, 75 yds, 0:31)',
-          note: 'Set up by blocked FG & Mahan 71-yd pass to Solomon · ACC single-season TD record',
+          note: 'Set up by blocked FG & Mahan 71-yd pass to Solomon · 27th TD sets ACC single-season record',
         },
         {
           week: 'Q4 · 1:51',
@@ -2610,7 +2614,7 @@ export const SD_ARTICLES: Article[] = [
         {
           url: '/assets/aistudio/image6_66452c3a.jpeg',
           alt: 'Duke running back Nate Sheppard (#20) breaking past a diving Arizona cornerback Jay’Vion Cole (#8)',
-          caption: 'Duke sophomore running back Nate Sheppard (#20), who rushed for two second-half touchdowns to set the ACC single-season TD record, strides past Arizona cornerback Jay’Vion Cole (#8).',
+          caption: 'Duke sophomore running back Nate Sheppard (#20), who rushed for two second-half touchdowns to reach 27 on the season and break the ACC single-season TD record, strides past Arizona cornerback Jay’Vion Cole (#8).',
         },
         {
           url: '/assets/aistudio/image4_f1af654b.jpeg',
@@ -2649,8 +2653,116 @@ export const SD_ARTICLES: Article[] = [
         },
       ],
     },
+    postgameQuotes: {
+      title: '2026 The Onion Holiday Bowl — Postgame Quotes',
+      subtitle: 'Arizona 24, Duke 14 · Snapdragon Stadium | San Diego, Calif. | December 28, 2026',
+      groups: [
+        {
+          teamName: 'Arizona Wildcats',
+          teamCode: 'ARIZ',
+          accentColor: '#ab0520',
+          speakers: [
+            {
+              name: 'Brent Brennan',
+              role: 'University of Arizona Head Coach',
+              quotes: [
+                {
+                  prompt: 'Opening Statement',
+                  text: 'What an incredible week! We want to thank The Onion Holiday Bowl for a first-class experience for our football program. Our fans and our families were here in San Diego all week and it’s been outstanding. Sports San Diego and their hospitality are absolutely second to none. I want to thank our leadership (Director of Athletics) Desireé Reed-Francois and President Garimella. The University of Arizona leadership has given us a chance to build a consistent, winning football program we can all be proud of. I want to thank our fans that traveled here to San Diego for the game and our fans that showed up all season at Casino del Sol Stadium. It’s been a really special year. I give Head Coach Manny Diaz a lot of credit in this game, along with my coaching staff. It was a hard, physical game. Duke is a good football team. We had a slow start with a couple of turnovers early, and when we went into halftime, we settled down. We made adjustments, and we came back out, and we found a way to move the football effectively. Our defense came up with some incredible stops. I think about the history that this team’s made with 10 wins this year. That has only happened five times in the history of Arizona football. It’s something our players, our staff, our fans, and our school can be extremely proud of. Nineteen wins in two seasons is a great example of our red-line culture and what these young men have worked hard to build over the last three years. I want to celebrate our players, these incredible football players, the seniors, and Noah Fifita and his legacy. These guys started here. Noah started here at the University of Arizona, and they wanted to see it through and finish together. To finish with a win in a great bowl game like this is really special. We’re going to enjoy this, and I hope you all do too, because it is a special moment for our football team. It’s a special moment for University of Arizona fans, and we’re going to enjoy the heck out of this. We’re proud of what we’ve accomplished in the last couple of years, and we’re excited about what we’re building moving forward.',
+                },
+                {
+                  prompt: 'On winning his first FBS bowl game with Arizona',
+                  text: 'Winning this bowl game is really impactful. When you lose the last game of the season, it sticks with you until you get to play again. It’s funny because these guys are looking at me saying I’m full of crap because I’m always telling them to play the next play, get over it, and move on. But that part of it feels fantastic. It’s also compounded by the fact that we won 10, and that’s a really special number in college football, and a special number for us at the University of Arizona. That’s a lot more momentum, and when you add what that means for the legacy of the seniors, that makes this win even more impactful for us.',
+                },
+                {
+                  prompt: 'On the final game with QB Noah Fifita',
+                  text: 'Coming off the field with Noah means something to everybody. He’s that unique person that makes everybody feel special. He makes time for everybody. He doesn’t blow people off. That’s just not how he’s built. He might spend a little bit more time with the wideouts, but he’s just as close to the defensive guys. All of our lives are better because Noah Fifita played and stayed at the University of Arizona.',
+                },
+              ],
+            },
+            {
+              name: 'Noah Fifita',
+              role: 'University of Arizona Fifth-Year Senior Quarterback',
+              quotes: [
+                {
+                  prompt: 'On making history with nine or more wins in back-to-back seasons (1974 & 1975)',
+                  text: 'This is such a blessing. I’m so grateful for this team, for Coach Brennan continuing to believe in me and give me a chance. To be a part of this team is something special. We’ll remember this for the rest of our lives. We did something that hasn’t been done in 50 years. We created history.',
+                },
+              ],
+            },
+            {
+              name: 'Chris Hunter III',
+              role: 'University of Arizona Fifth-Year Senior Wide Receiver',
+              quotes: [
+                {
+                  prompt: 'On getting to 10 wins for the season',
+                  text: 'This win is a testament to the coaches and the players all coming together as one. We all had the same mindset. All that mattered to us was getting 10 wins. We had the luxury of being here last year, so we knew the sightseeing and all of that. This year, all we wanted was to win this game, send the guys out the right way, and make history.',
+                },
+                {
+                  prompt: 'On his touchdown',
+                  text: 'I had a corner route and an inside release on the guy. Once I broke away, I saw Noah getting flushed out. I locked eyes with him. He gave me a chance to make a play at the end of the day. I’ve practiced plays like that 100 times, so I trusted him. I fell back on my work ethic and made the play. At first I assumed I was in. I assumed I made the catch, and it was a touchdown, and replay validated that. It’s obviously an amazing feeling to score in general in a game with all these guys because we’re a brotherhood. But it being my last game here, it meant more. The feeling of how happy my teammates were for me is the biggest part. Nobody can take that away from me.',
+                },
+              ],
+            },
+            {
+              name: 'Taye Brown',
+              role: 'University of Arizona Senior Linebacker',
+              quotes: [
+                {
+                  prompt: 'On getting to 10 wins for the season',
+                  text: 'Last year we fell a little short of 10 wins, which was disappointing. This year we really put an emphasis on it throughout bowl week and practices on getting 10 and keeping our foot on the gas, and we did that today. It’s definitely great to be a part of this program.',
+                },
+                {
+                  prompt: 'On the defensive effort',
+                  text: 'Coach Gonzales preaches defensive effort every single week. Our mantra is 11 to the ball and keep him out of the end zone. Going out there and playing with violent intentions and having all 11 hats to the ball sets us up for success every single year.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          teamName: 'Duke Blue Devils',
+          teamCode: 'DUKE',
+          accentColor: '#003087',
+          speakers: [
+            {
+              name: 'Manny Diaz',
+              role: 'Duke University Head Coach',
+              quotes: [
+                {
+                  prompt: 'Opening Statement',
+                  text: 'Congratulations to the University of Arizona. Ten wins is quite an accomplishment for both Brent Brennan and his staff. We’re thankful to everybody at The Onion Holiday Bowl, and what an unbelievable experience it was to be here. I’m really proud of our guys. We gave the Holiday Bowl a game that it’s worthy of with the way that we played the game. We were toe-to-toe. We will always rue our missed opportunities in the game. I don’t know how many possessions we had inside the 40-yard line that came up empty, and I felt like that was ultimately the margin that decided the victory. They made a toe-tap catch in the end zone, an unbelievable play. They had one more play than us, and we had a few more mistakes when we got close that ended up costing us the game when you’re playing a team of Arizona’s quality. There’s a lot of talk about what’s wrong in college football. We spend a lot of time discussing it. It’s very easy to dissect what’s wrong about college football. Tonight, there was a lot right in college football. Their quarterback is what’s right about college football. This guy right here next to me, Nate Sheppard, is what’s right about college football. All those guys that competed on that field tonight are what’s right about college football. It stinks for us to lose, and I hate it, but watching that competition tonight, and both teams playing. People talk about how bowl games don’t matter. Tonight mattered. Everybody played like tonight really mattered. I’m proud of our guys. We’ll kick ourselves for the opportunity we had to beat a really good football team. At the end of the day, we have to own that and congratulate Arizona.',
+                },
+                {
+                  prompt: 'On this year being a testament to Duke’s culture',
+                  text: 'I told the team in the locker room that with the senior class and everything we went through this year, the culture sets the floor. This year is a testament to the culture. The culture is very strong at Duke, and that allows us to play. All the key defensive contributors missing from our lineup and guys who have been key players for us all year are tangible examples of our culture. That’s going to always put us in the fight. That’s what gets us a week in San Diego and a bowl game. Now my responsibility is to get the ceiling higher. I feel good about our plan and the moves we can make so we never lose our culture. That’s what’s going to set the floor, but our ceiling can go a lot higher, and that will happen soon.',
+                },
+                {
+                  prompt: 'On Redshirt Freshman QB Dan Mahan’s first start',
+                  text: 'I’m proud of Dan Mahan in his first start against a very complex defense. They were primarily a man-coverage team. They played us a lot more zones in the first half, which we had not practiced for as much. We had to make some adjustments. When we got those two explosive passing plays, it balanced the game. Dan will learn a lot from this experience. There will be some things he’ll see that he can improve on, but the only way to get better is to get in the game. For that being his first game as a starter, I thought the team rallied around him, and he can be proud of his effort today.',
+                },
+              ],
+            },
+            {
+              name: 'Nate Sheppard',
+              role: 'Duke University Sophomore Running Back',
+              quotes: [
+                {
+                  prompt: 'On not opting out of The Onion Holiday Bowl',
+                  text: 'January this year, I signed a contract to play the 2026-2027 season. I’m a man of my word when it comes to that. I wasn’t going to play 12 games and then miss when we have another opportunity to go play. The biggest part was that those are my brothers out there. Who am I to go out there and not play for those seniors? Who am I to not set an example for those young guys coming after me? Those are the main reasons I had to go out there and play.',
+                },
+                {
+                  prompt: 'On breaking the ACC single-season TD record with two touchdowns tonight, 27 for the season',
+                  text: 'It’s a great accomplishment. There have been a ton of great guys that come out of the ACC, especially some of the running backs. I broke their records today. It’s a testament to this team, especially the O-line, the tight ends, and everybody out there blocking for me and letting me go get that award.',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
     pullQuote:
-      'With Duke closing to 17–14 midway through the fourth quarter, Noah Fifita marched Arizona 75 yards over 13 plays and 6:54 — capped by Kedrick Reescano’s 4-yard TD run — to clinch a 24–14 Holiday Bowl victory and Arizona’s fifth 10-win season.',
+      '“Tonight, there was a lot right in college football. Their quarterback is what’s right about college football. This guy right here next to me, Nate Sheppard, is what’s right about college football. People talk about how bowl games don’t matter. Tonight mattered.” — Duke Head Coach Manny Diaz',
     keyNumbers: [
       { label: 'Final Score', value: 'ARIZ 24–14' },
       { label: 'Noah Fifita', value: '28/34 · 297 Yds' },

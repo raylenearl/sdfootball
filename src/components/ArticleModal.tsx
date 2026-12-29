@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bookmark, Camera, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { Bookmark, Camera, ChevronLeft, ChevronRight, Maximize2, Quote, X } from 'lucide-react';
 import type { Article, Team, TeamId } from '../types';
 import { downloadArticleGraphic } from '../utils/graphicExport';
 import { buildArticleSharePayload } from '../utils/shareUtils';
@@ -36,10 +36,12 @@ export function ArticleModal({
   onClose,
 }: ArticleModalProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [quoteTeamFilter, setQuoteTeamFilter] = useState<string>('ALL');
   const galleryItems = article.gallery?.items ?? [];
 
   useEffect(() => {
     setLightboxIndex(null);
+    setQuoteTeamFilter('ALL');
   }, [article.id]);
 
   useEffect(() => {
@@ -384,6 +386,109 @@ export function ArticleModal({
                   </li>
                 ))}
               </ol>
+            </section>
+          )}
+
+          {article.postgameQuotes && article.postgameQuotes.groups.length > 0 && (
+            <section
+              className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden w-full"
+              aria-label={article.postgameQuotes.title}
+            >
+              <div className="bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 border-b border-[#663333] flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Quote className="w-4 h-4 text-[#f5c542] shrink-0" />
+                  <h2 className="text-sm sm:text-[15px] font-bold tracking-tight font-body truncate">
+                    {article.postgameQuotes.title}
+                  </h2>
+                </div>
+                {article.postgameQuotes.groups.length > 1 && (
+                  <div className="flex items-center gap-1" role="tablist" aria-label="Filter postgame quotes by team">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={quoteTeamFilter === 'ALL'}
+                      onClick={() => setQuoteTeamFilter('ALL')}
+                      className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors cursor-pointer ${
+                        quoteTeamFilter === 'ALL'
+                          ? 'bg-[#663333] text-white'
+                          : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
+                      }`}
+                    >
+                      All
+                    </button>
+                    {article.postgameQuotes.groups.map((group) => (
+                      <button
+                        key={group.teamCode}
+                        type="button"
+                        role="tab"
+                        aria-selected={quoteTeamFilter === group.teamCode}
+                        onClick={() => setQuoteTeamFilter(group.teamCode)}
+                        className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors cursor-pointer ${
+                          quoteTeamFilter === group.teamCode
+                            ? 'bg-[#663333] text-white'
+                            : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
+                        }`}
+                      >
+                        {group.teamName}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {article.postgameQuotes.subtitle && (
+                <div className="px-4 sm:px-5 py-2.5 bg-white border-b border-[#e4e6e8] text-xs text-[#595c60]">
+                  {article.postgameQuotes.subtitle}
+                </div>
+              )}
+              <div className="p-4 sm:p-5 space-y-5">
+                {article.postgameQuotes.groups
+                  .filter(
+                    (group) =>
+                      quoteTeamFilter === 'ALL' || group.teamCode === quoteTeamFilter
+                  )
+                  .map((group) => (
+                    <div key={group.teamCode} className="space-y-3.5">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="w-2.5 h-2.5 rounded-xs shrink-0"
+                          style={{ backgroundColor: group.accentColor }}
+                          aria-hidden="true"
+                        />
+                        <h3 className="text-xs font-bold tracking-[0.06em] uppercase text-[#45484c] font-body">
+                          {group.teamName}
+                        </h3>
+                      </div>
+                      <div className="space-y-3">
+                        {group.speakers.map((speaker) => (
+                          <div
+                            key={`${group.teamCode}-${speaker.name}`}
+                            className="bg-white rounded-lg border border-[#e4e6e8] border-l-4 p-4 sm:p-5 space-y-3.5"
+                            style={{ borderLeftColor: group.accentColor }}
+                          >
+                            <div className="border-b border-[#f0f1f3] pb-2">
+                              <div className="text-sm sm:text-[15px] font-bold text-[#151617]">
+                                {speaker.name}
+                              </div>
+                              <div className="text-xs text-[#595c60]">{speaker.role}</div>
+                            </div>
+                            <div className="space-y-3.5">
+                              {speaker.quotes.map((entry, qIdx) => (
+                                <div key={qIdx} className="space-y-1">
+                                  <div className="text-xs font-semibold text-[#663333]">
+                                    {entry.prompt}
+                                  </div>
+                                  <blockquote className="text-[14px] leading-[1.68] text-[#222427]">
+                                    “{entry.text}”
+                                  </blockquote>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+              </div>
             </section>
           )}
 
