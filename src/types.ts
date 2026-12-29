@@ -126,6 +126,7 @@ export interface StatComparison {
 export interface MediaVideo {
   title: string;
   url: string;
+  embedType?: 'video' | 'instagram';
   poster?: string;
   duration?: string;
   caption: string;

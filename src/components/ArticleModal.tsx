@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bookmark, Camera, ChevronLeft, ChevronRight, Film, Maximize2, X } from 'lucide-react';
+import { Bookmark, Camera, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import type { Article, Team, TeamId } from '../types';
 import { downloadArticleGraphic } from '../utils/graphicExport';
 import { buildArticleSharePayload } from '../utils/shareUtils';
@@ -7,6 +7,7 @@ import { formatLeagueDisplayLabel } from '../utils/sportsLogic';
 import { EditorialVisual } from './EditorialVisual';
 import { CopyLinkButton } from './CopyLinkButton';
 import { DownloadGraphicButton } from './DownloadGraphicButton';
+import { HighlightVideoCard } from './HighlightVideoCard';
 import { ShareButton } from './ShareButton';
 import { SocialShareLinks } from './SocialShareLinks';
 
@@ -255,38 +256,7 @@ export function ArticleModal({
           )}
 
           {article.video && (
-            <section
-              className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden w-full"
-              aria-label={article.video.title}
-            >
-              <div className="bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 border-b border-[#663333] flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Film className="w-4 h-4 text-[#f5c542] shrink-0" />
-                  <h2 className="text-sm sm:text-[15px] font-bold tracking-tight font-body truncate">
-                    {article.video.title}
-                  </h2>
-                </div>
-                {article.video.duration && (
-                  <span className="text-xs font-semibold text-[#f5c542] tabular-nums shrink-0">
-                    {article.video.duration}
-                  </span>
-                )}
-              </div>
-              <div className="bg-black">
-                <video
-                  key={article.video.url}
-                  src={article.video.url}
-                  poster={article.video.poster}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="block w-full aspect-video bg-black object-cover"
-                />
-              </div>
-              <div className="px-4 sm:px-5 py-3 bg-white border-t border-[#e4e6e8] text-xs leading-relaxed text-[#595c60]">
-                {article.video.caption}
-              </div>
-            </section>
+            <HighlightVideoCard video={article.video} className="mt-7" />
           )}
 
           {article.schedule && article.schedule.items.length > 0 && (
