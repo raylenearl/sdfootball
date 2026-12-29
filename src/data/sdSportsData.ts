@@ -2614,7 +2614,7 @@ export const SD_ARTICLES: Article[] = [
       ],
     },
     gallery: {
-      title: 'First-Half Photo Gallery — The Onion Holiday Bowl',
+      title: 'Photo Gallery — The Onion Holiday Bowl',
       subtitle: 'Click any photo to view full screen and browse all nine action frames from Snapdragon Stadium.',
       credit: 'Photo Credit: Nicole Noel Photography',
       items: [
