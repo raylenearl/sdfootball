@@ -2508,11 +2508,11 @@ export const SD_ARTICLES: Article[] = [
     id: 'a-holiday-bowl-halftime-2026',
     league: 'NCAAF',
     categories: ['college'],
-    kicker: 'The Onion Holiday Bowl · 4th Quarter Update & Photo Gallery',
-    title: 'Arizona opens 17–7 fourth-quarter lead over Duke after 21-point third-quarter burst in The Onion Holiday Bowl',
-    deck: 'After a historic 3–0 first half, Noah Fifita and Quincy Craig spark a 14-point Arizona third quarter before Nate Sheppard answers from 4 yards out for Duke at Snapdragon Stadium — plus our 9-photo Nicole Noel Photography gallery.',
+    kicker: 'The Onion Holiday Bowl · Final Recap & Photo Gallery',
+    title: 'Fifita leads clinching 75-yard drive as #14 Arizona holds off Duke 24–14 in The Onion Holiday Bowl',
+    deck: 'After a historic 3–0 first half and Nate Sheppard’s record-setting fourth-quarter rally, Noah Fifita engineers a 13-play, 6:54 game-sealing touchdown march capped by Kedrick Reescano to give Arizona its fifth 10-win season at Snapdragon Stadium — plus our 9-photo Nicole Noel Photography gallery.',
     publishedAgo: 'Dec 28, 2026',
-    readTime: '4 min read',
+    readTime: '5 min read',
     sourceName: 'San Diego Football Network',
     visualKey: 'holiday-bowl-halftime-2026',
     imageUrl: '/assets/aistudio/image0_da7b7c4a.jpeg',
@@ -2521,36 +2521,37 @@ export const SD_ARTICLES: Article[] = [
     caption: 'Duke wide receiver Jonah Burton (#6) delivers a stiff-arm to Arizona safety Lee Molette III (#17) along the sideline during The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
     isLead: true,
     body: [
-      'MISSION VALLEY — After defenses produced the lowest-scoring first half in Holiday Bowl history, both offenses broke through after the break at Snapdragon Stadium as #14 Arizona carried a 17–7 lead over Duke into the fourth quarter of the 47th annual The Onion Holiday Bowl.',
-      'Arizona opened the third quarter with two straight touchdown drives to stretch its 3–0 halftime edge to 17–0. Senior quarterback Noah Fifita capped the opening surge by hitting Chris Hunter III for a 2-yard touchdown pass at the 9:34 mark of the third quarter, and running back Quincy Craig punched in a 1-yard rushing score with 5:07 left in the period, with Michael Salgado-Medina converting both extra points.',
-      'Duke refused to fold, answering with its first touchdown of the afternoon late in the third quarter. Sophomore running back Nate Sheppard powered into the end zone from 4 yards out with 1:26 remaining in the third, and kicker Gavin Strange — who had missed two first-half field goals — split the uprights on the extra point to pull the Blue Devils within 17–7 heading to the final frame.',
-      'Through early fourth-quarter action (11:13 remaining), Arizona held a 318–250 advantage in total yards behind Fifita’s 23-of-29, 260-yard passing effort (1 TD, 0 INT), while redshirt freshman Dan Mahan stayed turnover-free in his first career start for Duke at 15-of-23 for 177 yards.',
+      'MISSION VALLEY — What began as the lowest-scoring first half in Holiday Bowl history ended in fourth-quarter theater at Snapdragon Stadium, as #14 Arizona held off a furious Duke comeback to claim a 24–14 victory in the 47th annual The Onion Holiday Bowl on Monday night.',
+      'The win lifted Arizona to 10–3 — just the fifth 10-win season in program history — in senior quarterback Noah Fifita’s final game as a Wildcat. Fifita completed 28 of 34 passes for 297 yards and a touchdown without an interception, breaking Arizona’s single-season passing touchdown record while engineering a back-breaking 13-play, 75-yard drive spanning 6:54 late in the fourth quarter to put Duke away.',
+      'After Arizona surged ahead 17–0 in the third quarter on Fifita’s 2-yard touchdown pass to Chris Hunter III and Quincy Craig’s 1-yard scoring run, Duke (7–6) roared back behind sophomore running back Nate Sheppard and redshirt freshman quarterback Dan Mahan (23-of-33, 307 yards, 0 INT in his first career start). Sheppard scored twice from 4 yards out — setting the ACC single-season total touchdown record — including a fourth-quarter score sparked by a blocked field goal and Mahan’s 71-yard bomb to Jaivon Solomon that trimmed Arizona’s lead to 17–14 with 8:45 left.',
+      'Fifita immediately responded with his defining drive, finding Hunter III for a crucial 21-yard gain before Kedrick Reescano punched in a 4-yard touchdown with 1:51 remaining to seal the 24–14 final.',
     ],
     sections: [
       {
         paragraphs: [
-          'MISSION VALLEY — A 3–0 defensive slugfest gave way to a 21-point third-quarter eruption at Snapdragon Stadium on Monday afternoon, leaving #14 Arizona ahead of Duke 17–7 early in the fourth quarter (11:13 remaining) of the 47th annual The Onion Holiday Bowl.',
-          'After Michael Salgado-Medina’s 26-yard field goal with 34 seconds left in the second quarter gave Arizona the lowest-scoring halftime edge in Holiday Bowl history, both sidelines found the end zone in a brisk third period.',
+          'MISSION VALLEY — After 30 minutes of gridlock produced the lowest-scoring first half in Holiday Bowl history, #14 Arizona and Duke traded punches down the stretch at Snapdragon Stadium before Noah Fifita delivered the final blow in a 24–14 Wildcats victory on Monday night.',
+          'The triumph gave Arizona (10–3) only the fifth 10-win season in school history and sent Fifita out as a bowl champion after completing 28 of 34 throws for 297 yards and a touchdown with zero interceptions.',
         ],
       },
       {
-        heading: 'Fifita and Craig Ignite a 14-Point Arizona Third Quarter',
+        heading: 'Fifita’s 6:54 Clinching March Seals 10-Win Milestone',
         paragraphs: [
-          'Playing his final game in an Arizona uniform, senior quarterback Noah Fifita took command right out of the locker room. Fifita hit Chris Hunter III for a 2-yard touchdown pass with 9:34 remaining in the third quarter to push the Wildcats’ lead to 10–0, and running back Quincy Craig finished off Arizona’s next scoring march with a 1-yard touchdown run at the 5:07 mark (Salgado-Medina PAT) for a 17–0 cushion.',
-          'Early in the fourth quarter, Fifita was 23-of-29 passing for 260 yards with a touchdown and zero interceptions, spreading throws to Brandon Phelps (two catches, 59 yards), Giovanni Richardson (six catches, 51 yards), Shane King (three catches, 41 yards), and Isaiah Mizell (three catches, 34 yards, plus a 24-yard carry). Craig led Arizona’s rushing attack with 35 yards and a score on eight carries as the Wildcats outgained Duke 318–250 despite losing two fumbles.',
+          'With its once-commanding 17–0 third-quarter cushion trimmed to 17–14 midway through the fourth quarter, Arizona put the ball in Fifita’s hands at its own 25-yard line with 8:45 remaining. The senior signal-caller calmly dissected Duke’s defense across a 13-play, 75-yard drive that chewed up 6:54 of game clock, highlighted by a clutch 21-yard strike to Chris Hunter III to the Duke 26.',
+          'Running back Kedrick Reescano finished the possession by sweeping left for a 4-yard touchdown with 1:51 remaining, and Michael Salgado-Medina drilled the extra point to restore a two-score lead at 24–14. Arizona finished with a slim 393–384 edge in total yards and won despite losing two fumbles, holding a 30:46–29:14 time-of-possession margin.',
+          'Earlier, after Salgado-Medina’s 26-yard field goal with 34 seconds left in the second quarter broke a scoreless stalemate for a historic 3–0 halftime lead, Arizona erupted for 14 third-quarter points: Fifita hit Hunter III for a 2-yard touchdown pass at 9:34 — breaking Arizona’s single-season passing TD record — and Quincy Craig (nine carries, 44 yards) added a 1-yard TD run at 5:07. Giovanni Richardson (eight catches, 67 yards), Brandon Phelps (two for 59), Shane King (three for 41), and Isaiah Mizell (three catches for 34 yards plus a 24-yard carry) paced Arizona’s balanced attack.',
         ],
       },
       {
-        heading: 'Sheppard Answers for Duke After Historic First-Half Defensive Stand',
+        heading: 'Sheppard Breaks ACC Record as Mahan Shines in First Start',
         paragraphs: [
-          'Duke stayed within striking distance by answering Arizona’s third-quarter blitz before the period ended. Sophomore running back Nate Sheppard capped the Blue Devils’ breakthrough drive with a 4-yard touchdown run with 1:26 left in the third quarter, and Gavin Strange added the PAT — bouncing back after missing two first-half field goals — to make it 17–7.',
-          'Making his first career start in place of injured starter Walker Eget, redshirt freshman Dan Mahan kept Duke clean through three quarters and into the fourth, completing 15 of 23 throws for 177 yards with zero turnovers. Jonah Burton (three catches, 49 yards, long of 38), Brody Keefe (two catches, 42 yards), and Jaivon Solomon (three catches, 25 yards) led Duke’s receiving corps alongside Sheppard’s 50 rushing yards and a touchdown on 15 carries.',
-          'Defensively, Duke linebacker Kendall Johnson paced all tacklers with eight stops (one TFL, one pass breakup), Will Felder Jr. added five tackles, and defensive end Kevin O’Connor posted five stops and his pivotal first-quarter strip-sack of Fifita at the Duke 21-yard line. Arizona’s defense countered with five tackles apiece from Lee Molette III, Taye Brown, and Malcolm Hartzog Jr., plus four stops from cornerback Jay’Vion Cole.',
+          'Playing without injured starting quarterback Walker Eget, Duke (7–6) got a gutsy 307-yard, zero-turnover performance from redshirt freshman Dan Mahan (23-of-33) and a record-setting night from sophomore tailback Nate Sheppard. Sheppard opened Duke’s scoring with a 4-yard touchdown run at 1:26 of the third quarter to make it 17–7.',
+          'Midway through the fourth, Duke swung momentum in a flash. After blocking Salgado-Medina’s 42-yard field goal attempt at the 9:17 mark, Mahan fired a 71-yard strike down the middle to Jaivon Solomon (four catches, 96 yards) to the Arizona 4-yard line. On the very next snap, Sheppard dashed in from 4 yards out at 8:45 for his second touchdown — setting the ACC single-season total touchdown record — and Gavin Strange’s PAT cut the deficit to 17–14.',
+          'Missed kicks ultimately haunted the Blue Devils, as Strange finished 0-for-3 on field goals — including two first-half misses and a 51-yard attempt that sailed wide with eight seconds left. Jonah Burton (three catches, 49 yards), Brody Keefe (three for 48), and Jake Taylor (four for 43) joined Solomon as Mahan’s top targets, while linebacker Kendall Johnson led all defenders with 10 tackles (two TFL, one pass breakup) and defensive end Kevin O’Connor posted five stops and a first-quarter strip-sack at the Duke 21. Taye Brown (eight tackles), Malcolm Hartzog Jr. (six tackles, one TFL), Lee Molette III (five), and Jay’Vion Cole (four) anchored Arizona’s defense.',
         ],
       },
     ],
     schedule: {
-      title: '2026 The Onion Holiday Bowl — Live Scoring & Box Summary (4th Q · 11:13: ARIZ 17, DUKE 7)',
+      title: '2026 The Onion Holiday Bowl — Final Scoring & Box Summary (ARIZ 24, DUKE 14)',
       items: [
         {
           week: 'Q2 · 0:34',
@@ -2562,7 +2563,7 @@ export const SD_ARTICLES: Article[] = [
           week: 'Q3 · 9:34',
           date: 'ARIZ 10–0',
           matchup: 'Noah Fifita 2-yard TD pass to Chris Hunter III',
-          note: 'Michael Salgado-Medina XP good',
+          note: 'Salgado-Medina XP good · Sets Arizona single-season passing TD record',
         },
         {
           week: 'Q3 · 5:07',
@@ -2574,25 +2575,31 @@ export const SD_ARTICLES: Article[] = [
           week: 'Q3 · 1:26',
           date: 'ARIZ 17–7',
           matchup: 'Nate Sheppard 4-yard TD run',
-          note: 'Gavin Strange XP good · Duke answers late in Q3',
+          note: 'Gavin Strange XP good',
         },
         {
-          week: 'TOTAL YDS',
-          date: '4TH QTR',
-          matchup: 'Arizona 318 yards (260 pass, 58 rush) · Duke 250 yards (177 pass, 73 rush)',
-          note: 'Turnovers: Arizona 2 (2 fumbles lost), Duke 0',
+          week: 'Q4 · 8:45',
+          date: 'ARIZ 17–14',
+          matchup: 'Nate Sheppard 4-yard TD run (2 plays, 75 yds, 0:31)',
+          note: 'Set up by blocked FG & Mahan 71-yd pass to Solomon · ACC single-season TD record',
         },
         {
-          week: 'LEADERS',
-          date: '4TH QTR',
-          matchup: 'Fifita 23/29, 260 yds, TD · Mahan 15/23, 177 yds · Sheppard 15 car, 50 yds, TD',
-          note: 'ARIZ rec: Phelps 59 yds, Richardson 6 rec, 51 yds · DUKE rec: Burton 49 yds, Keefe 42 yds',
+          week: 'Q4 · 1:51',
+          date: 'ARIZ 24–14',
+          matchup: 'Kedrick Reescano 4-yard TD run (13 plays, 75 yds, 6:54)',
+          note: 'Salgado-Medina XP good · Clinches Arizona’s 10th win of 2026',
+        },
+        {
+          week: 'FINAL STATS',
+          date: 'FINAL',
+          matchup: 'Total Yds: ARIZ 393 (297 pass, 96 rush) · DUKE 384 (307 pass, 77 rush)',
+          note: 'Fifita 28/34, 297 yds, TD · Mahan 23/33, 307 yds · Sheppard 16 car, 54 yds, 2 TD',
         },
       ],
     },
     gallery: {
       title: 'First-Half Photo Gallery — The Onion Holiday Bowl',
-      subtitle: 'Click any photo to view full screen and browse all nine first-half action frames from Snapdragon Stadium.',
+      subtitle: 'Click any photo to view full screen and browse all nine action frames from Snapdragon Stadium.',
       credit: 'Photo Credit: Nicole Noel Photography',
       items: [
         {
@@ -2603,7 +2610,7 @@ export const SD_ARTICLES: Article[] = [
         {
           url: '/assets/aistudio/image6_66452c3a.jpeg',
           alt: 'Duke running back Nate Sheppard (#20) breaking past a diving Arizona cornerback Jay’Vion Cole (#8)',
-          caption: 'Duke sophomore running back Nate Sheppard (#20), who later scored on a 4-yard third-quarter TD run, strides past a diving Arizona cornerback Jay’Vion Cole (#8).',
+          caption: 'Duke sophomore running back Nate Sheppard (#20), who rushed for two second-half touchdowns to set the ACC single-season TD record, strides past Arizona cornerback Jay’Vion Cole (#8).',
         },
         {
           url: '/assets/aistudio/image4_f1af654b.jpeg',
@@ -2618,7 +2625,7 @@ export const SD_ARTICLES: Article[] = [
         {
           url: '/assets/aistudio/image2_5e97e572.jpeg',
           alt: 'Duke wide receiver Jonah Burton (#6) fending off Arizona safety Lee Molette III (#17) in the open field',
-          caption: 'Jonah Burton (#6) fights through contact against Lee Molette III (#17) as Duke’s leading receiver picks up extra yardage in the open field.',
+          caption: 'Jonah Burton (#6) fights through contact against Lee Molette III (#17) on his way to 49 receiving yards on three catches.',
         },
         {
           url: '/assets/aistudio/image5_de93303d.jpeg',
@@ -2643,12 +2650,12 @@ export const SD_ARTICLES: Article[] = [
       ],
     },
     pullQuote:
-      'After a historic 3–0 first half, Noah Fifita’s touchdown pass to Chris Hunter III and Quincy Craig’s 1-yard score powered Arizona to a 17–0 lead before Nate Sheppard answered for Duke late in the third.',
+      'With Duke closing to 17–14 midway through the fourth quarter, Noah Fifita marched Arizona 75 yards over 13 plays and 6:54 — capped by Kedrick Reescano’s 4-yard TD run — to clinch a 24–14 Holiday Bowl victory and Arizona’s fifth 10-win season.',
     keyNumbers: [
-      { label: '4th Qtr Score', value: 'ARIZ 17–7' },
-      { label: 'Noah Fifita', value: '23/29 · 260 Yds' },
-      { label: 'Total Yards', value: 'ARIZ 318–250' },
-      { label: '3rd Qtr Scoring', value: 'ARIZ 14, DUKE 7' },
+      { label: 'Final Score', value: 'ARIZ 24–14' },
+      { label: 'Noah Fifita', value: '28/34 · 297 Yds' },
+      { label: 'Dan Mahan', value: '23/33 · 307 Yds' },
+      { label: 'Total Yards', value: 'ARIZ 393–384' },
     ],
   },
   {

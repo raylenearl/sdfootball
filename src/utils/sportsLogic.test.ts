@@ -1076,21 +1076,25 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
     ...(recap.schedule?.items.flatMap((i) => [i.week, i.date, i.matchup, i.note ?? '']) ?? []),
   ].join(' ');
   for (const phrase of [
-    '17–7',
+    '24–14',
     '3–0',
     'Michael Salgado-Medina',
     '26-yard',
     'Noah Fifita',
+    '297',
     'Chris Hunter III',
     'Quincy Craig',
+    'Kedrick Reescano',
     'Dan Mahan',
+    '307',
     'Nate Sheppard',
-    '4-yard',
+    'Jaivon Solomon',
+    '71-yard',
     'Jonah Burton',
     'Kevin O’Connor',
     'Isaiah Mizell',
-    '318',
-    '250',
+    '393',
+    '384',
   ]) {
     assert.ok(fullText.includes(phrase), `Expected Holiday Bowl story to mention "${phrase}"`);
   }

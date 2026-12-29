@@ -181,9 +181,9 @@ const GRAPHIC_META: Record<
   'holiday-bowl-halftime-2026': {
     bg: 'linear-gradient(135deg, #0c1f4a 0%, #003087 48%, #ab0520 100%)',
     accent: '#f5c542',
-    label: 'THE ONION HOLIDAY BOWL · 4TH QUARTER',
-    bigStat: 'ARIZ 17, DUKE 7',
-    statLabel: 'Fifita 260 Yds, TD · Craig 1-Yd TD · Sheppard 4-Yd TD · 21-Pt 3rd Qtr',
+    label: 'THE ONION HOLIDAY BOWL · FINAL',
+    bigStat: 'ARIZ 24, DUKE 14',
+    statLabel: 'Fifita 297 Yds, TD · Reescano Seals 10th Win · Sheppard 2 TD (ACC Record)',
     venue: 'Snapdragon Stadium',
   },
 };
