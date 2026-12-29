@@ -239,23 +239,6 @@ export interface Article {
     subtitle?: string;
     items: { name: string; school: string; classYear: string }[];
   };
-  postgameQuotes?: {
-    title: string;
-    subtitle?: string;
-    groups: {
-      teamName: string;
-      teamCode: string;
-      accentColor: string;
-      speakers: {
-        name: string;
-        role: string;
-        quotes: {
-          prompt: string;
-          text: string;
-        }[];
-      }[];
-    }[];
-  };
   pullQuote?: string;
   keyNumbers?: { label: string; value: string }[];
 }

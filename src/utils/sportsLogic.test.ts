@@ -1097,33 +1097,13 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
     '393',
     '384',
     '27',
-  ]) {
-    assert.ok(fullText.includes(phrase), `Expected Holiday Bowl story to mention "${phrase}"`);
-  }
-
-  assert.ok(recap.postgameQuotes, 'Expected postgameQuotes on Holiday Bowl recap');
-  assert.equal(recap.postgameQuotes.groups.length, 2);
-  const allSpeakers = recap.postgameQuotes.groups.flatMap((g) => g.speakers.map((s) => s.name));
-  assert.deepEqual(allSpeakers, [
-    'Brent Brennan',
-    'Noah Fifita',
-    'Chris Hunter III',
-    'Taye Brown',
-    'Manny Diaz',
-    'Nate Sheppard',
-  ]);
-  const allQuoteText = recap.postgameQuotes.groups
-    .flatMap((g) => g.speakers.flatMap((s) => s.quotes.map((q) => q.text)))
-    .join(' ');
-  for (const phrase of [
     'red-line culture',
     'hasn’t been done in 50 years',
-    'replay validated that',
     '11 to the ball',
     'Tonight mattered',
     'man of my word',
   ]) {
-    assert.ok(allQuoteText.includes(phrase), `Expected postgame quotes to include "${phrase}"`);
+    assert.ok(fullText.includes(phrase), `Expected Holiday Bowl story to mention "${phrase}"`);
   }
 
   const route = parseAppRoute('/articles/2026-onion-holiday-bowl-halftime-recap-photo-gallery', {
