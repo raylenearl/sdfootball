@@ -1076,19 +1076,23 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
     ...(recap.schedule?.items.flatMap((i) => [i.week, i.date, i.matchup, i.note ?? '']) ?? []),
   ].join(' ');
   for (const phrase of [
+    '17–7',
     '3–0',
     'Michael Salgado-Medina',
     '26-yard',
     'Noah Fifita',
+    'Chris Hunter III',
+    'Quincy Craig',
     'Dan Mahan',
     'Nate Sheppard',
+    '4-yard',
     'Jonah Burton',
     'Kevin O’Connor',
     'Isaiah Mizell',
-    '161',
-    '148',
+    '318',
+    '250',
   ]) {
-    assert.ok(fullText.includes(phrase), `Expected Holiday Bowl halftime recap to mention "${phrase}"`);
+    assert.ok(fullText.includes(phrase), `Expected Holiday Bowl story to mention "${phrase}"`);
   }
 
   const route = parseAppRoute('/articles/2026-onion-holiday-bowl-halftime-recap-photo-gallery', {

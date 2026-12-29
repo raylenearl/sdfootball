@@ -181,9 +181,9 @@ const GRAPHIC_META: Record<
   'holiday-bowl-halftime-2026': {
     bg: 'linear-gradient(135deg, #0c1f4a 0%, #003087 48%, #ab0520 100%)',
     accent: '#f5c542',
-    label: 'THE ONION HOLIDAY BOWL · HALFTIME',
-    bigStat: 'ARIZ 3, DUKE 0',
-    statLabel: 'Salgado-Medina 26-Yd FG (0:34 Q2) · Lowest-Scoring 1st Half in Bowl History',
+    label: 'THE ONION HOLIDAY BOWL · 4TH QUARTER',
+    bigStat: 'ARIZ 17, DUKE 7',
+    statLabel: 'Fifita 260 Yds, TD · Craig 1-Yd TD · Sheppard 4-Yd TD · 21-Pt 3rd Qtr',
     venue: 'Snapdragon Stadium',
   },
 };
