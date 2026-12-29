@@ -188,7 +188,8 @@ export type ArticleVisualKey =
   | 'sdsu-2027-noncon'
   | 'poinsettia-bowl-recap'
   | 'sdsu-hawaii-bowl-recap'
-  | 'sdfnl-all-star-2026-recap';
+  | 'sdfnl-all-star-2026-recap'
+  | 'holiday-bowl-halftime-2026';
 
 export interface Article {
   id: string;
@@ -219,6 +220,16 @@ export interface Article {
       caption: string;
     };
   }[];
+  gallery?: {
+    title: string;
+    subtitle?: string;
+    credit: string;
+    items: {
+      url: string;
+      alt: string;
+      caption: string;
+    }[];
+  };
   schedule?: {
     title: string;
     items: { week: string; date: string; matchup: string; note?: string }[];

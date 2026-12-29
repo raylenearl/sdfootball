@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Bookmark, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Bookmark, Camera, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import type { Article, Team, TeamId } from '../types';
 import { downloadArticleGraphic } from '../utils/graphicExport';
 import { buildArticleSharePayload } from '../utils/shareUtils';
@@ -35,13 +35,48 @@ export function ArticleModal({
   onSelectTeam,
   onClose,
 }: ArticleModalProps) {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const galleryItems = article.gallery?.items ?? [];
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [article.id]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (lightboxIndex !== null && galleryItems.length > 0) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          setLightboxIndex(null);
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setLightboxIndex((prev) =>
+            prev === null ? 0 : (prev + 1) % galleryItems.length
+          );
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setLightboxIndex((prev) =>
+            prev === null
+              ? 0
+              : (prev - 1 + galleryItems.length) % galleryItems.length
+          );
+          return;
+        }
+        return;
+      }
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, lightboxIndex, galleryItems.length]);
+
+  const activeLightboxPhoto =
+    lightboxIndex !== null ? galleryItems[lightboxIndex] ?? null : null;
 
   return (
     <div
@@ -261,6 +296,68 @@ export function ArticleModal({
             </section>
           )}
 
+          {article.gallery && article.gallery.items.length > 0 && (
+            <section
+              className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden w-full"
+              aria-label={article.gallery.title}
+            >
+              <div className="bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 border-b border-[#663333] flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Camera className="w-4 h-4 text-[#f5c542] shrink-0" />
+                  <h2 className="text-sm sm:text-[15px] font-bold tracking-tight font-body truncate">
+                    {article.gallery.title}
+                  </h2>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-white/80">
+                  <span className="font-semibold text-[#f5c542] tabular-nums">
+                    {article.gallery.items.length} Photos
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.gallery.credit}</span>
+                </div>
+              </div>
+              {article.gallery.subtitle && (
+                <div className="px-4 sm:px-5 py-2.5 bg-white border-b border-[#e4e6e8] text-xs text-[#595c60]">
+                  {article.gallery.subtitle}
+                </div>
+              )}
+              <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {article.gallery.items.map((photo, idx) => (
+                  <button
+                    key={photo.url}
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    aria-label={`View gallery photo ${idx + 1} of ${article.gallery!.items.length}: ${photo.alt}`}
+                    className="group bg-white rounded-lg border border-[#e4e6e8] overflow-hidden text-left flex flex-col hover:border-[#663333]/60 hover:shadow-md transition-all cursor-pointer"
+                  >
+                    <div className="relative aspect-[3/2] w-full bg-[#151617] overflow-hidden">
+                      <img
+                        src={photo.url}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/70 text-[11px] font-semibold text-white tabular-nums">
+                        {String(idx + 1).padStart(2, '0')} / {String(article.gallery!.items.length).padStart(2, '0')}
+                      </span>
+                      <span className="absolute bottom-2 right-2 p-1.5 rounded bg-black/65 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                    <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                      <p className="text-xs leading-relaxed text-[#222427]">
+                        {photo.caption}
+                      </p>
+                      <span className="text-[11px] font-semibold text-[#663333]">
+                        {article.gallery!.credit}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {article.honorees && article.honorees.items.length > 0 && (
             <section className="mt-7 rounded-lg border border-[#dcdee0] bg-[#f8f9fa] overflow-hidden w-full">
               <div className="bg-[#2b2c2d] text-white px-4 sm:px-5 py-3 border-b border-[#663333] flex flex-wrap items-baseline justify-between gap-2">
@@ -351,6 +448,95 @@ export function ArticleModal({
           )}
         </article>
       </div>
+
+      {activeLightboxPhoto && lightboxIndex !== null && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-xs flex flex-col justify-between p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo ${lightboxIndex + 1} of ${galleryItems.length}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            setLightboxIndex(null);
+          }}
+        >
+          <div
+            className="flex items-center justify-between gap-4 text-white max-w-6xl w-full mx-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm min-w-0">
+              <span className="font-display font-bold text-[#f5c542] tabular-nums shrink-0">
+                {lightboxIndex + 1} / {galleryItems.length}
+              </span>
+              <span className="text-white/50" aria-hidden="true">·</span>
+              <span className="truncate font-medium text-white/90">
+                {article.gallery?.title}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              aria-label="Close photo viewer"
+              className="p-2 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div
+            className="relative flex-1 flex items-center justify-center my-4 min-h-0 max-w-6xl w-full mx-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {galleryItems.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(
+                    (lightboxIndex - 1 + galleryItems.length) % galleryItems.length
+                  )
+                }
+                aria-label="Previous photo"
+                className="absolute left-0 sm:left-2 z-10 p-2.5 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+            )}
+
+            <img
+              src={activeLightboxPhoto.url}
+              alt={activeLightboxPhoto.alt}
+              className="max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-2xl"
+            />
+
+            {galleryItems.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex((lightboxIndex + 1) % galleryItems.length)
+                }
+                aria-label="Next photo"
+                className="absolute right-0 sm:right-2 z-10 p-2.5 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            )}
+          </div>
+
+          <div
+            className="max-w-4xl w-full mx-auto text-center space-y-1.5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-sm sm:text-[15px] leading-relaxed text-white/95">
+              {activeLightboxPhoto.caption}
+            </p>
+            {article.gallery?.credit && (
+              <p className="text-xs font-semibold text-[#f5c542]">
+                {article.gallery.credit}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

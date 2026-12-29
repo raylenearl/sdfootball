@@ -895,6 +895,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   assert.deepEqual(
     ordered.slice(0, 10).map((a) => a.id),
     [
+      'a-holiday-bowl-halftime-2026',
       'a-sdfnl-all-star-recap-2026',
       'a-sdsu-hawaii-bowl-recap-2026',
       'a-poinsettia-bowl-recap-2026',
@@ -904,7 +905,6 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
       'a-sd-bowl-week',
       'a-sdsu-fb-pac12',
       'a-sdfn-top26-dl-2026',
-      'a-sdfn-cif-state-dec-2026',
     ]
   );
 
@@ -924,7 +924,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-sdfnl-all-star-recap-2026', 'Source SD_ARTICLES order must not be mutated');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-holiday-bowl-halftime-2026', 'Source SD_ARTICLES order must not be mutated');
 });
 
 test('2026 Sheraton Hawaii Bowl final game record and postgame recap highlight verified stats and local San Diego high school standouts', () => {
@@ -1034,6 +1034,71 @@ test('2026 SDFNL All-Star Game final box score and recap match verified roster s
   });
   assert.equal(route.kind, 'article');
   assert.equal(route.articleId, 'a-sdfnl-all-star-recap-2026');
+});
+
+test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography gallery are verified on disk and routable', () => {
+  const recap = SD_ARTICLES.find((a) => a.id === 'a-holiday-bowl-halftime-2026');
+  assert.ok(recap, 'Expected a-holiday-bowl-halftime-2026 in SD_ARTICLES');
+  assert.equal(recap.league, 'NCAAF');
+  assert.equal(recap.publishedAgo, 'Dec 28, 2026');
+  assert.equal(recap.visualKey, 'holiday-bowl-halftime-2026');
+  assert.equal(recap.isLead, true);
+  assert.ok(recap.caption.includes('Photo Credit: Nicole Noel Photography'));
+  assert.ok(recap.gallery, 'Expected a photo gallery on the Holiday Bowl halftime recap');
+  assert.equal(recap.gallery.credit, 'Photo Credit: Nicole Noel Photography');
+  assert.equal(recap.gallery.items.length, 9);
+
+  const expectedPhotos = [
+    '/assets/aistudio/image0_da7b7c4a.jpeg',
+    '/assets/aistudio/image1_e62f548e.jpeg',
+    '/assets/aistudio/image2_5e97e572.jpeg',
+    '/assets/aistudio/image3_b9660fc2.jpeg',
+    '/assets/aistudio/image4_f1af654b.jpeg',
+    '/assets/aistudio/image5_de93303d.jpeg',
+    '/assets/aistudio/image6_66452c3a.jpeg',
+    '/assets/aistudio/image7_2d74f8e1.jpeg',
+    '/assets/aistudio/image8_a38b8210.jpeg',
+  ];
+
+  const galleryUrls = recap.gallery.items.map((item) => item.url);
+  for (const url of expectedPhotos) {
+    assert.ok(galleryUrls.includes(url), `Expected gallery to include ${url}`);
+    const diskPath = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
+    assert.ok(fs.existsSync(diskPath), `Expected gallery photo on disk: ${diskPath}`);
+    assert.ok(fs.statSync(diskPath).size > 10000, `Expected non-empty photo file: ${diskPath}`);
+  }
+
+  const fullText = [
+    recap.title,
+    recap.deck,
+    ...recap.body,
+    ...(recap.sections?.flatMap((s) => [s.heading ?? '', ...s.paragraphs]) ?? []),
+    ...(recap.schedule?.items.flatMap((i) => [i.week, i.date, i.matchup, i.note ?? '']) ?? []),
+  ].join(' ');
+  for (const phrase of [
+    '3–0',
+    'Michael Salgado-Medina',
+    '26-yard',
+    'Noah Fifita',
+    'Dan Mahan',
+    'Nate Sheppard',
+    'Jonah Burton',
+    'Kevin O’Connor',
+    'Isaiah Mizell',
+    '161',
+    '148',
+  ]) {
+    assert.ok(fullText.includes(phrase), `Expected Holiday Bowl halftime recap to mention "${phrase}"`);
+  }
+
+  const route = parseAppRoute('/articles/2026-onion-holiday-bowl-halftime-recap-photo-gallery', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-holiday-bowl-halftime-2026');
 });
 
 

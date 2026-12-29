@@ -33,6 +33,10 @@ const VISUAL_BADGE_CODES: Record<string, { code: string; name: string }[]> = {
     { code: 'SDSU', name: 'San Diego State Aztecs' },
     { code: 'UNLV', name: 'UNLV Rebels' },
   ],
+  'holiday-bowl-halftime-2026': [
+    { code: 'DUKE', name: 'Duke Blue Devils' },
+    { code: 'ARIZ', name: 'Arizona Wildcats' },
+  ],
 };
 
 const GRAPHIC_META: Record<
@@ -173,6 +177,14 @@ const GRAPHIC_META: Record<
     bigStat: 'BLUE 28, RED 21',
     statLabel: 'Roa 3 TD Passes · Joseph 3 TD Catches · 4th-Down Winner (1:22)',
     venue: 'Mission Bay H.S.',
+  },
+  'holiday-bowl-halftime-2026': {
+    bg: 'linear-gradient(135deg, #0c1f4a 0%, #003087 48%, #ab0520 100%)',
+    accent: '#f5c542',
+    label: 'THE ONION HOLIDAY BOWL · HALFTIME',
+    bigStat: 'ARIZ 3, DUKE 0',
+    statLabel: 'Salgado-Medina 26-Yd FG (0:34 Q2) · Lowest-Scoring 1st Half in Bowl History',
+    venue: 'Snapdragon Stadium',
   },
 };
 

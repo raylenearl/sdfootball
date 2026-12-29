@@ -2505,6 +2505,140 @@ export const SD_GAMES: Game[] = [
 
 export const SD_ARTICLES: Article[] = [
   {
+    id: 'a-holiday-bowl-halftime-2026',
+    league: 'NCAAF',
+    categories: ['college'],
+    kicker: 'The Onion Holiday Bowl · Halftime Recap & Photo Gallery',
+    title: 'Defenses dominate historic first half as Arizona edges Duke 3–0 at halftime of The Onion Holiday Bowl',
+    deck: 'Michael Salgado-Medina’s 26-yard field goal with 34 seconds left in the second quarter breaks a scoreless deadlock in the lowest-scoring opening half in Holiday Bowl history — plus a 9-photo first-half gallery from Snapdragon Stadium.',
+    publishedAgo: 'Dec 28, 2026',
+    readTime: '4 min read',
+    sourceName: 'San Diego Football Network',
+    visualKey: 'holiday-bowl-halftime-2026',
+    imageUrl: '/assets/aistudio/image0_da7b7c4a.jpeg',
+    imageObjectPosition: 'object-[50%_22%]',
+    imageAlt: 'Duke wide receiver Jonah Burton (#6) stiff-arming Arizona safety Lee Molette III (#17) along the sideline during the first half of The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
+    caption: 'Duke wide receiver Jonah Burton (#6) delivers a stiff-arm to Arizona safety Lee Molette III (#17) along the sideline during the first half of The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
+    isLead: true,
+    body: [
+      'MISSION VALLEY — Defense ruled the opening 30 minutes of the 47th annual The Onion Holiday Bowl on Monday afternoon at Snapdragon Stadium, where Arizona carried a narrow 3–0 lead over Duke into halftime in the lowest-scoring first half in the bowl’s history.',
+      'After nearly two full quarters of stifling line play, batted passes, and red-zone resistance, Arizona finally broke the scoreless tie with 34 seconds remaining before the break. Quarterback Noah Fifita directed an 11-play, 71-yard march lasting 3:37 before kicker Michael Salgado-Medina drilled a 26-yard field goal from the left hash to put the Wildcats on the board.',
+      'Duke actually edged Arizona in first-half total offense, 161 yards to 148, behind redshirt freshman quarterback Dan Mahan — making his first career start in place of injured starter Walker Eget. Mahan completed 9 of 15 passes for 110 yards without an interception, led by Simi Valley native Jonah Burton (two catches for 47 yards) and sophomore running back Nate Sheppard (10 carries for 38 yards), though the Blue Devils went 4-for-11 combined on third and fourth downs.',
+      'Manny Diaz’s defense kept Arizona’s high-powered attack out of the end zone throughout the half, forcing two Wildcats turnovers — highlighted by right defensive end Kevin O’Connor’s first-quarter strip-sack of Fifita at the Duke 21-yard line. Fifita still finished the half 11-of-14 for 108 yards passing, while Isaiah Mizell sparked the Wildcats with a 24-yard run.',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'MISSION VALLEY — In a matchup billed around Arizona’s explosive passing attack and Manny Diaz’s rugged Duke defense, the defenses completely dictated the first half of the 47th annual The Onion Holiday Bowl at Snapdragon Stadium.',
+          'Arizona took a 3–0 advantage into the locker room after Michael Salgado-Medina connected on a 26-yard field goal with 34 seconds left in the second quarter — sealing the lowest-scoring first half in Holiday Bowl history.',
+        ],
+      },
+      {
+        heading: 'Salgado-Medina Breaks the Deadlock Before the Break',
+        paragraphs: [
+          'With neither offense able to sustain a touchdown drive across the first 25 minutes, Arizona finally found rhythm late in the second quarter. Quarterback Noah Fifita orchestrated an 11-play, 71-yard possession that consumed 3:37 off the clock, setting up Salgado-Medina’s 26-yard kick from the left hash for the lone points of the half.',
+          'Fifita was efficient through the air, completing 11 of 14 passes for 108 yards with no interceptions — connecting on 21-yard gains to tight end Cole Rusk and B. Phelps — while Isaiah Mizell delivered Arizona’s biggest burst on the ground with a 24-yard carry and Quincy Craig added 18 yards on four attempts.',
+        ],
+      },
+      {
+        heading: 'Duke’s Front Four Sets the Tone as Mahan Holds Steady',
+        paragraphs: [
+          'Duke’s defense turned back Arizona’s earliest scoring threat in the first quarter when defensive end Kevin O’Connor sacked and stripped Fifita at the Duke 21-yard line — one of two first-half turnovers forced by the Blue Devils. Duke’s defensive line also swatted multiple passes at the line of scrimmage and limited Fifita to minus-2 net rushing yards on five attempts.',
+          'Offensively, redshirt freshman Dan Mahan looked composed in his first career start in place of injured starter Walker Eget, completing 9 of 15 throws for 110 yards and zero interceptions. Graduate wideout Jonah Burton — a Simi Valley, California native — paced all receivers in the first half with two catches for 47 yards, while workhorse back Nate Sheppard logged 10 carries for 38 yards as Duke outgained Arizona 161–148 despite converting just 4 of 11 combined third- and fourth-down tries.',
+        ],
+      },
+    ],
+    schedule: {
+      title: '2026 The Onion Holiday Bowl — First-Half Scoring & Stat Summary (Halftime: ARIZ 3, DUKE 0)',
+      items: [
+        {
+          week: 'Q2 · 0:34',
+          date: 'ARIZ 3–0',
+          matchup: 'Michael Salgado-Medina 26-yard field goal',
+          note: '11 plays, 71 yards, 3:37 · Lone score of the first half',
+        },
+        {
+          week: 'TOTAL YDS',
+          date: 'HALFTIME',
+          matchup: 'Duke 161 yards · Arizona 148 yards',
+          note: 'Turnovers: Arizona 2, Duke 0 (0 interceptions)',
+        },
+        {
+          week: 'PASSING',
+          date: 'HALFTIME',
+          matchup: 'Dan Mahan (DUKE) 9/15, 110 yds · Noah Fifita (ARIZ) 11/14, 108 yds',
+          note: 'First career start for Mahan · 0 TD, 0 INT for both QBs',
+        },
+        {
+          week: 'RUSH / REC',
+          date: 'HALFTIME',
+          matchup: 'Nate Sheppard 10 car, 38 yds · Jonah Burton 2 rec, 47 yds',
+          note: 'ARIZ: Isaiah Mizell 24-yd run · Quincy Craig 4 car, 18 yds',
+        },
+      ],
+    },
+    gallery: {
+      title: 'First-Half Photo Gallery — The Onion Holiday Bowl',
+      subtitle: 'Click any photo to view full screen and browse all nine first-half action frames from Snapdragon Stadium.',
+      credit: 'Photo Credit: Nicole Noel Photography',
+      items: [
+        {
+          url: '/assets/aistudio/image0_da7b7c4a.jpeg',
+          alt: 'Duke wide receiver Jonah Burton (#6) delivering a high stiff-arm against Arizona safety Lee Molette III (#17) along the sideline',
+          caption: 'Duke wide receiver Jonah Burton (#6) delivers a stiff-arm to Arizona safety Lee Molette III (#17) along the sideline near the first-down marker during first-half action.',
+        },
+        {
+          url: '/assets/aistudio/image6_66452c3a.jpeg',
+          alt: 'Duke running back Nate Sheppard (#20) breaking past a diving Arizona cornerback Jay’Vion Cole (#8)',
+          caption: 'Duke sophomore running back Nate Sheppard (#20) strides into open grass past a diving tackle attempt by Arizona cornerback Jay’Vion Cole (#8).',
+        },
+        {
+          url: '/assets/aistudio/image4_f1af654b.jpeg',
+          alt: 'Duke defensive end Kevin O’Connor (#15) set in a four-point stance in the trenches between Arizona offensive linemen',
+          caption: 'Duke defensive end Kevin O’Connor (#15), who forced a pivotal first-quarter strip-sack of Noah Fifita at the Duke 21-yard line, locks in at the line of scrimmage.',
+        },
+        {
+          url: '/assets/aistudio/image1_e62f548e.jpeg',
+          alt: 'Arizona wide receiver Isaiah Mizell (#17) carrying the ball along the sideline as Duke linebacker Will Felder Jr. (#30) makes contact',
+          caption: 'Arizona wide receiver Isaiah Mizell (#17) works along the sideline while Duke linebacker Will Felder Jr. (#30) closes in for contact in front of the official.',
+        },
+        {
+          url: '/assets/aistudio/image2_5e97e572.jpeg',
+          alt: 'Duke wide receiver Jonah Burton (#6) fending off Arizona safety Lee Molette III (#17) in the open field',
+          caption: 'Jonah Burton (#6) fights through contact against Lee Molette III (#17) during a strong first half in which Burton paced Duke with 47 receiving yards.',
+        },
+        {
+          url: '/assets/aistudio/image5_de93303d.jpeg',
+          alt: 'Duke running back Nate Sheppard (#20) planting and cutting past Arizona cornerback Jay’Vion Cole (#8)',
+          caption: 'Nate Sheppard (#20) plants his outside foot to evade a diving low reach from Jay’Vion Cole (#8) on one of his 10 first-half carries.',
+        },
+        {
+          url: '/assets/aistudio/image3_b9660fc2.jpeg',
+          alt: 'Duke wide receiver Jonah Burton (#6) turning upfield with the football as Arizona safety Lee Molette III (#17) pursues',
+          caption: 'Jonah Burton (#6) accelerates downfield across the Snapdragon Stadium grass with Arizona safety Lee Molette III (#17) in pursuit.',
+        },
+        {
+          url: '/assets/aistudio/image7_2d74f8e1.jpeg',
+          alt: 'Duke running back Nate Sheppard (#20) absorbing a low open-field tackle from Arizona cornerback Jay’Vion Cole (#8)',
+          caption: 'Arizona cornerback Jay’Vion Cole (#8) drives low to bring down Duke running back Nate Sheppard (#20) in a physical first half dominated by defense.',
+        },
+        {
+          url: '/assets/aistudio/image8_a38b8210.jpeg',
+          alt: 'Duke wide receiver Jonah Burton (#6) lunging forward as Arizona cornerback Jay’Vion Cole (#8) dives to make the stop',
+          caption: 'Jonah Burton (#6) lunges forward for extra yardage as Jay’Vion Cole (#8) dives across the turf to complete the stop.',
+        },
+      ],
+    },
+    pullQuote:
+      'Michael Salgado-Medina’s 26-yard field goal with 34 seconds left in the second quarter gave Arizona a 3–0 halftime lead over Duke in the lowest-scoring opening half in Holiday Bowl history.',
+    keyNumbers: [
+      { label: 'Halftime Score', value: 'ARIZ 3–0' },
+      { label: 'Total Yards', value: 'DUKE 161–148' },
+      { label: 'Lone Score', value: '26-Yd FG (0:34)' },
+      { label: 'Turnovers Forced', value: 'DUKE 2, ARIZ 0' },
+    ],
+  },
+  {
     id: 'a-sdfnl-all-star-recap-2026',
     league: 'CIFSDS',
     categories: ['prep'],

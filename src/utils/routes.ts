@@ -28,6 +28,7 @@ const SLUG_TO_TEAM_ID: Record<string, TeamId> = Object.entries(TEAM_SLUGS).reduc
 );
 
 export const ARTICLE_SLUGS: Record<string, string> = {
+  'a-holiday-bowl-halftime-2026': '2026-onion-holiday-bowl-halftime-recap-photo-gallery',
   'a-sdfnl-all-star-recap-2026': 'blue-starz-edge-red-starz-28-21-2026-sdfnl-all-star-game',
   'a-sdsu-hawaii-bowl-recap-2026': 'unlv-rolls-past-sdsu-47-25-2026-sheraton-hawaii-bowl',
   'a-poinsettia-bowl-recap-2026': 'stanford-tops-oregon-state-50-35-2026-sdccu-poinsettia-bowl',
