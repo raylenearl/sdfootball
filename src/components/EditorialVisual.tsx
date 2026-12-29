@@ -25,6 +25,12 @@ const VISUAL_BADGE_CODES: Record<string, { code: string; name: string }[]> = {
     { code: 'DET', name: 'Detroit Lions' },
     { code: 'SF', name: 'San Francisco 49ers' },
   ],
+  'nfl-week16-recap': [
+    { code: 'BUF', name: 'Buffalo Bills' },
+    { code: 'CHI', name: 'Chicago Bears' },
+    { code: 'DET', name: 'Detroit Lions' },
+    { code: 'KC', name: 'Kansas City Chiefs' },
+  ],
   'poinsettia-bowl-recap': [
     { code: 'STAN', name: 'Stanford Cardinal' },
     { code: 'ORST', name: 'Oregon State Beavers' },
@@ -145,6 +151,14 @@ const GRAPHIC_META: Record<
     bigStat: 'WEEK 15',
     statLabel: 'Patriots Stun Chiefs 23–20 on MNF · Bills, Panthers & Jaguars Clinch · Players of the Week',
     venue: 'Dec. 17–21, 2026',
+  },
+  'nfl-week16-recap': {
+    bg: 'linear-gradient(135deg, #0c192c 0%, #1a365d 54%, #663333 100%)',
+    accent: '#f5c542',
+    label: 'NFL WEEK 16 RECAP & HONORS',
+    bigStat: 'WEEK 16',
+    statLabel: 'Bills Stun Broncos · Bears Clinch · Chiefs Top 49ers · Lions Win MNF · Players of the Week',
+    venue: 'Dec. 24–28, 2026',
   },
   'sdsu-2027-noncon': {
     bg: 'linear-gradient(135deg, #1a0d11 0%, #6b1020 54%, #a6192e 100%)',

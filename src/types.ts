@@ -195,6 +195,7 @@ export type ArticleVisualKey =
   | 'sdfn-cif-state'
   | 'sdfn-rebellion-2027'
   | 'nfl-week15-recap'
+  | 'nfl-week16-recap'
   | 'sdsu-2027-noncon'
   | 'poinsettia-bowl-recap'
   | 'sdsu-hawaii-bowl-recap'

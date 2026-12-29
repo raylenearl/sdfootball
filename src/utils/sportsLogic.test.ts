@@ -361,7 +361,7 @@ test('category and league filters narrow football teams, articles, and games cor
   assert.ok(jucoGames.every((g) => g.league === 'JUCO'));
 
   const proArticles = filterArticles(SD_ARTICLES, { category: 'pro' });
-  assert.equal(proArticles.length, 4);
+  assert.equal(proArticles.length, 5);
   assert.ok(proArticles.every((a) => a.categories.includes('pro')));
 });
 
@@ -895,6 +895,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   assert.deepEqual(
     ordered.slice(0, 10).map((a) => a.id),
     [
+      'a-nfl-week16-recap-2026',
       'a-holiday-bowl-halftime-2026',
       'a-sdfnl-all-star-recap-2026',
       'a-sdsu-hawaii-bowl-recap-2026',
@@ -904,7 +905,6 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
       'a-sdsu-2027-noncon-schedule',
       'a-sd-bowl-week',
       'a-sdsu-fb-pac12',
-      'a-sdfn-top26-dl-2026',
     ]
   );
 
@@ -1133,6 +1133,55 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
   assert.equal(route.kind, 'article');
   assert.equal(route.articleId, 'a-holiday-bowl-halftime-2026');
 });
+
+test('NFL Week 16 recap article covers all 16 matchups, Players of the Week, and resolves cleanly via routes', () => {
+  const article = SD_ARTICLES.find((a) => a.id === 'a-nfl-week16-recap-2026');
+  assert.ok(article, 'Expected a-nfl-week16-recap-2026 in SD_ARTICLES');
+  assert.equal(article.league, 'NFL');
+  assert.equal(article.publishedAgo, 'Dec 29, 2026');
+  assert.equal(article.visualKey, 'nfl-week16-recap');
+  assert.equal(article.schedule?.items.length, 16, 'Expected all 16 Week 16 NFL matchups');
+  assert.equal(article.honorees?.items.length, 5, 'Expected 5 Players of the Week honors');
+
+  const fullText = [
+    article.title,
+    article.deck,
+    ...article.body,
+    ...(article.sections?.flatMap((s) => [s.heading ?? '', ...s.paragraphs]) ?? []),
+    ...(article.honorees?.items.flatMap((h) => [h.name, h.school, h.classYear]) ?? []),
+    ...(article.schedule?.items.flatMap((i) => [i.week, i.date, i.matchup, i.note ?? '']) ?? []),
+  ].join(' ');
+
+  for (const phrase of [
+    'Josh Allen',
+    'DJ Moore',
+    'Spencer Rattler',
+    '139.9',
+    'Calais Campbell',
+    '3.0 sacks',
+    'Mike Jackson',
+    'Cam Little',
+    'Jahmyr Gibbs',
+    'D’Andre Swift',
+    'Patrick Mahomes',
+    'Cade Klubnik',
+    'Samaje Perine',
+    'Derwin James Jr.',
+    'Tyler Loop',
+  ]) {
+    assert.ok(fullText.includes(phrase), `Expected Week 16 recap to mention "${phrase}"`);
+  }
+
+  const route = parseAppRoute('/articles/nfl-week-16-scores-stats-stories-players-of-the-week', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-nfl-week16-recap-2026');
+});
+
 
 
 

@@ -28,6 +28,12 @@ const ARTICLE_GRAPHIC_BADGE_CODES: Record<string, { code: string; label: string 
     { code: 'DET', label: 'Detroit Lions' },
     { code: 'SF', label: 'San Francisco 49ers' },
   ],
+  'nfl-week16-recap': [
+    { code: 'BUF', label: 'Buffalo Bills' },
+    { code: 'CHI', label: 'Chicago Bears' },
+    { code: 'DET', label: 'Detroit Lions' },
+    { code: 'KC', label: 'Kansas City Chiefs' },
+  ],
   'poinsettia-bowl-recap': [
     { code: 'STAN', label: 'Stanford Cardinal' },
     { code: 'ORST', label: 'Oregon State Beavers' },
