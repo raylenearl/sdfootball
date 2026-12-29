@@ -1042,6 +1042,7 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
   assert.equal(recap.league, 'NCAAF');
   assert.equal(recap.publishedAgo, 'Dec 28, 2026');
   assert.equal(recap.visualKey, 'holiday-bowl-halftime-2026');
+  assert.equal(recap.imageUrl, '/assets/aistudio/image1_e62f548e.jpeg');
   assert.equal(recap.isLead, true);
   assert.ok(recap.caption.includes('Photo Credit: Nicole Noel Photography'));
   assert.ok(recap.gallery, 'Expected a photo gallery on the Holiday Bowl halftime recap');
