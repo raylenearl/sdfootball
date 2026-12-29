@@ -42,6 +42,56 @@ service cloud.firestore {
       );
     }
 
+    function isValidDraftStatus(val) {
+      return val is string && (val == 'pending' || val == 'approved' || val == 'rejected');
+    }
+
+    function isValidStoryType(val) {
+      return val is string && (
+        val == 'breaking' || val == 'rumor' || val == 'analysis' || val == 'recap'
+      );
+    }
+
+    function isValidScoutFocus(val) {
+      return val is string && (
+        val == 'all' || val == 'nfl' || val == 'ncaa' ||
+        val == 'sandiego' || val == 'rumors' || val == 'manual'
+      );
+    }
+
+    function isValidScoutVisualKey(val) {
+      return val is string && (
+        val == 'scout-breaking-news' || val == 'scout-rumor-wire' ||
+        val == 'scout-nfl-wire' || val == 'scout-college-wire'
+      );
+    }
+
+    function isValidArticleCategories(list) {
+      return list is list &&
+        list.size() >= 1 &&
+        list.size() <= 4 &&
+        list.hasOnly(['college', 'pro', 'juco', 'prep']);
+    }
+
+    function isValidArticleBody(list) {
+      return list is list &&
+        list.size() >= 1 &&
+        list.size() <= 12 &&
+        list[0] is string;
+    }
+
+    function isValidKeyNumbers(list) {
+      return list is list &&
+        list.size() <= 4 &&
+        (list.size() == 0 || list[0] is map);
+    }
+
+    function isValidSourceLinks(list) {
+      return list is list &&
+        list.size() <= 8 &&
+        (list.size() == 0 || list[0] is map);
+    }
+
     function isBootstrappedAdmin() {
       return isVerified() && request.auth.token.email == 'sdfootballnetwork@gmail.com';
     }
@@ -129,6 +179,93 @@ service cloud.firestore {
         data.updatedAt == request.time;
     }
 
+    function isValidEditorialDraft(data, articleId) {
+      return data.keys().hasAll([
+          'articleId', 'status', 'storyType', 'scoutFocus', 'league', 'categories',
+          'kicker', 'title', 'deck', 'publishedAgo', 'readTime', 'visualKey',
+          'imageUrl', 'imageAlt', 'caption', 'body', 'pullQuote', 'keyNumbers',
+          'sourceSummary', 'sources', 'publishedAtIso',
+          'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'articleId', 'status', 'storyType', 'scoutFocus', 'league', 'categories',
+          'kicker', 'title', 'deck', 'publishedAgo', 'readTime', 'visualKey',
+          'imageUrl', 'imageAlt', 'caption', 'body', 'pullQuote', 'keyNumbers',
+          'sourceSummary', 'sources', 'publishedAtIso',
+          'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.articleId) &&
+        data.articleId == articleId &&
+        isValidDraftStatus(data.status) &&
+        isValidStoryType(data.storyType) &&
+        isValidScoutFocus(data.scoutFocus) &&
+        isValidLeague(data.league) &&
+        isValidArticleCategories(data.categories) &&
+        data.kicker is string && data.kicker.size() >= 1 && data.kicker.size() <= 120 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        data.deck is string && data.deck.size() >= 1 && data.deck.size() <= 500 &&
+        data.publishedAgo is string && data.publishedAgo.size() >= 1 && data.publishedAgo.size() <= 40 &&
+        data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 30 &&
+        isValidScoutVisualKey(data.visualKey) &&
+        data.imageUrl is string && data.imageUrl.size() <= 500 &&
+        data.imageAlt is string && data.imageAlt.size() >= 1 && data.imageAlt.size() <= 240 &&
+        data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 320 &&
+        isValidArticleBody(data.body) &&
+        data.pullQuote is string && data.pullQuote.size() <= 400 &&
+        isValidKeyNumbers(data.keyNumbers) &&
+        data.sourceSummary is string && data.sourceSummary.size() <= 500 &&
+        isValidSourceLinks(data.sources) &&
+        data.publishedAtIso is string && data.publishedAtIso.size() <= 40 &&
+        isValidId(data.createdBy) &&
+        isValidId(data.updatedBy) &&
+        data.updatedBy == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidPublishedArticle(data, articleId) {
+      return data.keys().hasAll([
+          'articleId', 'storyType', 'league', 'categories',
+          'kicker', 'title', 'deck', 'publishedAgo', 'readTime', 'visualKey',
+          'imageUrl', 'imageAlt', 'caption', 'body', 'pullQuote', 'keyNumbers',
+          'sources', 'publishedAtIso',
+          'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'articleId', 'storyType', 'league', 'categories',
+          'kicker', 'title', 'deck', 'publishedAgo', 'readTime', 'visualKey',
+          'imageUrl', 'imageAlt', 'caption', 'body', 'pullQuote', 'keyNumbers',
+          'sources', 'publishedAtIso',
+          'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.articleId) &&
+        data.articleId == articleId &&
+        isValidStoryType(data.storyType) &&
+        isValidLeague(data.league) &&
+        isValidArticleCategories(data.categories) &&
+        data.kicker is string && data.kicker.size() >= 1 && data.kicker.size() <= 120 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        data.deck is string && data.deck.size() >= 1 && data.deck.size() <= 500 &&
+        data.publishedAgo is string && data.publishedAgo.size() >= 1 && data.publishedAgo.size() <= 40 &&
+        data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 30 &&
+        isValidScoutVisualKey(data.visualKey) &&
+        data.imageUrl is string && data.imageUrl.size() <= 500 &&
+        data.imageAlt is string && data.imageAlt.size() >= 1 && data.imageAlt.size() <= 240 &&
+        data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 320 &&
+        isValidArticleBody(data.body) &&
+        data.pullQuote is string && data.pullQuote.size() <= 400 &&
+        isValidKeyNumbers(data.keyNumbers) &&
+        isValidSourceLinks(data.sources) &&
+        data.publishedAtIso is string && data.publishedAtIso.size() >= 10 && data.publishedAtIso.size() <= 40 &&
+        isValidId(data.createdBy) &&
+        isValidId(data.updatedBy) &&
+        data.updatedBy == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
     // 4. Scoreboard overrides (public non-PII read, verified admin write)
     match /scoreOverrides/{gameId} {
       allow get: if isValidId(gameId);
@@ -190,14 +327,78 @@ service cloud.firestore {
         isAdmin();
     }
 
-    // 6. Admin allowlist (read own or admin; zero client writes)
+    // 6. Editorial drafts queue (strictly verified admin read/write; invisible to public visitors)
+    match /editorialDrafts/{articleId} {
+      allow get: if isSignedIn() && isValidId(articleId) && isAdmin();
+      allow list: if isSignedIn() && request.query.limit <= 100 && isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(articleId) &&
+        isValidEditorialDraft(incoming(), articleId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(articleId) &&
+        isValidEditorialDraft(incoming(), articleId) &&
+        incoming().articleId == existing().articleId &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'storyType', 'scoutFocus', 'league', 'categories',
+          'kicker', 'title', 'deck', 'publishedAgo', 'readTime', 'visualKey',
+          'imageUrl', 'imageAlt', 'caption', 'body', 'pullQuote', 'keyNumbers',
+          'sourceSummary', 'sources', 'publishedAtIso',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() &&
+        isValidId(articleId) &&
+        isAdmin();
+    }
+
+    // 7. Published articles approved by admin (public non-PII read, verified admin write)
+    match /publishedArticles/{articleId} {
+      allow get: if isValidId(articleId);
+      allow list: if request.query.limit <= 100;
+
+      allow create: if isSignedIn() &&
+        isValidId(articleId) &&
+        isValidPublishedArticle(incoming(), articleId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(articleId) &&
+        isValidPublishedArticle(incoming(), articleId) &&
+        incoming().articleId == existing().articleId &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'storyType', 'league', 'categories',
+          'kicker', 'title', 'deck', 'publishedAgo', 'readTime', 'visualKey',
+          'imageUrl', 'imageAlt', 'caption', 'body', 'pullQuote', 'keyNumbers',
+          'sources', 'publishedAtIso',
+          'updatedBy', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() &&
+        isValidId(articleId) &&
+        isAdmin();
+    }
+
+    // 8. Admin allowlist (read own or admin; zero client writes)
     match /admins/{userId} {
       allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
       allow list: if false;
       allow create, update, delete: if false;
     }
 
-    // 8. Connection probe doc (read-only health check; zero writes)
+    // 9. Connection probe doc (read-only health check; zero writes)
     match /test/connection {
       allow get: if true;
       allow list, write: if false;

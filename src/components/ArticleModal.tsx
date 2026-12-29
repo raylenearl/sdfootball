@@ -400,6 +400,30 @@ export function ArticleModal({
             </blockquote>
           )}
 
+          {article.sources && article.sources.length > 0 && (
+            <section className="mt-6 rounded-lg border border-[#e9eaec] bg-[#fafafa] px-4 py-3 space-y-2">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#595c60] font-body">
+                Reported Sources &amp; References
+              </h2>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+                {article.sources
+                  .filter((src) => /^https?:\/\//i.test(src.url))
+                  .map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#663333] hover:underline font-medium"
+                      >
+                        {src.title}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          )}
+
           {shareUrl && (
             <div className="mt-8 rounded-lg border border-[#e9eaec] bg-[#fafafa] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-semibold text-[#45484c]">

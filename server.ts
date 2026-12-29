@@ -2,6 +2,11 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
+  runFootballNewsScout,
+  verifyAdminIdToken,
+} from './server/newsScoutService.ts';
+import { normalizeScoutFocus } from './src/utils/newsScout.ts';
+import {
   ESPN_ENDPOINTS,
   ESPN_SUMMARY_BASE,
   buildMatchupKey,
@@ -234,6 +239,59 @@ async function startServer() {
       res.status(502).json({
         error: 'Unable to reach live scoreboard feed.',
       });
+    }
+  });
+
+  let scoutInFlight = false;
+  app.use('/api/admin', express.json({ limit: '32kb' }));
+
+  app.post('/api/admin/news-scout', async (req, res) => {
+    try {
+      await verifyAdminIdToken(req.headers.authorization);
+    } catch (err) {
+      const status = (err as { status?: number })?.status ?? 401;
+      const message = err instanceof Error ? err.message : 'Unauthorized.';
+      res.status(status).json({ error: message });
+      return;
+    }
+
+    if (scoutInFlight) {
+      res.status(409).json({ error: 'A news scout scan is already in progress. Please wait a moment.' });
+      return;
+    }
+
+    const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+    const focus = normalizeScoutFocus(body.focus);
+    const customTopic =
+      typeof body.customTopic === 'string' ? body.customTopic.trim().slice(0, 160) : '';
+    const countRaw = typeof body.count === 'number' ? body.count : 2;
+    const count = Math.max(1, Math.min(3, Math.round(countRaw)));
+    const existingTitles = Array.isArray(body.existingTitles)
+      ? body.existingTitles
+          .filter((t): t is string => typeof t === 'string')
+          .map((t) => t.trim().slice(0, 180))
+          .filter(Boolean)
+          .slice(0, 40)
+      : [];
+
+    scoutInFlight = true;
+    try {
+      const result = await runFootballNewsScout({
+        focus,
+        customTopic,
+        count,
+        existingTitles,
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(result);
+    } catch (err) {
+      const status = (err as { status?: number })?.status ?? 502;
+      const message =
+        err instanceof Error ? err.message : 'Unable to complete the football news scout scan.';
+      console.error('[news-scout] error:', message);
+      res.status(status >= 400 && status < 600 ? status : 502).json({ error: message });
+    } finally {
+      scoutInFlight = false;
     }
   });
 

@@ -202,20 +202,66 @@ const GRAPHIC_META: Record<
   },
 };
 
+const SCOUT_VISUAL_THEMES: Record<
+  string,
+  { bg: string; accent: string; fallbackLabel: string; fallbackStat: string; venue: string }
+> = {
+  'scout-breaking-news': {
+    bg: 'linear-gradient(135deg, #1b0e10 0%, #663333 54%, #25282c 100%)',
+    accent: '#f5c542',
+    fallbackLabel: 'BREAKING FOOTBALL WIRE',
+    fallbackStat: 'BREAKING NEWS',
+    venue: 'SDFN News Desk',
+  },
+  'scout-rumor-wire': {
+    bg: 'linear-gradient(135deg, #191524 0%, #43284f 52%, #663333 100%)',
+    accent: '#f5b041',
+    fallbackLabel: 'FOOTBALL RUMOR & BUZZ WIRE',
+    fallbackStat: 'RUMOR MILL',
+    venue: 'Insider & Social Watch',
+  },
+  'scout-nfl-wire': {
+    bg: 'linear-gradient(135deg, #0b162a 0%, #17335e 52%, #663333 100%)',
+    accent: '#f5c542',
+    fallbackLabel: 'NFL NEWS & RUMORS WIRE',
+    fallbackStat: 'NFL WIRE',
+    venue: 'Pro Football Desk',
+  },
+  'scout-college-wire': {
+    bg: 'linear-gradient(135deg, #1c1013 0%, #6b1525 54%, #2c2f36 100%)',
+    accent: '#f5c542',
+    fallbackLabel: 'COLLEGE FOOTBALL WIRE',
+    fallbackStat: 'NCAA WIRE',
+    venue: 'CFB & Portal Desk',
+  },
+};
+
 export function EditorialVisual({
   article,
   team,
   aspectClass = 'aspect-[16/9]',
   compact = false,
 }: EditorialVisualProps) {
-  const meta = GRAPHIC_META[article.visualKey] ?? {
-    bg: `linear-gradient(135deg, ${team?.primaryColor ?? '#663333'} 0%, #111315 100%)`,
-    accent: team?.secondaryColor ?? '#f5c542',
-    label: (team?.shortName ?? article.league).toUpperCase(),
-    bigStat: team?.record ?? 'San Diego',
-    statLabel: team?.standing ?? 'San Diego Football',
-    venue: team?.venueName ?? 'San Diego, CA',
-  };
+  const scoutTheme = SCOUT_VISUAL_THEMES[article.visualKey];
+  const meta =
+    GRAPHIC_META[article.visualKey] ??
+    (scoutTheme
+      ? {
+          bg: scoutTheme.bg,
+          accent: scoutTheme.accent,
+          label: (article.kicker || scoutTheme.fallbackLabel).toUpperCase().slice(0, 48),
+          bigStat: article.keyNumbers?.[0]?.value || scoutTheme.fallbackStat,
+          statLabel: article.keyNumbers?.[0]?.label || article.deck.slice(0, 110),
+          venue: article.publishedAgo || scoutTheme.venue,
+        }
+      : {
+          bg: `linear-gradient(135deg, ${team?.primaryColor ?? '#663333'} 0%, #111315 100%)`,
+          accent: team?.secondaryColor ?? '#f5c542',
+          label: (team?.shortName ?? article.league).toUpperCase(),
+          bigStat: team?.record ?? 'San Diego',
+          statLabel: team?.standing ?? 'San Diego Football',
+          venue: team?.venueName ?? 'San Diego, CA',
+        });
 
   const teamLogoSrc = team ? TEAM_LOGO_PATHS[team.id] : undefined;
   const featureBadges = VISUAL_BADGE_CODES[article.visualKey];

@@ -653,6 +653,9 @@ export function orderArticlesByDate(articles: Article[]): Article[] {
     const kb = parseArticleDateSortKey(b.publishedAgo);
     if (ka.timestamp !== kb.timestamp) return kb.timestamp - ka.timestamp;
     if (ka.precision !== kb.precision) return kb.precision - ka.precision;
+    if (a.publishedAtIso || b.publishedAtIso) {
+      return (b.publishedAtIso ?? '').localeCompare(a.publishedAtIso ?? '');
+    }
     return 0;
   });
 }

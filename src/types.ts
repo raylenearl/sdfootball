@@ -200,7 +200,20 @@ export type ArticleVisualKey =
   | 'poinsettia-bowl-recap'
   | 'sdsu-hawaii-bowl-recap'
   | 'sdfnl-all-star-2026-recap'
-  | 'holiday-bowl-halftime-2026';
+  | 'holiday-bowl-halftime-2026'
+  | 'scout-breaking-news'
+  | 'scout-rumor-wire'
+  | 'scout-nfl-wire'
+  | 'scout-college-wire';
+
+export type ScoutStoryType = 'breaking' | 'rumor' | 'analysis' | 'recap';
+export type DraftApprovalStatus = 'pending' | 'approved' | 'rejected';
+export type ScoutFocus = 'all' | 'nfl' | 'ncaa' | 'sandiego' | 'rumors' | 'manual';
+
+export interface ArticleSourceLink {
+  title: string;
+  url: string;
+}
 
 export interface Article {
   id: string;
@@ -211,9 +224,12 @@ export interface Article {
   title: string;
   deck: string;
   publishedAgo: string;
+  publishedAtIso?: string;
   readTime: string;
   sourceName?: string;
   sourceUrl?: string;
+  storyType?: ScoutStoryType;
+  sources?: ArticleSourceLink[];
   visualKey: ArticleVisualKey;
   imageUrl?: string;
   imageObjectPosition?: string;
@@ -253,6 +269,59 @@ export interface Article {
   };
   pullQuote?: string;
   keyNumbers?: { label: string; value: string }[];
+}
+
+export interface EditorialDraftDoc {
+  articleId: string;
+  status: DraftApprovalStatus;
+  storyType: ScoutStoryType;
+  scoutFocus: ScoutFocus;
+  league: Exclude<LeagueId, 'ALL'>;
+  categories: Exclude<SportCategory, 'all'>[];
+  kicker: string;
+  title: string;
+  deck: string;
+  publishedAgo: string;
+  readTime: string;
+  visualKey: 'scout-breaking-news' | 'scout-rumor-wire' | 'scout-nfl-wire' | 'scout-college-wire';
+  imageUrl: string;
+  imageAlt: string;
+  caption: string;
+  body: string[];
+  pullQuote: string;
+  keyNumbers: { label: string; value: string }[];
+  sourceSummary: string;
+  sources: ArticleSourceLink[];
+  publishedAtIso: string;
+  createdBy: string;
+  updatedBy: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface PublishedArticleDoc {
+  articleId: string;
+  storyType: ScoutStoryType;
+  league: Exclude<LeagueId, 'ALL'>;
+  categories: Exclude<SportCategory, 'all'>[];
+  kicker: string;
+  title: string;
+  deck: string;
+  publishedAgo: string;
+  readTime: string;
+  visualKey: 'scout-breaking-news' | 'scout-rumor-wire' | 'scout-nfl-wire' | 'scout-college-wire';
+  imageUrl: string;
+  imageAlt: string;
+  caption: string;
+  body: string[];
+  pullQuote: string;
+  keyNumbers: { label: string; value: string }[];
+  sources: ArticleSourceLink[];
+  publishedAtIso: string;
+  createdBy: string;
+  updatedBy: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
 }
 
 export interface StandingsRow {

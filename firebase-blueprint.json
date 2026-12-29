@@ -275,7 +275,7 @@
     },
     "AdminUser": {
       "title": "AdminUser",
-      "description": "Optional allowlist document granting Score Manager write access to an additional admin UID.",
+      "description": "Optional allowlist document granting Admin write access to an additional admin UID.",
       "type": "object",
       "properties": {
         "uid": {
@@ -292,6 +292,325 @@
         }
       },
       "required": ["uid", "role"]
+    },
+    "EditorialDraft": {
+      "title": "EditorialDraft",
+      "description": "Admin-only draft article discovered from Google Search and social media news/rumors awaiting editorial review before publishing.",
+      "type": "object",
+      "properties": {
+        "articleId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique slug-style identifier for the draft article."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Editorial approval status."
+        },
+        "storyType": {
+          "type": "string",
+          "enum": ["breaking", "rumor", "analysis", "recap"],
+          "description": "Editorial story classification."
+        },
+        "scoutFocus": {
+          "type": "string",
+          "enum": ["all", "nfl", "ncaa", "sandiego", "rumors", "manual"],
+          "description": "Beat focus that generated or created this draft."
+        },
+        "league": {
+          "type": "string",
+          "enum": ["NCAAF", "FCS", "NFL", "IFL", "WNFC", "JUCO", "CIFSDS"],
+          "description": "Primary football league tag."
+        },
+        "categories": {
+          "type": "array",
+          "description": "Feed category tags (1 to 4 entries from college, pro, juco, prep)."
+        },
+        "kicker": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1,
+          "description": "Short section/beat kicker above the headline."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 240,
+          "minLength": 1,
+          "description": "Original article headline."
+        },
+        "deck": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "description": "Concise subheadline / summary deck."
+        },
+        "publishedAgo": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "description": "Display publication date string (e.g. Dec 29, 2026)."
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 30,
+          "minLength": 1,
+          "description": "Estimated read time label."
+        },
+        "visualKey": {
+          "type": "string",
+          "enum": ["scout-breaking-news", "scout-rumor-wire", "scout-nfl-wire", "scout-college-wire"],
+          "description": "Editorial broadcast visual card theme."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional verified local asset path or HTTPS cover image URL (empty string for editorial graphic)."
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 240,
+          "minLength": 1,
+          "description": "Accessible alt text for the story visual."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 320,
+          "minLength": 1,
+          "description": "Caption below the hero visual."
+        },
+        "body": {
+          "type": "array",
+          "description": "1 to 12 original body paragraphs."
+        },
+        "pullQuote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional editorial highlight quote."
+        },
+        "keyNumbers": {
+          "type": "array",
+          "description": "Up to 4 key metric callouts."
+        },
+        "sourceSummary": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Admin-only summary of Google and social media reports that inspired the draft."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Up to 8 verified web citation links discovered during search grounding."
+        },
+        "publishedAtIso": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO timestamp when approved/published, or empty string when pending."
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who saved this draft."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who last updated this draft."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "articleId",
+        "status",
+        "storyType",
+        "scoutFocus",
+        "league",
+        "categories",
+        "kicker",
+        "title",
+        "deck",
+        "publishedAgo",
+        "readTime",
+        "visualKey",
+        "imageUrl",
+        "imageAlt",
+        "caption",
+        "body",
+        "pullQuote",
+        "keyNumbers",
+        "sourceSummary",
+        "sources",
+        "publishedAtIso",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublishedArticle": {
+      "title": "PublishedArticle",
+      "description": "Admin-approved original football article published live on the site for all visitors.",
+      "type": "object",
+      "properties": {
+        "articleId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique slug-style identifier matching the approved draft."
+        },
+        "storyType": {
+          "type": "string",
+          "enum": ["breaking", "rumor", "analysis", "recap"],
+          "description": "Editorial story classification."
+        },
+        "league": {
+          "type": "string",
+          "enum": ["NCAAF", "FCS", "NFL", "IFL", "WNFC", "JUCO", "CIFSDS"],
+          "description": "Primary football league tag."
+        },
+        "categories": {
+          "type": "array",
+          "description": "Feed category tags (1 to 4 entries from college, pro, juco, prep)."
+        },
+        "kicker": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1,
+          "description": "Short section/beat kicker above the headline."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 240,
+          "minLength": 1,
+          "description": "Published headline."
+        },
+        "deck": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "description": "Published summary deck."
+        },
+        "publishedAgo": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1,
+          "description": "Display publication date string."
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 30,
+          "minLength": 1,
+          "description": "Estimated read time label."
+        },
+        "visualKey": {
+          "type": "string",
+          "enum": ["scout-breaking-news", "scout-rumor-wire", "scout-nfl-wire", "scout-college-wire"],
+          "description": "Editorial broadcast visual card theme."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional verified local asset path or HTTPS cover image URL."
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 240,
+          "minLength": 1,
+          "description": "Accessible alt text."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 320,
+          "minLength": 1,
+          "description": "Hero visual caption."
+        },
+        "body": {
+          "type": "array",
+          "description": "1 to 12 original body paragraphs."
+        },
+        "pullQuote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional editorial highlight quote."
+        },
+        "keyNumbers": {
+          "type": "array",
+          "description": "Up to 4 key metric callouts."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Up to 8 verified web citation links."
+        },
+        "publishedAtIso": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 10,
+          "description": "ISO timestamp when approved and published."
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who published this article."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified admin who last updated this article."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when published."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "articleId",
+        "storyType",
+        "league",
+        "categories",
+        "kicker",
+        "title",
+        "deck",
+        "publishedAgo",
+        "readTime",
+        "visualKey",
+        "imageUrl",
+        "imageAlt",
+        "caption",
+        "body",
+        "pullQuote",
+        "keyNumbers",
+        "sources",
+        "publishedAtIso",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -302,6 +621,14 @@
     "/customGames/{gameId}": {
       "schema": { "$ref": "#/entities/CustomGame" },
       "description": "Publicly readable, admin-managed custom games added through the Score Manager."
+    },
+    "/editorialDrafts/{articleId}": {
+      "schema": { "$ref": "#/entities/EditorialDraft" },
+      "description": "Strictly admin-only queue of scouted football news and rumor drafts awaiting approval."
+    },
+    "/publishedArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/PublishedArticle" },
+      "description": "Publicly readable, admin-approved original football articles displayed live on the site."
     },
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminUser" },

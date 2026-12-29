@@ -16,8 +16,10 @@ import {
 import { NATIONAL_GAMES } from './data/nationalGamesData';
 import type {
   Article,
+  EditorialDraftDoc,
   Game,
   NavTab,
+  PublishedArticleDoc,
   ScoreSectionFilter,
   ScoreStatusFilter,
   SportCategory,
@@ -34,6 +36,11 @@ import {
   subscribeCustomGames,
   subscribeScoreOverrides,
 } from './services/scoreStore';
+import {
+  subscribeEditorialDrafts,
+  subscribePublishedArticles,
+} from './services/articleStore';
+import { mergeSiteArticles } from './utils/newsScout';
 import {
   fetchLiveScores,
   mergeGamesWithUpdates,
@@ -83,15 +90,24 @@ const SAVED_STORAGE_KEY = 'sdfn-saved-articles-v1';
 const AUTOSYNC_STORAGE_KEY = 'sdfn-live-autosync-v1';
 const OVERRIDES_CACHE_KEY = 'sdfn-score-overrides-cache-v1';
 const CUSTOM_GAMES_CACHE_KEY = 'sdfn-custom-games-cache-v1';
+const PUBLISHED_ARTICLES_CACHE_KEY = 'sdfn-published-articles-cache-v1';
 
 const VALID_TEAM_IDS = new Set<TeamId>(SD_TEAMS.map((t) => t.id));
 const VALID_ARTICLE_IDS = new Set<string>(SD_ARTICLES.map((a) => a.id));
 
 const BASE_GAMES: Game[] = [...SD_GAMES, ...NATIONAL_GAMES];
 
-const BASE_ROUTE_LOOKUP = {
+function getInitialArticles(): Article[] {
+  const cachedPublished = safeReadStorage<PublishedArticleDoc[]>(
+    PUBLISHED_ARTICLES_CACHE_KEY,
+    []
+  );
+  return mergeSiteArticles(SD_ARTICLES, cachedPublished);
+}
+
+const INITIAL_ROUTE_LOOKUP = {
   teams: SD_TEAMS,
-  articles: SD_ARTICLES,
+  articles: getInitialArticles(),
   games: BASE_GAMES,
   venues: SD_VENUES,
 };
@@ -103,9 +119,9 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
 
 function getInitialRoute() {
   if (typeof window === 'undefined') {
-    return parseAppRoute('/', BASE_ROUTE_LOOKUP);
+    return parseAppRoute('/', INITIAL_ROUTE_LOOKUP);
   }
-  return parseAppRoute(window.location.pathname, BASE_ROUTE_LOOKUP);
+  return parseAppRoute(window.location.pathname, INITIAL_ROUTE_LOOKUP);
 }
 
 export default function App() {
@@ -129,8 +145,8 @@ export default function App() {
     return stored.filter((id) => VALID_TEAM_IDS.has(id));
   });
   const [savedIds, setSavedIds] = useState<string[]>(() =>
-    safeReadStorage<string[]>(SAVED_STORAGE_KEY, []).filter((id) =>
-      VALID_ARTICLE_IDS.has(id)
+    safeReadStorage<string[]>(SAVED_STORAGE_KEY, []).filter(
+      (id) => VALID_ARTICLE_IDS.has(id) || id.startsWith('scout-')
     )
   );
 
@@ -145,6 +161,10 @@ export default function App() {
   const [customGames, setCustomGames] = useState<CustomGameDoc[]>(() =>
     safeReadStorage<CustomGameDoc[]>(CUSTOM_GAMES_CACHE_KEY, [])
   );
+  const [publishedArticles, setPublishedArticles] = useState<PublishedArticleDoc[]>(() =>
+    safeReadStorage<PublishedArticleDoc[]>(PUBLISHED_ARTICLES_CACHE_KEY, [])
+  );
+  const [editorialDrafts, setEditorialDrafts] = useState<EditorialDraftDoc[]>([]);
 
   // Live NFL & NCAA auto-sync state (hydrated immediately from cache when available)
   const [initialLiveCache] = useState(() => readCachedLiveScores());
@@ -175,12 +195,38 @@ export default function App() {
   const [activeGameId, setActiveGameId] = useState<string | null>(initialRoute.gameId);
   const [activeArticle, setActiveArticle] = useState<Article | null>(() =>
     initialRoute.articleId
-      ? SD_ARTICLES.find((a) => a.id === initialRoute.articleId) ?? null
+      ? INITIAL_ROUTE_LOOKUP.articles.find((a) => a.id === initialRoute.articleId) ?? null
+      : null
+  );
+  const pendingArticleSlugRef = useRef<string | null>(
+    typeof window !== 'undefined' &&
+      window.location.pathname.startsWith('/articles/') &&
+      !initialRoute.articleId
+      ? window.location.pathname.replace(/^\/articles\//, '').replace(/\/+$/, '').toLowerCase()
       : null
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [myTeamsOpen, setMyTeamsOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState<boolean>(initialRoute.privacyOpen);
+
+  // Merged articles: Static editorial stories + Admin-approved Firestore articles
+  const allArticles = useMemo(
+    () => mergeSiteArticles(SD_ARTICLES, publishedArticles),
+    [publishedArticles]
+  );
+
+  // Resolve deep-linked /articles/<slug> once Firestore publishedArticles hydrate
+  useEffect(() => {
+    const pendingSlug = pendingArticleSlugRef.current;
+    if (!pendingSlug) return;
+    const match = allArticles.find(
+      (a) => a.id.toLowerCase() === pendingSlug || a.id.replace(/^a-/, '').toLowerCase() === pendingSlug
+    );
+    if (match) {
+      pendingArticleSlugRef.current = null;
+      setActiveArticle(match);
+    }
+  }, [allArticles]);
 
   // Merged games: Base -> Live ESPN Feed -> Admin Firestore Overrides
   const allGames = useMemo(
@@ -201,11 +247,11 @@ export default function App() {
   const routeLookup = useMemo(
     () => ({
       teams: SD_TEAMS,
-      articles: SD_ARTICLES,
+      articles: allArticles,
       games: allGames,
       venues: SD_VENUES,
     }),
-    [allGames]
+    [allArticles, allGames]
   );
 
   // Startup connection check & auth listener
@@ -235,7 +281,7 @@ export default function App() {
     return () => unsubAuth();
   }, []);
 
-  // Real-time public scoreboard overrides & custom games
+  // Real-time public scoreboard overrides, custom games & approved published articles
   useEffect(() => {
     const unsubOverrides = subscribeScoreOverrides(
       (data) => {
@@ -255,11 +301,40 @@ export default function App() {
         // Error already logged by handleFirestoreError
       }
     );
+    const unsubPublished = subscribePublishedArticles(
+      (data) => {
+        setPublishedArticles(data);
+        safeWriteStorage(PUBLISHED_ARTICLES_CACHE_KEY, data);
+      },
+      () => {
+        // Error already logged by handleFirestoreError
+      }
+    );
     return () => {
       unsubOverrides();
       unsubCustom();
+      unsubPublished();
     };
   }, []);
+
+  // Admin-only real-time editorial approval queue (never subscribed for public visitors)
+  useEffect(() => {
+    if (!authReady || !isAdmin) {
+      setEditorialDrafts([]);
+      return;
+    }
+    const unsubDrafts = subscribeEditorialDrafts(
+      (data) => {
+        setEditorialDrafts(data);
+      },
+      () => {
+        // Error already logged by handleFirestoreError
+      }
+    );
+    return () => {
+      unsubDrafts();
+    };
+  }, [authReady, isAdmin]);
 
   const refreshLiveScores = useCallback(async (force = false) => {
     if (syncingRef.current) return;
@@ -336,8 +411,8 @@ export default function App() {
   );
 
   const homeArticles = useMemo(
-    () => filterArticles(SD_ARTICLES, { category: homeCategory }),
-    [homeCategory]
+    () => filterArticles(allArticles, { category: homeCategory }),
+    [allArticles, homeCategory]
   );
 
   const liveGames = useMemo(
@@ -374,7 +449,7 @@ export default function App() {
         selectedTeam,
         teamSubTab,
         selectedVenue,
-        activeArticle,
+        activeArticle: activeTab === 'admin' ? null : activeArticle,
         activeGame,
         privacyOpen,
       }),
@@ -411,14 +486,14 @@ export default function App() {
           : 'ALL'
       );
       setActiveArticle(
-        next.articleId ? SD_ARTICLES.find((a) => a.id === next.articleId) ?? null : null
+        next.articleId ? allArticles.find((a) => a.id === next.articleId) ?? null : null
       );
       setActiveGameId(next.gameId);
       setPrivacyOpen(next.privacyOpen);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [routeLookup]);
+  }, [allArticles, routeLookup]);
 
   const handleToggleFollow = (teamId: TeamId) => {
     setFollowedIds((prev) => toggleIdInList(prev, teamId) as TeamId[]);
@@ -487,8 +562,13 @@ export default function App() {
   };
 
   const relatedArticles = useMemo(
-    () => (activeArticle ? getRelatedArticles(SD_ARTICLES, activeArticle, 3) : []),
-    [activeArticle]
+    () => (activeArticle ? getRelatedArticles(allArticles, activeArticle, 3) : []),
+    [allArticles, activeArticle]
+  );
+
+  const allSiteTitles = useMemo(
+    () => allArticles.map((a) => a.title),
+    [allArticles]
   );
 
   return (
@@ -519,7 +599,7 @@ export default function App() {
               <TeamHubView
                 team={selectedTeam}
                 allGames={sanDiegoGames}
-                allArticles={SD_ARTICLES}
+                allArticles={allArticles}
                 activeSubTab={teamSubTab}
                 onSubTabChange={setTeamSubTab}
                 shareUrl={getCanonicalUrl(
@@ -574,7 +654,7 @@ export default function App() {
             />
 
             <RightRail
-              articles={SD_ARTICLES}
+              articles={allArticles}
               standings={SD_STANDINGS}
               upcomingGames={upcomingGames}
               upcomingBowlGames={upcomingBowlWatchGames}
@@ -634,6 +714,10 @@ export default function App() {
             liveSyncError={liveSyncError}
             liveSyncSummary={liveSyncSummary}
             onRefreshLive={() => refreshLiveScores(true)}
+            drafts={editorialDrafts}
+            publishedArticles={publishedArticles}
+            allSiteTitles={allSiteTitles}
+            onPreviewArticle={handleSelectArticle}
           />
         ) : (
           <ScheduleView
@@ -779,7 +863,7 @@ export default function App() {
       {searchOpen && (
         <SearchModal
           teams={SD_TEAMS}
-          articles={SD_ARTICLES}
+          articles={allArticles}
           games={allGames}
           venues={SD_VENUES}
           onSelectTeam={handleSelectTeam}
@@ -793,7 +877,7 @@ export default function App() {
       {myTeamsOpen && (
         <MyTeamsModal
           teams={SD_TEAMS}
-          articles={SD_ARTICLES}
+          articles={allArticles}
           followedIds={followedIds}
           savedIds={savedIds}
           onToggleFollow={handleToggleFollow}

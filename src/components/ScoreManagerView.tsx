@@ -6,13 +6,23 @@ import {
   LogIn,
   LogOut,
   Plus,
+  Radar,
   RefreshCw,
   RotateCcw,
   Save,
   Search,
+  SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
-import type { Game, GameStatus, LeagueId, ScoreSectionFilter } from '../types';
+import type {
+  Article,
+  EditorialDraftDoc,
+  Game,
+  GameStatus,
+  LeagueId,
+  PublishedArticleDoc,
+  ScoreSectionFilter,
+} from '../types';
 import {
   SCORE_SECTION_OPTIONS,
   getLeagueBadgeLabel,
@@ -32,6 +42,9 @@ import {
   saveScoreOverride,
 } from '../services/scoreStore';
 import { TeamLogo } from './TeamLogo';
+import { NewsScoutAdminPanel } from './NewsScoutAdminPanel';
+
+type AdminSectionTab = 'news-scout' | 'scores';
 
 interface ScoreManagerViewProps {
   games: Game[];
@@ -51,6 +64,10 @@ interface ScoreManagerViewProps {
   liveSyncError: string | null;
   liveSyncSummary: { count: number; liveCount: number } | null;
   onRefreshLive: () => Promise<void>;
+  drafts: EditorialDraftDoc[];
+  publishedArticles: PublishedArticleDoc[];
+  allSiteTitles: string[];
+  onPreviewArticle: (article: Article) => void;
 }
 
 interface GameDraft {
@@ -474,7 +491,12 @@ export function ScoreManagerView({
   liveSyncError,
   liveSyncSummary,
   onRefreshLive,
+  drafts,
+  publishedArticles,
+  allSiteTitles,
+  onPreviewArticle,
 }: ScoreManagerViewProps) {
+  const [adminTab, setAdminTab] = useState<AdminSectionTab>('news-scout');
   const [section, setSection] = useState<ScoreSectionFilter>('ALL');
   const [statusFilter, setStatusFilter] = useState<
     'all' | GameStatus | 'edited' | 'custom'
@@ -483,6 +505,11 @@ export function ScoreManagerView({
   const [visibleLimit, setVisibleLimit] = useState(20);
   const [showAddForm, setShowAddForm] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+
+  const pendingDraftCount = useMemo(
+    () => drafts.filter((d) => d.status === 'pending').length,
+    [drafts]
+  );
 
   // Add Game form state
   const [newLeague, setNewLeague] = useState<Exclude<LeagueId, 'ALL'>>('CIFSDS');
@@ -649,7 +676,7 @@ export function ScoreManagerView({
               Admin
             </h1>
             <p className="text-sm text-[#595c60]">
-              Sign in with the authorized administrator account to update scores and manage games.
+              Sign in with the authorized administrator account to scout football news drafts, approve articles, and manage live scores.
             </p>
           </div>
 
@@ -678,10 +705,10 @@ export function ScoreManagerView({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-[#151617]">
-              Admin
+              Admin Newsroom &amp; Scoreboard
             </h1>
             <p className="text-sm text-[#595c60] mt-1">
-              Auto-sync live NFL &amp; NCAA (FBS/FCS) scores, edit any score, and add new games for all visitors.
+              Scout breaking American football news &amp; rumors into your approval queue, or manage live scores and custom games.
             </p>
           </div>
 
@@ -704,64 +731,118 @@ export function ScoreManagerView({
           </div>
         </div>
 
-        <div className="pt-3 border-t border-[#e9eaec] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-0.5 text-xs text-[#45484c]">
-            <div className="font-semibold text-[#151617]">
-              Live NFL &amp; NCAA Feed Auto-Sync
-            </div>
-            <div>
-              {lastSyncedAt ? (
-                <>
-                  Last synced: <strong>{formatSyncTime(lastSyncedAt)}</strong>
-                  {liveSyncSummary
-                    ? ` · ${liveSyncSummary.count} matchups checked (${liveSyncSummary.liveCount} live)`
-                    : ''}
-                </>
-              ) : isSyncingLive ? (
-                <span>Connecting to live scoreboard feed...</span>
-              ) : liveSyncError ? (
-                <span className="text-red-700 font-medium">Unable to reach live feed</span>
-              ) : (
-                <span>Waiting for first sync</span>
-              )}
-              {Object.keys(overrides).length > 0
-                ? ` · ${Object.keys(overrides).length} manual override${Object.keys(overrides).length === 1 ? '' : 's'}`
-                : ''}
-              {customGames.length > 0
-                ? ` · ${customGames.length} custom game${customGames.length === 1 ? '' : 's'}`
-                : ''}
-            </div>
-            {liveSyncError && lastSyncedAt && (
-              <div className="text-red-700">{liveSyncError}</div>
+        {/* Admin section switcher */}
+        <div className="pt-3 border-t border-[#e9eaec] flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setAdminTab('news-scout')}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              adminTab === 'news-scout'
+                ? 'bg-[#663333] text-white'
+                : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
+            }`}
+          >
+            <Radar className="w-3.5 h-3.5" />
+            <span>News &amp; Rumors Scout</span>
+            {pendingDraftCount > 0 && (
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10.5px] font-bold tabular-nums ${
+                  adminTab === 'news-scout'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#663333] text-white'
+                }`}
+              >
+                {pendingDraftCount} pending
+              </span>
             )}
-          </div>
+          </button>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-[#151617] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={autoSyncEnabled}
-                onChange={(e) => onToggleAutoSync(e.target.checked)}
-                className="rounded border-[#dcdee0] accent-[#663333] cursor-pointer"
-              />
-              Auto-refresh every 60s
-            </label>
-
-            <button
-              type="button"
-              disabled={isSyncingLive}
-              onClick={onRefreshLive}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2b2c2d] hover:bg-[#151617] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSyncingLive ? 'animate-spin' : ''}`} />
-              {isSyncingLive ? 'Syncing...' : 'Refresh Live Scores'}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setAdminTab('scores')}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              adminTab === 'scores'
+                ? 'bg-[#2b2c2d] text-white'
+                : 'bg-[#f2f3f5] text-[#45484c] hover:bg-[#e5e7ea]'
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Score Manager</span>
+          </button>
         </div>
+
+        {adminTab === 'scores' && (
+          <div className="pt-3 border-t border-[#e9eaec] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5 text-xs text-[#45484c]">
+              <div className="font-semibold text-[#151617]">
+                Live NFL &amp; NCAA Feed Auto-Sync
+              </div>
+              <div>
+                {lastSyncedAt ? (
+                  <>
+                    Last synced: <strong>{formatSyncTime(lastSyncedAt)}</strong>
+                    {liveSyncSummary
+                      ? ` · ${liveSyncSummary.count} matchups checked (${liveSyncSummary.liveCount} live)`
+                      : ''}
+                  </>
+                ) : isSyncingLive ? (
+                  <span>Connecting to live scoreboard feed...</span>
+                ) : liveSyncError ? (
+                  <span className="text-red-700 font-medium">Unable to reach live feed</span>
+                ) : (
+                  <span>Waiting for first sync</span>
+                )}
+                {Object.keys(overrides).length > 0
+                  ? ` · ${Object.keys(overrides).length} manual override${Object.keys(overrides).length === 1 ? '' : 's'}`
+                  : ''}
+                {customGames.length > 0
+                  ? ` · ${customGames.length} custom game${customGames.length === 1 ? '' : 's'}`
+                  : ''}
+              </div>
+              {liveSyncError && lastSyncedAt && (
+                <div className="text-red-700">{liveSyncError}</div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#151617] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSyncEnabled}
+                  onChange={(e) => onToggleAutoSync(e.target.checked)}
+                  className="rounded border-[#dcdee0] accent-[#663333] cursor-pointer"
+                />
+                Auto-refresh every 60s
+              </label>
+
+              <button
+                type="button"
+                disabled={isSyncingLive}
+                onClick={onRefreshLive}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2b2c2d] hover:bg-[#151617] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isSyncingLive ? 'animate-spin' : ''}`} />
+                {isSyncingLive ? 'Syncing...' : 'Refresh Live Scores'}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Filters & Add Game button */}
-      <div className="espn-card p-4 space-y-3">
+      {adminTab === 'news-scout' && user && (
+        <NewsScoutAdminPanel
+          uid={user.uid}
+          drafts={drafts}
+          publishedArticles={publishedArticles}
+          allSiteTitles={allSiteTitles}
+          onPreviewArticle={onPreviewArticle}
+        />
+      )}
+
+      {adminTab === 'scores' && (
+        <>
+          {/* Filters & Add Game button */}
+          <div className="espn-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {SCORE_SECTION_OPTIONS.map((opt) => (
@@ -1062,6 +1143,8 @@ export function ScoreManagerView({
             Show more games ({filtered.length - visibleLimit} remaining)
           </button>
         </div>
+      )}
+        </>
       )}
     </div>
   );
