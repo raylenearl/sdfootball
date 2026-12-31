@@ -1239,7 +1239,7 @@ test('Top 26 in 2026 Linebackers article includes the exact corrected 26-player 
   assert.equal(fullText.includes('Grant Kuykendall'), false);
   assert.equal(fullText.includes('Jordan Lilo'), false);
 
-  const route = parseAppRoute('/articles/top-26-in-2026-linebackers-william-junge', {
+  const route = parseAppRoute('/articles/top-26-in-2026-linebackers', {
     teams: SD_TEAMS,
     articles: SD_ARTICLES,
     games: [...SD_GAMES, ...NATIONAL_GAMES],
