@@ -128,6 +128,14 @@ const GRAPHIC_META: Record<
     statLabel: '18 Seniors · 6 Juniors · 2 Sophomores · 20 CIF-SDS Programs · Helix Leads (3)',
     venue: 'CIF San Diego Section',
   },
+  'sdfn-top26-lb': {
+    bg: 'linear-gradient(135deg, #1a1026 0%, #4b1d6b 52%, #663333 100%)',
+    accent: '#f5c542',
+    label: 'SDFN · TOP 26 IN 2026 LB',
+    bigStat: '26 LINEBACKERS',
+    statLabel: '15 Seniors · 8 Juniors · 3 Sophomores · 20 CIF-SDS Programs · 6 Schools Tie (2)',
+    venue: 'CIF San Diego Section',
+  },
   'sdfn-cif-state': {
     bg: 'linear-gradient(135deg, #23162b 0%, #4b1d3f 52%, #663333 100%)',
     accent: '#facc15',

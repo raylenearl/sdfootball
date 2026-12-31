@@ -211,10 +211,11 @@ test('every game in the scoreboard has a unique ID and belongs to a San Diego fo
 
 test('December 2026 stories from sdfootball.net are present and filterable by CIF Prep and Pro categories', () => {
   const sdfnStories = SD_ARTICLES.filter((a) => a.sourceUrl === 'https://www.sdfootball.net/');
-  assert.equal(sdfnStories.length, 5);
+  assert.equal(sdfnStories.length, 6);
 
   const prepStories = filterArticles(SD_ARTICLES, { category: 'prep' });
-  assert.equal(prepStories.length, 5);
+  assert.equal(prepStories.length, 6);
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-lb-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfnl-all-star-recap-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-ol-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
@@ -249,6 +250,7 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   }
 
   for (const [id, expectedImage] of [
+    ['a-sdfn-top26-lb-2026', '/assets/aistudio/2J0A2368-X2_aee1ebd5.jpg'],
     ['a-sdfn-top26-ol-2026', '/assets/aistudio/2J0A2310-XL_1dde3109.jpg'],
     ['a-sdfn-top26-qbs-2026', '/assets/aistudio/565A5199-XL_9e1990ea.jpg'],
     ['a-sdfn-top26-dl-2026', '/assets/aistudio/565A3910-XL_0c867c63.jpg'],
@@ -895,6 +897,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   assert.deepEqual(
     ordered.slice(0, 10).map((a) => a.id),
     [
+      'a-sdfn-top26-lb-2026',
       'a-nfl-week16-recap-2026',
       'a-holiday-bowl-halftime-2026',
       'a-sdfnl-all-star-recap-2026',
@@ -904,7 +907,6 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
       'a-nfl-week15-recap-2026',
       'a-sdsu-2027-noncon-schedule',
       'a-sd-bowl-week',
-      'a-sdsu-fb-pac12',
     ]
   );
 
@@ -924,7 +926,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-nfl-week16-recap-2026', 'Newest story should lead date-ordered SD_ARTICLES');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-sdfn-top26-lb-2026', 'Newest story should lead date-ordered SD_ARTICLES');
 });
 
 test('2026 Sheraton Hawaii Bowl final game record and postgame recap highlight verified stats and local San Diego high school standouts', () => {
@@ -1181,6 +1183,72 @@ test('NFL Week 16 recap article covers all 16 matchups, Players of the Week, and
   assert.equal(route.kind, 'article');
   assert.equal(route.articleId, 'a-nfl-week16-recap-2026');
 });
+
+test('Top 26 in 2026 Linebackers article includes the exact corrected 26-player list and leads SD_ARTICLES', () => {
+  const article = SD_ARTICLES.find((a) => a.id === 'a-sdfn-top26-lb-2026');
+  assert.ok(article, 'Expected a-sdfn-top26-lb-2026 in SD_ARTICLES');
+  assert.equal(article.isLead, true);
+  assert.equal(article.publishedAgo, 'Dec 30, 2026');
+  assert.equal(article.visualKey, 'sdfn-top26-lb');
+  assert.equal(article.imageUrl, '/assets/aistudio/2J0A2368-X2_aee1ebd5.jpg');
+  assert.ok(article.caption.includes('Photo Credit: Nicole Noel Photography'));
+  assert.equal(article.honorees?.items.length, 26);
+
+  const expected = [
+    ['Zion Almazan', 'Hilltop', '2027'],
+    ['Niko Cato', 'Mira Mesa', '2027'],
+    ['Kevin Clark', 'Cathedral Catholic', '2027'],
+    ['George Collins', 'La Costa Canyon', '2028'],
+    ['Jeremy Davis', 'Helix', '2027'],
+    ['Seth Fanua', 'Lincoln', '2027'],
+    ['Ryan George', 'Lincoln', '2028'],
+    ['Emiliano Ituarte', 'Bonita Vista', '2028'],
+    ['William Junge', 'Carlsbad', '2028'],
+    ['Henry Kendall', 'Torrey Pines', '2027'],
+    ['Landen Lockwood', 'San Pasqual', '2027'],
+    ['Rowan Marcos', 'Poway', '2027'],
+    ['Abraham Matuz', 'Hilltop', '2027'],
+    ['Caleb McNickle', 'Mt. Carmel', '2027'],
+    ['Cayden Phillips', 'Granite Hills', '2027'],
+    ['Dom Principi', 'Torrey Pines', '2028'],
+    ['Prince Rodriguez', 'Madison', '2029'],
+    ['Trey Ruiz', 'Imperial', '2028'],
+    ['Joseph Samuela', 'Cathedral Catholic', '2029'],
+    ['Robinson Silva', 'El Capitan', '2027'],
+    ['Adrian Sola', 'Madison', '2027'],
+    ['Klash Taele', 'Mission Hills', '2029'],
+    ['Kai Taitano', 'Mission Hills', '2027'],
+    ['Edward Tuala', 'University City', '2028'],
+    ['Josh Wilson', 'Santa Fe Christian', '2028'],
+    ['Xavier Wilson', 'San Diego', '2027'],
+  ];
+
+  assert.deepEqual(
+    article.honorees?.items.map((i) => [i.name, i.school, i.classYear]),
+    expected
+  );
+
+  const fullText = [
+    article.title,
+    article.deck,
+    ...article.body,
+    ...(article.sections?.flatMap((s) => [s.heading ?? '', ...s.paragraphs]) ?? []),
+  ].join(' ');
+  assert.ok(fullText.includes('Rowan Marcos'));
+  assert.ok(fullText.includes('Josh Wilson'));
+  assert.equal(fullText.includes('Grant Kuykendall'), false);
+  assert.equal(fullText.includes('Jordan Lilo'), false);
+
+  const route = parseAppRoute('/articles/top-26-in-2026-linebackers-william-junge', {
+    teams: SD_TEAMS,
+    articles: SD_ARTICLES,
+    games: [...SD_GAMES, ...NATIONAL_GAMES],
+    venues: SD_VENUES,
+  });
+  assert.equal(route.kind, 'article');
+  assert.equal(route.articleId, 'a-sdfn-top26-lb-2026');
+});
+
 
 
 
