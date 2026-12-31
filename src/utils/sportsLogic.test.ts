@@ -1221,7 +1221,7 @@ test('Top 26 in 2026 Linebackers article includes the exact corrected 26-player 
     ['Prince Rodriguez', 'Madison', '2029'],
     ['Trey Ruiz', 'Imperial', '2028'],
     ['Joseph Samuela', 'Cathedral Catholic', '2029'],
-    ['Robinson Silva', 'El Capitan', '2027'],
+    ['Robinson Silva', 'El Capitan', '2029'],
     ['Adrian Sola', 'Madison', '2027'],
     ['Klash Taele', 'Mission Hills', '2029'],
     ['Kai Taitano', 'Mission Hills', '2027'],

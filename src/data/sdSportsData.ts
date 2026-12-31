@@ -2517,7 +2517,7 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
     categories: ['prep'],
     kicker: 'CIF-SDS Postseason Honors · Linebackers',
     title: 'Top 26 in 2026 Linebackers: Bringing the Hammer Across San Diego High School Football',
-    deck: 'From 15 veteran senior tone-setters to eight rising juniors — headlined by Carlsbad’s William Junge — and three impact sophomores, 20 CIF San Diego Section programs are represented on San Diego Football Network’s #Top26in2026 Linebackers list.',
+    deck: 'From 14 veteran senior tone-setters to eight rising juniors — headlined by Carlsbad’s William Junge — and four impact sophomores, 20 CIF San Diego Section programs are represented on San Diego Football Network’s #Top26in2026 Linebackers list.',
     publishedAgo: 'Dec 30, 2026',
     readTime: '3 min read',
     sourceName: 'San Diego Football Network (sdfootball.net)',
@@ -2530,9 +2530,9 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
     isLead: true,
     body: [
       'Every championship defense in the CIF San Diego Section is anchored in the middle of the field by linebackers who bring toughness, sideline-to-sideline speed, and physicality on every snap. With the 2026 high school football season complete, San Diego Football Network is proud to unveil our San Diego Prep Football Players of the Year — #Top26in2026 Linebackers.',
-      'Fifteen Class of 2027 seniors set the tone across the county this fall: Zion Almazan (Hilltop), Niko Cato (Mira Mesa), Kevin Clark (Cathedral Catholic), Jeremy Davis (Helix), Seth Fanua (Lincoln), Henry Kendall (Torrey Pines), Landen Lockwood (San Pasqual), Rowan Marcos (Poway), Abraham Matuz (Hilltop), Caleb McNickle (Mt. Carmel), Cayden Phillips (Granite Hills), Robinson Silva (El Capitan), Adrian Sola (Madison), Kai Taitano (Mission Hills), and Xavier Wilson (San Diego). Hilltop featured an all-senior tandem in Almazan and Matuz, while proven playmakers across the Avocado, Western, Grossmont, Eastern, and Metro leagues anchored playoff defenses all season.',
+      'Fourteen Class of 2027 seniors set the tone across the county this fall: Zion Almazan (Hilltop), Niko Cato (Mira Mesa), Kevin Clark (Cathedral Catholic), Jeremy Davis (Helix), Seth Fanua (Lincoln), Henry Kendall (Torrey Pines), Landen Lockwood (San Pasqual), Rowan Marcos (Poway), Abraham Matuz (Hilltop), Caleb McNickle (Mt. Carmel), Cayden Phillips (Granite Hills), Adrian Sola (Madison), Kai Taitano (Mission Hills), and Xavier Wilson (San Diego). Hilltop featured an all-senior tandem in Almazan and Matuz, while proven playmakers across the Avocado, Western, Grossmont, Eastern, and Metro leagues anchored playoff defenses all season.',
       'Eight Class of 2028 juniors earned countywide Top 26 recognition — George Collins (La Costa Canyon), Ryan George (Lincoln), Emiliano Ituarte (Bonita Vista), William Junge (Carlsbad), Dom Principi (Torrey Pines), Trey Ruiz (Imperial), Edward Tuala (University City), and Josh Wilson (Santa Fe Christian) — giving San Diego prep football an elite returning core headed into 2027. Junge’s downhill instincts and range paced Carlsbad’s defensive front, while George and Principi formed formidable multi-class duos alongside seniors Fanua at Lincoln and Kendall at Torrey Pines.',
-      'Three Class of 2029 sophomores cracked the county’s elite list: Prince Rodriguez (Madison), Joseph Samuela (Cathedral Catholic), and Klash Taele (Mission Hills). Paired with senior standouts Adrian Sola (Madison), Kevin Clark (Cathedral Catholic), and Kai Taitano (Mission Hills), six programs — Cathedral Catholic, Hilltop, Lincoln, Madison, Mission Hills, and Torrey Pines — tied for the county lead with two selections apiece across 20 represented schools.',
+      'Four Class of 2029 sophomores cracked the county’s elite list: Prince Rodriguez (Madison), Joseph Samuela (Cathedral Catholic), Robinson Silva (El Capitan), and Klash Taele (Mission Hills). Paired with senior standouts Adrian Sola (Madison), Kevin Clark (Cathedral Catholic), and Kai Taitano (Mission Hills) — alongside Silva emerging as an East County centerpiece at El Capitan — six programs (Cathedral Catholic, Hilltop, Lincoln, Madison, Mission Hills, and Torrey Pines) tied for the county lead with two selections apiece across 20 represented schools.',
     ],
     sections: [
       {
@@ -2544,8 +2544,8 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
       {
         heading: 'The Senior Tone-Setters (Class of 2027)',
         paragraphs: [
-          'Leading the county in 2026 was a deep class of 15 senior linebackers who paired varsity experience with relentless downhill production:',
-          'Zion Almazan (Hilltop) · Niko Cato (Mira Mesa) · Kevin Clark (Cathedral Catholic) · Jeremy Davis (Helix) · Seth Fanua (Lincoln) · Henry Kendall (Torrey Pines) · Landen Lockwood (San Pasqual) · Rowan Marcos (Poway) · Abraham Matuz (Hilltop) · Caleb McNickle (Mt. Carmel) · Cayden Phillips (Granite Hills) · Robinson Silva (El Capitan) · Adrian Sola (Madison) · Kai Taitano (Mission Hills) · Xavier Wilson (San Diego)',
+          'Leading the county in 2026 was a deep class of 14 senior linebackers who paired varsity experience with relentless downhill production:',
+          'Zion Almazan (Hilltop) · Niko Cato (Mira Mesa) · Kevin Clark (Cathedral Catholic) · Jeremy Davis (Helix) · Seth Fanua (Lincoln) · Henry Kendall (Torrey Pines) · Landen Lockwood (San Pasqual) · Rowan Marcos (Poway) · Abraham Matuz (Hilltop) · Caleb McNickle (Mt. Carmel) · Cayden Phillips (Granite Hills) · Adrian Sola (Madison) · Kai Taitano (Mission Hills) · Xavier Wilson (San Diego)',
           'From Hilltop’s all-senior duo of Almazan and Matuz to battle-tested leaders at Cathedral Catholic, Helix, Lincoln, Torrey Pines, Poway, Granite Hills, and Mission Hills, the Class of 2027 set the physical standard week after week.',
         ],
       },
@@ -2560,9 +2560,9 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
       {
         heading: 'Next Wave of Impact (Class of 2029)',
         paragraphs: [
-          'Earning countywide Top 26 honors as a sophomore requires immediate varsity toughness, and three Class of 2029 standouts answered the bell:',
-          'Prince Rodriguez (Madison) · Joseph Samuela (Cathedral Catholic) · Klash Taele (Mission Hills)',
-          'With Rodriguez joining senior Adrian Sola at Madison, Samuela playing alongside senior Kevin Clark at Cathedral Catholic, and Taele teaming with senior Kai Taitano at Mission Hills, six schools — Cathedral Catholic, Hilltop, Lincoln, Madison, Mission Hills, and Torrey Pines — finished tied for the county high with two honorees each.',
+          'Earning countywide Top 26 honors as a sophomore requires immediate varsity toughness, and four Class of 2029 standouts answered the bell:',
+          'Prince Rodriguez (Madison) · Joseph Samuela (Cathedral Catholic) · Robinson Silva (El Capitan) · Klash Taele (Mission Hills)',
+          'With Silva setting the tone at El Capitan, Rodriguez joining senior Adrian Sola at Madison, Samuela playing alongside senior Kevin Clark at Cathedral Catholic, and Taele teaming with senior Kai Taitano at Mission Hills, six schools — Cathedral Catholic, Hilltop, Lincoln, Madison, Mission Hills, and Torrey Pines — finished tied for the county high with two honorees each.',
         ],
       },
       {
@@ -2595,7 +2595,7 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
         { name: 'Prince Rodriguez', school: 'Madison', classYear: '2029' },
         { name: 'Trey Ruiz', school: 'Imperial', classYear: '2028' },
         { name: 'Joseph Samuela', school: 'Cathedral Catholic', classYear: '2029' },
-        { name: 'Robinson Silva', school: 'El Capitan', classYear: '2027' },
+        { name: 'Robinson Silva', school: 'El Capitan', classYear: '2029' },
         { name: 'Adrian Sola', school: 'Madison', classYear: '2027' },
         { name: 'Klash Taele', school: 'Mission Hills', classYear: '2029' },
         { name: 'Kai Taitano', school: 'Mission Hills', classYear: '2027' },
@@ -2607,7 +2607,7 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
     pullQuote: '“Whether filling run gaps in the box or flying sideline to sideline under Friday night lights, these 26 linebackers across 20 San Diego Section programs brought the hammer all season.”',
     keyNumbers: [
       { label: 'Total Honorees', value: '26 Linebackers' },
-      { label: 'Class Breakdown', value: '15 / 8 / 3' },
+      { label: 'Class Breakdown', value: '14 / 8 / 4' },
       { label: 'Schools Represented', value: '20 Programs' },
       { label: 'Most Selections', value: '6 Schools (2)' },
     ],

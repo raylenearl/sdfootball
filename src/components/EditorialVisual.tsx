@@ -133,7 +133,7 @@ const GRAPHIC_META: Record<
     accent: '#f5c542',
     label: 'SDFN · TOP 26 IN 2026 LB',
     bigStat: '26 LINEBACKERS',
-    statLabel: '15 Seniors · 8 Juniors · 3 Sophomores · 20 CIF-SDS Programs · 6 Schools Tie (2)',
+    statLabel: '14 Seniors · 8 Juniors · 4 Sophomores · 20 CIF-SDS Programs · 6 Schools Tie (2)',
     venue: 'CIF San Diego Section',
   },
   'sdfn-cif-state': {
