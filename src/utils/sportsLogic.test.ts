@@ -1044,11 +1044,18 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
   assert.equal(recap.league, 'NCAAF');
   assert.equal(recap.publishedAgo, 'Dec 28, 2026');
   assert.equal(recap.visualKey, 'holiday-bowl-halftime-2026');
-  assert.equal(recap.imageUrl, '/assets/aistudio/image1_e62f548e.jpeg');
+  assert.equal(recap.imageUrl, '/assets/aistudio/2J0A8054_0a77676a.jpg');
+  const coverDiskPath = path.join(process.cwd(), 'public', recap.imageUrl.replace(/^\//, ''));
+  assert.ok(fs.existsSync(coverDiskPath), `Expected Holiday Bowl cover photo on disk: ${coverDiskPath}`);
+  assert.ok(fs.statSync(coverDiskPath).size > 10000);
   assert.equal(recap.isSecondary, true);
   assert.ok(recap.caption.includes('Photo Credit: Nicole Noel Photography'));
   assert.ok(recap.gallery, 'Expected a photo gallery on the Holiday Bowl halftime recap');
   assert.equal(recap.gallery.credit, 'Photo Credit: Nicole Noel Photography');
+  assert.equal(
+    recap.gallery.externalUrl,
+    'https://nicolenoel.smugmug.com/Holiday-Bowl/Arizona-vs-Duke-12-28-26'
+  );
   assert.equal(recap.gallery.items.length, 9);
 
   const expectedPhotos = [

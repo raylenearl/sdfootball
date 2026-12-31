@@ -253,6 +253,8 @@ export interface Article {
     title: string;
     subtitle?: string;
     credit: string;
+    externalUrl?: string;
+    externalLabel?: string;
     items: {
       url: string;
       alt: string;

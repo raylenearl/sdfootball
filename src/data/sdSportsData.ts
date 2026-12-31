@@ -2623,10 +2623,10 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
     readTime: '5 min read',
     sourceName: 'San Diego Football Network',
     visualKey: 'holiday-bowl-halftime-2026',
-    imageUrl: '/assets/aistudio/image1_e62f548e.jpeg',
-    imageObjectPosition: 'object-top',
-    imageAlt: 'Arizona wide receiver Isaiah Mizell (#17) carrying the ball along the sideline as Duke linebacker Will Felder Jr. (#30) makes contact during The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
-    caption: 'Arizona wide receiver Isaiah Mizell (#17) works along the sideline while Duke linebacker Will Felder Jr. (#30) closes in for contact during The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
+    imageUrl: '/assets/aistudio/2J0A8054_0a77676a.jpg',
+    imageObjectPosition: 'object-center',
+    imageAlt: 'Arizona Wildcats players wearing Holiday Bowl Champions hats hoist The Onion Holiday Bowl trophy on the postgame stage at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
+    caption: 'Arizona Wildcats players wearing championship hats hoist The Onion Holiday Bowl trophy after holding off Duke 24–14 at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
     isSecondary: true,
     body: [
       'MISSION VALLEY — What began as the lowest-scoring first half in Holiday Bowl history ended in fourth-quarter theater at Snapdragon Stadium, as #14 Arizona held off a furious Duke comeback to claim a 24–14 victory in the 47th annual The Onion Holiday Bowl on Monday night.',
@@ -2719,6 +2719,8 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
       title: 'Photo Gallery — The Onion Holiday Bowl',
       subtitle: 'Click any photo to view full screen and browse all nine action frames from Snapdragon Stadium.',
       credit: 'Photo Credit: Nicole Noel Photography',
+      externalUrl: 'https://nicolenoel.smugmug.com/Holiday-Bowl/Arizona-vs-Duke-12-28-26',
+      externalLabel: 'View Full Gallery — Nicole Noel Photography',
       items: [
         {
           url: '/assets/aistudio/image0_da7b7c4a.jpeg',
