@@ -8,7 +8,7 @@ import type {
   ScoutStoryType,
   SportCategory,
 } from '../types';
-import { orderArticlesByDate } from './sportsLogic';
+import { orderArticlesByDate } from './sportsLogic.ts';
 
 export const SCOUT_LIMITS = {
   articleIdMax: 128,
