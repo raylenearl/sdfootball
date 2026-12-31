@@ -2516,7 +2516,7 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
     league: 'CIFSDS',
     categories: ['prep'],
     kicker: 'CIF-SDS Postseason Honors · Linebackers',
-    title: 'Top 26 in 2026 Linebackers: San Diego Prep Football Players of the Year',
+    title: 'Top 26 in 2026 Linebackers: Bringing the Hammer Across San Diego High School Football',
     deck: 'From 15 veteran senior tone-setters to eight rising juniors — headlined by Carlsbad’s William Junge — and three impact sophomores, 20 CIF San Diego Section programs are represented on San Diego Football Network’s #Top26in2026 Linebackers list.',
     publishedAgo: 'Dec 30, 2026',
     readTime: '3 min read',
