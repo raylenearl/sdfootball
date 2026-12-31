@@ -8,6 +8,7 @@ import type {
   ScoutStoryType,
   SportCategory,
 } from '../types';
+import { orderArticlesByDate } from './sportsLogic';
 
 export const SCOUT_LIMITS = {
   articleIdMax: 128,
@@ -480,7 +481,7 @@ export function mergeSiteArticles(
   baseArticles: Article[],
   publishedDocs: PublishedArticleDoc[]
 ): Article[] {
-  if (publishedDocs.length === 0) return baseArticles;
+  if (publishedDocs.length === 0) return orderArticlesByDate(baseArticles);
 
   const sortedPublished = [...publishedDocs]
     .sort((a, b) => (b.publishedAtIso || '').localeCompare(a.publishedAtIso || ''))
@@ -489,12 +490,5 @@ export function mergeSiteArticles(
   const publishedIds = new Set(sortedPublished.map((a) => a.id));
   const remainingBase = baseArticles.filter((a) => !publishedIds.has(a.id));
 
-  if (remainingBase.length === 0) return sortedPublished;
-
-  // Keep the curated lead story in slot 0 if marked isLead, and place newly approved stories immediately after it
-  const [first, ...rest] = remainingBase;
-  if (first?.isLead) {
-    return [first, ...sortedPublished, ...rest];
-  }
-  return [...sortedPublished, ...remainingBase];
+  return orderArticlesByDate([...sortedPublished, ...remainingBase]);
 }

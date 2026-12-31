@@ -211,10 +211,11 @@ test('every game in the scoreboard has a unique ID and belongs to a San Diego fo
 
 test('December 2026 stories from sdfootball.net are present and filterable by CIF Prep and Pro categories', () => {
   const sdfnStories = SD_ARTICLES.filter((a) => a.sourceUrl === 'https://www.sdfootball.net/');
-  assert.equal(sdfnStories.length, 5);
+  assert.equal(sdfnStories.length, 6);
 
   const prepStories = filterArticles(SD_ARTICLES, { category: 'prep' });
-  assert.equal(prepStories.length, 5);
+  assert.equal(prepStories.length, 6);
+  assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-lb-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfnl-all-star-recap-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-ol-2026'));
   assert.ok(prepStories.some((a) => a.id === 'a-sdfn-top26-qbs-2026'));
@@ -249,6 +250,7 @@ test('December 2026 stories from sdfootball.net are present and filterable by CI
   }
 
   for (const [id, expectedImage] of [
+    ['a-sdfn-top26-lb-2026', '/assets/aistudio/2J0A2368-X2_aee1ebd5.jpg'],
     ['a-sdfn-top26-ol-2026', '/assets/aistudio/2J0A2310-XL_1dde3109.jpg'],
     ['a-sdfn-top26-qbs-2026', '/assets/aistudio/565A5199-XL_9e1990ea.jpg'],
     ['a-sdfn-top26-dl-2026', '/assets/aistudio/565A3910-XL_0c867c63.jpg'],
@@ -895,6 +897,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   assert.deepEqual(
     ordered.slice(0, 10).map((a) => a.id),
     [
+      'a-sdfn-top26-lb-2026',
       'a-nfl-week16-recap-2026',
       'a-holiday-bowl-halftime-2026',
       'a-sdfnl-all-star-recap-2026',
@@ -904,7 +907,6 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
       'a-nfl-week15-recap-2026',
       'a-sdsu-2027-noncon-schedule',
       'a-sd-bowl-week',
-      'a-sdsu-fb-pac12',
     ]
   );
 
@@ -924,7 +926,7 @@ test('orderArticlesByDate sorts Top Headlines newest-first across exact dates, m
   const decMonth = parseArticleDateSortKey('Dec 2026');
   assert.equal(dec1.timestamp, decMonth.timestamp);
   assert.ok(dec1.precision > decMonth.precision);
-  assert.equal(SD_ARTICLES[0]?.id, 'a-holiday-bowl-halftime-2026', 'Source SD_ARTICLES order must not be mutated');
+  assert.equal(SD_ARTICLES[0]?.id, 'a-sdfn-top26-lb-2026', 'Newest story should lead date-ordered SD_ARTICLES');
 });
 
 test('2026 Sheraton Hawaii Bowl final game record and postgame recap highlight verified stats and local San Diego high school standouts', () => {
@@ -1043,7 +1045,7 @@ test('2026 Holiday Bowl halftime recap and 9-photo Nicole Noel Photography galle
   assert.equal(recap.publishedAgo, 'Dec 28, 2026');
   assert.equal(recap.visualKey, 'holiday-bowl-halftime-2026');
   assert.equal(recap.imageUrl, '/assets/aistudio/image1_e62f548e.jpeg');
-  assert.equal(recap.isLead, true);
+  assert.equal(recap.isSecondary, true);
   assert.ok(recap.caption.includes('Photo Credit: Nicole Noel Photography'));
   assert.ok(recap.gallery, 'Expected a photo gallery on the Holiday Bowl halftime recap');
   assert.equal(recap.gallery.credit, 'Photo Credit: Nicole Noel Photography');

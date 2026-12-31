@@ -101,16 +101,16 @@ describe('newsScout JSON extraction & normalization', () => {
 });
 
 describe('mergeSiteArticles', () => {
-  it('keeps static lead story first and inserts approved articles cleanly without duplicates', () => {
-    const approved: PublishedArticleDoc = {
-      articleId: 'scout-20261229-nfl-playoff-buzz',
+  it('merges approved articles cleanly in newest-first date order without duplicates', () => {
+    const newerApproved: PublishedArticleDoc = {
+      articleId: 'scout-20261231-nfl-playoff-buzz',
       title: 'NFL Playoff Seeding Scenarios Entering Final Weekend',
       kicker: 'NFL Wire',
       deck: 'Three divisions remain undecided heading into the final regular-season slate.',
       categories: ['pro'],
       league: 'NFL',
-      publishedAgo: 'Dec 29, 2026',
-      publishedAtIso: '2026-12-29T19:00:00.000Z',
+      publishedAgo: 'Dec 31, 2026',
+      publishedAtIso: '2026-12-31T19:00:00.000Z',
       readTime: '3 min read',
       visualKey: 'scout-nfl-wire',
       imageUrl: '',
@@ -128,13 +128,12 @@ describe('mergeSiteArticles', () => {
       updatedBy: 'admin-uid',
     };
 
-    const merged = mergeSiteArticles(SD_ARTICLES, [approved]);
-    assert.equal(merged[0].id, SD_ARTICLES[0].id);
-    assert.equal(merged[0].isLead, true);
-    assert.equal(merged[1].id, approved.articleId);
+    const merged = mergeSiteArticles(SD_ARTICLES, [newerApproved]);
+    assert.equal(merged[0].id, newerApproved.articleId);
+    assert.equal(merged[1].id, SD_ARTICLES[0].id);
     assert.equal(merged.length, SD_ARTICLES.length + 1);
 
-    const converted = publishedDocToArticle(approved);
+    const converted = publishedDocToArticle(newerApproved);
     assert.equal(converted.isLead, undefined);
     assert.equal(converted.sources?.length, 1);
   });

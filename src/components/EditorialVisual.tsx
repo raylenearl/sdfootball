@@ -120,6 +120,14 @@ const GRAPHIC_META: Record<
     statLabel: 'Ethan Rivera (Olympian) · Ryder Molchanoff (18) · Jameson Garrison (15, 23 TFL)',
     venue: 'CIF San Diego Section',
   },
+  'sdfn-top26-lb': {
+    bg: 'linear-gradient(135deg, #1c1226 0%, #4a2166 52%, #663333 100%)',
+    accent: '#f5c542',
+    label: 'SDFN · TOP 26 IN 2026 LB',
+    bigStat: '26 HAMMERS',
+    statLabel: '18 CIF-SDS Programs · Cathedral Catholic & Mission Hills Lead With 3 Honorees Each',
+    venue: 'CIF San Diego Section',
+  },
   'sdfn-top26-ol': {
     bg: 'linear-gradient(135deg, #1b1d20 0%, #4d2222 54%, #663333 100%)',
     accent: '#f5c542',

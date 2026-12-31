@@ -9,6 +9,7 @@ import type {
 import { ADDITIONAL_2026_GAMES } from './season2026Results';
 import { JUCO_ROSTERS } from './jucoRostersData';
 import { TEAM_ROSTERS } from './teamRostersData';
+import { orderArticlesByDate } from '../utils/sportsLogic';
 
 export const TEAM_LOGO_PATHS: Record<TeamId, string> = {
   'sdsu-fb': '/assets/aistudio/San_Diego_State_Aztecs_f3d7544b.png',
@@ -2509,7 +2510,7 @@ export const SD_GAMES: Game[] = [
   ...ADDITIONAL_2026_GAMES,
 ].sort((a, b) => b.isoDate.localeCompare(a.isoDate));
 
-export const SD_ARTICLES: Article[] = [
+export const SD_ARTICLES: Article[] = orderArticlesByDate([
   {
     id: 'a-holiday-bowl-halftime-2026',
     league: 'NCAAF',
@@ -2525,7 +2526,7 @@ export const SD_ARTICLES: Article[] = [
     imageObjectPosition: 'object-top',
     imageAlt: 'Arizona wide receiver Isaiah Mizell (#17) carrying the ball along the sideline as Duke linebacker Will Felder Jr. (#30) makes contact during The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
     caption: 'Arizona wide receiver Isaiah Mizell (#17) works along the sideline while Duke linebacker Will Felder Jr. (#30) closes in for contact during The Onion Holiday Bowl at Snapdragon Stadium. Photo Credit: Nicole Noel Photography',
-    isLead: true,
+    isSecondary: true,
     body: [
       'MISSION VALLEY — What began as the lowest-scoring first half in Holiday Bowl history ended in fourth-quarter theater at Snapdragon Stadium, as #14 Arizona held off a furious Duke comeback to claim a 24–14 victory in the 47th annual The Onion Holiday Bowl on Monday night.',
       'The win lifted Arizona to 10–3 — just the fifth 10-win season in program history and the Wildcats’ first back-to-back seasons with nine or more wins since 1974–75 — in fifth-year senior quarterback Noah Fifita’s final game as a Wildcat. Fifita completed 28 of 34 passes for 297 yards and a touchdown without an interception, breaking Arizona’s single-season passing touchdown record while engineering a back-breaking 13-play, 75-yard drive spanning 6:54 late in the fourth quarter to put Duke away.',
@@ -2672,6 +2673,108 @@ export const SD_ARTICLES: Article[] = [
       { label: 'Noah Fifita', value: '28/34 · 297 Yds' },
       { label: 'Dan Mahan', value: '23/33 · 307 Yds' },
       { label: 'Total Yards', value: 'ARIZ 393–384' },
+    ],
+  },
+  {
+    id: 'a-sdfn-top26-lb-2026',
+    league: 'CIFSDS',
+    categories: ['prep'],
+    kicker: 'CIF-SDS Postseason Honors · Linebackers',
+    title: 'Top 26 in 2026 Linebackers: San Diego Prep Football Players of the Year',
+    deck: 'Eighteen CIF San Diego Section programs are represented on San Diego Football Network’s #Top26in2026 Linebackers list — led by three-player units from Cathedral Catholic and Mission Hills, 16 Class of 2027 seniors, seven rising juniors including Carlsbad’s William Junge, and three sophomore standouts.',
+    publishedAgo: 'Dec 30, 2026',
+    readTime: '3 min read',
+    sourceName: 'San Diego Football Network (sdfootball.net)',
+    sourceUrl: 'https://www.sdfootball.net/',
+    visualKey: 'sdfn-top26-lb',
+    imageUrl: '/assets/aistudio/2J0A2368-X2_aee1ebd5.jpg',
+    imageObjectPosition: 'object-top',
+    imageAlt: 'Carlsbad Lancers linebacker William Junge (#15) jogging on the field in purple jersey and black helmet (Photo Credit: Nicole Noel Photography)',
+    caption: 'Carlsbad junior linebacker William Junge (#15) headlines the Class of 2028 standouts on San Diego Football Network’s 2026 San Diego Prep Football Players of the Year: Linebackers. Photo Credit: Nicole Noel Photography.',
+    isLead: true,
+    body: [
+      'Every physical defense in the CIF San Diego Section runs through its second level — the sideline-to-sideline hammers who diagnose run fits, erase screen plays, and bring down ball carriers in space. Continuing our San Diego Prep Football Players of the Year series, San Diego Football Network is proud to unveil the #Top26in2026 Linebackers across 18 programs from North County to the South Bay and out to the Imperial Valley.',
+      'Open Division champion Cathedral Catholic and perennial North County contender Mission Hills lead all schools with three selections apiece. For Cathedral Catholic, seniors Kevin Clark and Jordan Lilo — who also earned #Top26in2026 Defensive Linemen recognition — teamed up with sophomore Joseph Samuela to anchor one of the section’s stingiest defenses. Mission Hills matched that three-deep standard with senior standouts Grant Kuykendall (another two-position honoree alongside Defensive Linemen) and Kai Taitano plus sophomore playmaker Klash Taele.',
+      'Sixteen Class of 2027 seniors form the veteran backbone of the 2026 list, headlined by multi-selection tandems at Hilltop (Zion Almazan and Abraham Matuz), Cathedral Catholic (Clark and Lilo), and Mission Hills (Kuykendall and Taitano), alongside defensive leaders Niko Cato (Mira Mesa), Jeremy Davis (Helix), Seth Fanua (Lincoln), Henry Kendall (Torrey Pines), Landen Lockwood (San Pasqual), Caleb McNickle (Mt. Carmel), Cayden Phillips (Granite Hills), Robinson Silva (El Capitan), Adrian Sola (Madison), and Xavier Wilson (San Diego).',
+      'The next wave of section tackling machines is already making noise: seven Class of 2028 juniors — George Collins (La Costa Canyon), Ryan George (Lincoln), Emiliano Ituarte (Bonita Vista), Carlsbad’s William Junge, Dom Principi (Torrey Pines), Imperial’s Trey Ruiz, and Edward Tuala (University City) — join three Class of 2029 sophomores in Prince Rodriguez (Madison), Joseph Samuela (Cathedral Catholic), and Klash Taele (Mission Hills).',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Every physical defense in the CIF San Diego Section runs through its second level — the sideline-to-sideline hammers who diagnose run fits, close throwing lanes, and set the physical tone on Friday nights.',
+          'Continuing our San Diego Prep Football Players of the Year postseason series, San Diego Football Network is proud to honor the #Top26in2026 Linebackers spanning 18 programs across San Diego County and the Imperial Valley.',
+        ],
+      },
+      {
+        heading: 'The Senior Tone-Setters (Class of 2027)',
+        paragraphs: [
+          'Sixteen Class of 2027 standouts anchored the heart of the 2026 list with veteran leadership, downhill physicality, and big-game production:',
+          'Zion Almazan (Hilltop) · Niko Cato (Mira Mesa) · Kevin Clark (Cathedral Catholic) · Jeremy Davis (Helix) · Seth Fanua (Lincoln) · Henry Kendall (Torrey Pines) · Grant Kuykendall (Mission Hills) · Jordan Lilo (Cathedral Catholic) · Landen Lockwood (San Pasqual) · Abraham Matuz (Hilltop) · Caleb McNickle (Mt. Carmel) · Cayden Phillips (Granite Hills) · Robinson Silva (El Capitan) · Adrian Sola (Madison) · Kai Taitano (Mission Hills) · Xavier Wilson (San Diego)',
+          'Cathedral Catholic (Clark, Lilo), Mission Hills (Kuykendall, Taitano), and Hilltop (Almazan, Matuz) each placed two seniors on the list, while Lilo and Kuykendall pulled off rare double-honors after also earning spots on the #Top26in2026 Defensive Linemen roster.',
+        ],
+      },
+      {
+        heading: 'Rising Juniors (Class of 2028)',
+        paragraphs: [
+          'Seven Class of 2028 juniors earned countywide recognition and will return as premier defensive leaders in 2027:',
+          'George Collins (La Costa Canyon) · Ryan George (Lincoln) · Emiliano Ituarte (Bonita Vista) · William Junge (Carlsbad) · Dom Principi (Torrey Pines) · Trey Ruiz (Imperial) · Edward Tuala (University City)',
+          'From Carlsbad’s William Junge and La Costa Canyon’s George Collins in the Avocado League to Lincoln’s Ryan George, Torrey Pines’ Dom Principi, Bonita Vista’s Emiliano Ituarte, University City’s Edward Tuala, and Imperial Valley standout Trey Ruiz, the 2028 linebacker class brings high-motor versatility across every division.',
+        ],
+      },
+      {
+        heading: 'Sophomore Impact Players (Class of 2029)',
+        paragraphs: [
+          'Earning a spot among the section’s top 26 linebackers as a sophomore speaks volumes about varsity readiness, and three Class of 2029 defenders broke through this fall:',
+          'Prince Rodriguez (Madison) · Joseph Samuela (Cathedral Catholic) · Klash Taele (Mission Hills)',
+          'With Samuela pushing Cathedral Catholic to a county-high three selections, Taele doing the same for Mission Hills, and Rodriguez pairing with senior Adrian Sola at Madison, all three programs have blue-chip foundations in the middle of their defenses for years to come.',
+        ],
+      },
+      {
+        heading: 'Looking Ahead',
+        paragraphs: [
+          'From three-player powerhouses at Cathedral Catholic and Mission Hills to multi-honoree units at Hilltop, Lincoln, Madison, and Torrey Pines, these 26 linebackers delivered the hits and leadership that defined defense across San Diego in 2026. Stay tuned to San Diego Football Network as our #Top26in2026 postseason honors continue.',
+        ],
+      },
+    ],
+    honorees: {
+      title: '2026 San Diego Prep Football Players of the Year: Linebackers',
+      subtitle: 'Listed alphabetically by last name',
+      items: [
+        { name: 'Zion Almazan', school: 'Hilltop', classYear: '2027' },
+        { name: 'Niko Cato', school: 'Mira Mesa', classYear: '2027' },
+        { name: 'Kevin Clark', school: 'Cathedral Catholic', classYear: '2027' },
+        { name: 'George Collins', school: 'La Costa Canyon', classYear: '2028' },
+        { name: 'Jeremy Davis', school: 'Helix', classYear: '2027' },
+        { name: 'Seth Fanua', school: 'Lincoln', classYear: '2027' },
+        { name: 'Ryan George', school: 'Lincoln', classYear: '2028' },
+        { name: 'Emiliano Ituarte', school: 'Bonita Vista', classYear: '2028' },
+        { name: 'William Junge', school: 'Carlsbad', classYear: '2028' },
+        { name: 'Henry Kendall', school: 'Torrey Pines', classYear: '2027' },
+        { name: 'Grant Kuykendall', school: 'Mission Hills', classYear: '2027' },
+        { name: 'Jordan Lilo', school: 'Cathedral Catholic', classYear: '2027' },
+        { name: 'Landen Lockwood', school: 'San Pasqual', classYear: '2027' },
+        { name: 'Abraham Matuz', school: 'Hilltop', classYear: '2027' },
+        { name: 'Caleb McNickle', school: 'Mt. Carmel', classYear: '2027' },
+        { name: 'Cayden Phillips', school: 'Granite Hills', classYear: '2027' },
+        { name: 'Dom Principi', school: 'Torrey Pines', classYear: '2028' },
+        { name: 'Prince Rodriguez', school: 'Madison', classYear: '2029' },
+        { name: 'Trey Ruiz', school: 'Imperial', classYear: '2028' },
+        { name: 'Joseph Samuela', school: 'Cathedral Catholic', classYear: '2029' },
+        { name: 'Robinson Silva', school: 'El Capitan', classYear: '2027' },
+        { name: 'Adrian Sola', school: 'Madison', classYear: '2027' },
+        { name: 'Klash Taele', school: 'Mission Hills', classYear: '2029' },
+        { name: 'Kai Taitano', school: 'Mission Hills', classYear: '2027' },
+        { name: 'Edward Tuala', school: 'University City', classYear: '2028' },
+        { name: 'Xavier Wilson', school: 'San Diego', classYear: '2027' },
+      ],
+    },
+    pullQuote:
+      '“Cathedral Catholic and Mission Hills lead the county with three #Top26in2026 Linebackers selections each as 18 CIF-SDS programs are represented across the 2027, 2028, and 2029 classes.”',
+    keyNumbers: [
+      { label: 'Honorees', value: '26 LBs' },
+      { label: 'Programs', value: '18 Schools' },
+      { label: 'Most Selections', value: 'CCHS & MH (3)' },
+      { label: 'Class Split', value: '16 · 7 · 3' },
     ],
   },
   {
@@ -3942,7 +4045,7 @@ export const SD_ARTICLES: Article[] = [
       { label: 'Division', value: '1st Pacific' },
     ],
   },
-];
+]);
 
 export const SD_STANDINGS: StandingsGroup[] = [
   {
