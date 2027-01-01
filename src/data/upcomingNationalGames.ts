@@ -1,8 +1,8 @@
 import type { Game } from '../types';
 
 /**
- * Live/upcoming national NFL (Weeks 15–18 through Jan 10, 2027) and NCAA FBS bowl
- * matchups (Dec 15, 2026 – Jan 2, 2027), excluding San Diego County hosted/played games
+ * National NFL (Weeks 15–18 through Jan 10, 2027) and NCAA FBS bowl matchups
+ * (Dec 15, 2026 – Jan 2, 2027), excluding San Diego County hosted/played games
  * already tracked in SD_GAMES.
  * Explicit official primary logo paths prevent any cross-league code collisions.
  */
@@ -32,7 +32,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 7,
       "color": "#008E97",
       "logoUrl": "/assets/logos/nfl_mia.png",
-      "lineScores": [0, 7, 0, 0]
+      "lineScores": [
+        0,
+        7,
+        0,
+        0
+      ]
     },
     "home": {
       "code": "GB",
@@ -41,9 +46,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 28,
       "color": "#204E32",
       "logoUrl": "/assets/logos/nfl_gb.png",
-      "lineScores": [0, 14, 0, 14]
+      "lineScores": [
+        0,
+        14,
+        0,
+        14
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -77,7 +92,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 14,
       "color": "#003B75",
       "logoUrl": "/assets/logos/nfl_ind.png",
-      "lineScores": [0, 7, 7, 0]
+      "lineScores": [
+        0,
+        7,
+        7,
+        0
+      ]
     },
     "home": {
       "code": "TEN",
@@ -86,9 +106,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 20,
       "color": "#4495D2",
       "logoUrl": "/assets/logos/nfl_ten.png",
-      "lineScores": [14, 6, 0, 0]
+      "lineScores": [
+        14,
+        6,
+        0,
+        0
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -122,7 +152,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 13,
       "color": "#472A08",
       "logoUrl": "/assets/logos/nfl_cle.png",
-      "lineScores": [3, 7, 0, 3]
+      "lineScores": [
+        3,
+        7,
+        0,
+        3
+      ]
     },
     "home": {
       "code": "NYG",
@@ -131,9 +166,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 21,
       "color": "#003C7F",
       "logoUrl": "/assets/logos/nfl_nyg.png",
-      "lineScores": [0, 0, 7, 14]
+      "lineScores": [
+        0,
+        0,
+        7,
+        14
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -167,7 +212,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 32,
       "color": "#D3BC8D",
       "logoUrl": "/assets/logos/nfl_no.png",
-      "lineScores": [3, 0, 22, 7]
+      "lineScores": [
+        3,
+        0,
+        22,
+        7
+      ]
     },
     "home": {
       "code": "TB",
@@ -176,9 +226,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 20,
       "color": "#BD1C36",
       "logoUrl": "/assets/logos/nfl_tb.png",
-      "lineScores": [0, 10, 7, 3]
+      "lineScores": [
+        0,
+        10,
+        7,
+        3
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -212,7 +272,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 22,
       "color": "#A71930",
       "logoUrl": "/assets/logos/nfl_atl.png",
-      "lineScores": [0, 0, 14, 8]
+      "lineScores": [
+        0,
+        0,
+        14,
+        8
+      ]
     },
     "home": {
       "code": "WSH",
@@ -221,9 +286,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 21,
       "color": "#5A1414",
       "logoUrl": "/assets/logos/nfl_wsh.png",
-      "lineScores": [0, 7, 7, 7]
+      "lineScores": [
+        0,
+        7,
+        7,
+        7
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -257,7 +332,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 16,
       "color": "#007487",
       "logoUrl": "/assets/logos/nfl_jax.png",
-      "lineScores": [3, 10, 3, 0]
+      "lineScores": [
+        3,
+        10,
+        3,
+        0
+      ]
     },
     "home": {
       "code": "HOU",
@@ -266,9 +346,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 10,
       "color": "#021018",
       "logoUrl": "/assets/logos/nfl_hou.png",
-      "lineScores": [0, 3, 7, 0]
+      "lineScores": [
+        0,
+        3,
+        7,
+        0
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -302,7 +392,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 35,
       "color": "#115740",
       "logoUrl": "/assets/logos/nfl_nyj.png",
-      "lineScores": [7, 10, 10, 8]
+      "lineScores": [
+        7,
+        10,
+        10,
+        8
+      ]
     },
     "home": {
       "code": "ARI",
@@ -311,9 +406,19 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "score": 14,
       "color": "#A40227",
       "logoUrl": "/assets/logos/nfl_ari.png",
-      "lineScores": [0, 0, 7, 7]
+      "lineScores": [
+        0,
+        0,
+        7,
+        7
+      ]
     },
-    "periodHeaders": ["1", "2", "3", "4"],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
@@ -330,39 +435,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Thu, Dec 24 · 5:15 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Thu, Dec 24",
-    "timeLabel": "5:15 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-24T17:15:00-08:00",
     "venueName": "Lincoln Financial Field (Philadelphia, PA)",
     "isHome": false,
     "network": "Prime Video",
-    "headlineNote": "Texans (5-8) visit Eagles (4-10) in NFL Week 16 · Christmas Eve.",
+    "headlineNote": "Stroud connects with Harrison to rally Texans past Eagles 17-13 in rainy Philly",
     "away": {
       "code": "HOU",
       "name": "Houston Texans",
-      "record": "5-8",
-      "score": null,
+      "record": "6-9",
+      "score": 17,
       "color": "#021018",
-      "logoUrl": "/assets/logos/nfl_hou.png"
+      "logoUrl": "/assets/logos/nfl_hou.png",
+      "lineScores": [
+        7,
+        3,
+        0,
+        7
+      ]
     },
     "home": {
       "code": "PHI",
       "name": "Philadelphia Eagles",
-      "record": "4-10",
-      "score": null,
+      "record": "4-11",
+      "score": 13,
       "color": "#06424D",
-      "logoUrl": "/assets/logos/nfl_phi.png"
+      "logoUrl": "/assets/logos/nfl_phi.png",
+      "lineScores": [
+        0,
+        7,
+        3,
+        3
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16 · Christmas Eve",
-      "teamCode": "NFL",
-      "line": "Thu, Dec 24 · 5:15 PM PT · Prime Video"
-    }
+      "name": "Tanner McKee",
+      "teamCode": "PHI",
+      "line": "14/26, 119 YDS"
+    },
+    "espnEventId": "401873140"
   },
   {
     "id": "g-nat-nfl-w16-gb-chi-2026",
@@ -372,39 +495,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Fri, Dec 25 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Fri, Dec 25",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-25T10:00:00-08:00",
     "venueName": "Soldier Field (Chicago, IL)",
     "isHome": false,
     "network": "Netflix",
-    "headlineNote": "Packers (7-6) visit Bears (11-3) in NFL Week 16 · Christmas Day.",
+    "headlineNote": "Swift scores 2 TDs as the Bears beat the Packers 21-19 to clinch playoff spot",
     "away": {
       "code": "GB",
       "name": "Green Bay Packers",
-      "record": "7-6",
-      "score": null,
+      "record": "8-7",
+      "score": 19,
       "color": "#204E32",
-      "logoUrl": "/assets/logos/nfl_gb.png"
+      "logoUrl": "/assets/logos/nfl_gb.png",
+      "lineScores": [
+        0,
+        10,
+        0,
+        9
+      ]
     },
     "home": {
       "code": "CHI",
       "name": "Chicago Bears",
-      "record": "11-3",
-      "score": null,
+      "record": "12-3",
+      "score": 21,
       "color": "#0B1C3A",
-      "logoUrl": "/assets/logos/nfl_chi.png"
+      "logoUrl": "/assets/logos/nfl_chi.png",
+      "lineScores": [
+        7,
+        0,
+        7,
+        7
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16 · Christmas Day",
-      "teamCode": "NFL",
-      "line": "Fri, Dec 25 · 10:00 AM PT · Netflix"
-    }
+      "name": "Jordan Love",
+      "teamCode": "GB",
+      "line": "21/37, 270 YDS, 2 TD, 2 INT"
+    },
+    "espnEventId": "401873141"
   },
   {
     "id": "g-nat-nfl-w16-buf-den-2026",
@@ -414,39 +555,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Fri, Dec 25 · 1:30 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Fri, Dec 25",
-    "timeLabel": "1:30 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-25T13:30:00-08:00",
     "venueName": "Empower Field at Mile High (Denver, CO)",
     "isHome": false,
     "network": "Netflix",
-    "headlineNote": "Bills (12-2) visit Broncos (10-3) in NFL Week 16 · Christmas Day.",
+    "headlineNote": "Josh Allen’s late 46-yard TD stuns the Broncos, snapping Denver’s 18-game one-score streak",
     "away": {
       "code": "BUF",
       "name": "Buffalo Bills",
-      "record": "12-2",
-      "score": null,
+      "record": "13-2",
+      "score": 24,
       "color": "#00338D",
-      "logoUrl": "/assets/logos/nfl_buf.png"
+      "logoUrl": "/assets/logos/nfl_buf.png",
+      "lineScores": [
+        3,
+        7,
+        0,
+        14
+      ]
     },
     "home": {
       "code": "DEN",
       "name": "Denver Broncos",
-      "record": "10-3",
-      "score": null,
+      "record": "11-4",
+      "score": 20,
       "color": "#0A2343",
-      "logoUrl": "/assets/logos/nfl_den.png"
+      "logoUrl": "/assets/logos/nfl_den.png",
+      "lineScores": [
+        3,
+        3,
+        3,
+        11
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16 · Christmas Day",
-      "teamCode": "NFL",
-      "line": "Fri, Dec 25 · 1:30 PM PT · Netflix"
-    }
+      "name": "Bo Nix",
+      "teamCode": "DEN",
+      "line": "28/46, 311 YDS, 1 TD"
+    },
+    "espnEventId": "401873142"
   },
   {
     "id": "g-nat-nfl-w16-lar-sea-2026",
@@ -456,39 +615,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Fri, Dec 25 · 5:15 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Fri, Dec 25",
-    "timeLabel": "5:15 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-25T17:15:00-08:00",
     "venueName": "Lumen Field (Seattle, WA)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Rams (7-6) visit Seahawks (9-5) in NFL Week 16 · Christmas Day.",
+    "headlineNote": "Seahawks capitalize on Rams' costly fourth-down gamble to strengthen playoff position",
     "away": {
       "code": "LAR",
       "name": "Los Angeles Rams",
-      "record": "7-6",
-      "score": null,
+      "record": "8-7",
+      "score": 13,
       "color": "#003594",
-      "logoUrl": "/assets/logos/nfl_lar.png"
+      "logoUrl": "/assets/logos/nfl_lar.png",
+      "lineScores": [
+        7,
+        3,
+        0,
+        3
+      ]
     },
     "home": {
       "code": "SEA",
       "name": "Seattle Seahawks",
-      "record": "9-5",
-      "score": null,
+      "record": "10-5",
+      "score": 20,
       "color": "#002A5C",
-      "logoUrl": "/assets/logos/nfl_sea.png"
+      "logoUrl": "/assets/logos/nfl_sea.png",
+      "lineScores": [
+        3,
+        7,
+        0,
+        10
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16 · Christmas Day",
-      "teamCode": "NFL",
-      "line": "Fri, Dec 25 · 5:15 PM PT · FOX"
-    }
+      "name": "Matthew Stafford",
+      "teamCode": "LAR",
+      "line": "24/41, 191 YDS, 2 INT"
+    },
+    "espnEventId": "401873143"
   },
   {
     "id": "g-nat-nfl-w16-cin-ind-2026",
@@ -498,39 +675,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sat, Dec 26 · 1:30 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sat, Dec 26",
-    "timeLabel": "1:30 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-26T13:30:00-08:00",
     "venueName": "Lucas Oil Stadium (Indianapolis, IN)",
     "isHome": false,
     "network": "NFL Net",
-    "headlineNote": "Bengals (9-4) visit Colts (4-9) in NFL Week 16 · Saturday.",
+    "headlineNote": "Perine's strong running gives AFC North-leading Bengals boost in crucial 41-23 victory over Colts",
     "away": {
       "code": "CIN",
       "name": "Cincinnati Bengals",
-      "record": "9-4",
-      "score": null,
+      "record": "10-5",
+      "score": 41,
       "color": "#FB4F14",
-      "logoUrl": "/assets/logos/nfl_cin.png"
+      "logoUrl": "/assets/logos/nfl_cin.png",
+      "lineScores": [
+        7,
+        13,
+        14,
+        7
+      ]
     },
     "home": {
       "code": "IND",
       "name": "Indianapolis Colts",
-      "record": "4-9",
-      "score": null,
+      "record": "4-11",
+      "score": 23,
       "color": "#003B75",
-      "logoUrl": "/assets/logos/nfl_ind.png"
+      "logoUrl": "/assets/logos/nfl_ind.png",
+      "lineScores": [
+        6,
+        10,
+        0,
+        7
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16 · Saturday",
-      "teamCode": "NFL",
-      "line": "Sat, Dec 26 · 1:30 PM PT · NFL Net"
-    }
+      "name": "Anthony Richardson Sr.",
+      "teamCode": "IND",
+      "line": "18/33, 203 YDS, 1 TD, 4 INT"
+    },
+    "espnEventId": "401873145"
   },
   {
     "id": "g-nat-nfl-w16-wsh-min-2026",
@@ -540,39 +735,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sat, Dec 26 · 5:00 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sat, Dec 26",
-    "timeLabel": "5:00 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-26T17:00:00-08:00",
     "venueName": "U.S. Bank Stadium (Minneapolis, MN)",
     "isHome": false,
     "network": "NFL Net",
-    "headlineNote": "Commanders (6-6-1) visit Vikings (10-3) in NFL Week 16 · Saturday.",
+    "headlineNote": "Commanders get late stop in 17-10 win to keep Vikings from clinching",
     "away": {
       "code": "WSH",
       "name": "Washington Commanders",
-      "record": "6-6-1",
-      "score": null,
+      "record": "7-7-1",
+      "score": 17,
       "color": "#5A1414",
-      "logoUrl": "/assets/logos/nfl_wsh.png"
+      "logoUrl": "/assets/logos/nfl_wsh.png",
+      "lineScores": [
+        0,
+        3,
+        7,
+        7
+      ]
     },
     "home": {
       "code": "MIN",
       "name": "Minnesota Vikings",
-      "record": "10-3",
-      "score": null,
+      "record": "10-5",
+      "score": 10,
       "color": "#4F2683",
-      "logoUrl": "/assets/logos/nfl_min.png"
+      "logoUrl": "/assets/logos/nfl_min.png",
+      "lineScores": [
+        7,
+        3,
+        0,
+        0
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16 · Saturday",
-      "teamCode": "NFL",
-      "line": "Sat, Dec 26 · 5:00 PM PT · NFL Net"
-    }
+      "name": "Kirk Cousins",
+      "teamCode": "MIN",
+      "line": "27/36, 231 YDS, 1 INT"
+    },
+    "espnEventId": "401873147"
   },
   {
     "id": "g-nat-nfl-w16-tb-atl-2026",
@@ -582,39 +795,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T10:00:00-08:00",
     "venueName": "Mercedes-Benz Stadium (Atlanta, GA)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Buccaneers (5-8) visit Falcons (3-10) in NFL Week 16.",
+    "headlineNote": "Mayfield completes first 14 passes as Buccaneers shut down Falcons 26-9 to complete season sweep",
     "away": {
       "code": "TB",
       "name": "Tampa Bay Buccaneers",
-      "record": "5-8",
-      "score": null,
+      "record": "6-9",
+      "score": 26,
       "color": "#BD1C36",
-      "logoUrl": "/assets/logos/nfl_tb.png"
+      "logoUrl": "/assets/logos/nfl_tb.png",
+      "lineScores": [
+        7,
+        13,
+        3,
+        3
+      ]
     },
     "home": {
       "code": "ATL",
       "name": "Atlanta Falcons",
-      "record": "3-10",
-      "score": null,
+      "record": "4-11",
+      "score": 9,
       "color": "#A71930",
-      "logoUrl": "/assets/logos/nfl_atl.png"
+      "logoUrl": "/assets/logos/nfl_atl.png",
+      "lineScores": [
+        3,
+        3,
+        3,
+        0
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 10:00 AM PT · CBS"
-    }
+      "name": "Baker Mayfield",
+      "teamCode": "TB",
+      "line": "23/30, 212 YDS, 1 TD"
+    },
+    "espnEventId": "401873146"
   },
   {
     "id": "g-nat-nfl-w16-lac-mia-2026",
@@ -624,39 +855,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T10:00:00-08:00",
     "venueName": "Hard Rock Stadium (Miami Gardens, FL)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Chargers (2-12) visit Dolphins (1-12) in NFL Week 16.",
+    "headlineNote": "Chargers find a way at the end, beat Dolphins 22-20 in matchup of teams with NFL's worst records",
     "away": {
       "code": "LAC",
       "name": "Los Angeles Chargers",
-      "record": "2-12",
-      "score": null,
+      "record": "3-12",
+      "score": 22,
       "color": "#0080C6",
-      "logoUrl": "/assets/logos/nfl_lac.png"
+      "logoUrl": "/assets/logos/nfl_lac.png",
+      "lineScores": [
+        3,
+        9,
+        7,
+        3
+      ]
     },
     "home": {
       "code": "MIA",
       "name": "Miami Dolphins",
-      "record": "1-12",
-      "score": null,
+      "record": "1-14",
+      "score": 20,
       "color": "#008E97",
-      "logoUrl": "/assets/logos/nfl_mia.png"
+      "logoUrl": "/assets/logos/nfl_mia.png",
+      "lineScores": [
+        0,
+        7,
+        3,
+        10
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 10:00 AM PT · FOX"
-    }
+      "name": "Malik Willis",
+      "teamCode": "MIA",
+      "line": "17/30, 233 YDS, 2 INT"
+    },
+    "espnEventId": "401873150"
   },
   {
     "id": "g-nat-nfl-w16-ari-no-2026",
@@ -666,39 +915,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T10:00:00-08:00",
     "venueName": "Caesars Superdome (New Orleans, LA)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Cardinals (4-9) visit Saints (3-10) in NFL Week 16.",
+    "headlineNote": "Spencer Rattler's 293 yards and 3 TDs lead the Saints to a 41-16 victory over the Cardinals",
     "away": {
       "code": "ARI",
       "name": "Arizona Cardinals",
-      "record": "4-9",
-      "score": null,
+      "record": "4-11",
+      "score": 16,
       "color": "#A40227",
-      "logoUrl": "/assets/logos/nfl_ari.png"
+      "logoUrl": "/assets/logos/nfl_ari.png",
+      "lineScores": [
+        3,
+        13,
+        0,
+        0
+      ]
     },
     "home": {
       "code": "NO",
       "name": "New Orleans Saints",
-      "record": "3-10",
-      "score": null,
+      "record": "5-10",
+      "score": 41,
       "color": "#D3BC8D",
-      "logoUrl": "/assets/logos/nfl_no.png"
+      "logoUrl": "/assets/logos/nfl_no.png",
+      "lineScores": [
+        7,
+        14,
+        10,
+        10
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 10:00 AM PT · FOX"
-    }
+      "name": "Spencer Rattler",
+      "teamCode": "NO",
+      "line": "18/27, 293 YDS, 3 TD"
+    },
+    "espnEventId": "401873148"
   },
   {
     "id": "g-nat-nfl-w16-ne-nyj-2026",
@@ -708,39 +975,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T10:00:00-08:00",
     "venueName": "MetLife Stadium (East Rutherford, NJ)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Patriots (7-6) visit Jets (4-9) in NFL Week 16.",
+    "headlineNote": "Jets soar past Patriots 34-0 as Cade Klubnik steps in after Geno Smith injures knee",
     "away": {
       "code": "NE",
       "name": "New England Patriots",
-      "record": "7-6",
-      "score": null,
+      "record": "8-7",
+      "score": 0,
       "color": "#002A5C",
-      "logoUrl": "/assets/logos/nfl_ne.png"
+      "logoUrl": "/assets/logos/nfl_ne.png",
+      "lineScores": [
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "home": {
       "code": "NYJ",
       "name": "New York Jets",
-      "record": "4-9",
-      "score": null,
+      "record": "6-9",
+      "score": 34,
       "color": "#115740",
-      "logoUrl": "/assets/logos/nfl_nyj.png"
+      "logoUrl": "/assets/logos/nfl_nyj.png",
+      "lineScores": [
+        7,
+        10,
+        14,
+        3
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 10:00 AM PT · CBS"
-    }
+      "name": "Cade Klubnik",
+      "teamCode": "NYJ",
+      "line": "18/27, 260 YDS, 2 TD"
+    },
+    "espnEventId": "401873151"
   },
   {
     "id": "g-nat-nfl-w16-car-pit-2026",
@@ -750,39 +1035,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T10:00:00-08:00",
     "venueName": "Acrisure Stadium (Pittsburgh, PA)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Panthers (7-6) visit Steelers (8-5) in NFL Week 16.",
+    "headlineNote": "Panthers make life miserable for new Steelers QB Will Howard during ugly 16-6 victory",
     "away": {
       "code": "CAR",
       "name": "Carolina Panthers",
-      "record": "7-6",
-      "score": null,
+      "record": "9-6",
+      "score": 16,
       "color": "#0085CA",
-      "logoUrl": "/assets/logos/nfl_car.png"
+      "logoUrl": "/assets/logos/nfl_car.png",
+      "lineScores": [
+        0,
+        7,
+        3,
+        6
+      ]
     },
     "home": {
       "code": "PIT",
       "name": "Pittsburgh Steelers",
-      "record": "8-5",
-      "score": null,
+      "record": "8-6-1",
+      "score": 6,
       "color": "#000000",
-      "logoUrl": "/assets/logos/nfl_pit.png"
+      "logoUrl": "/assets/logos/nfl_pit.png",
+      "lineScores": [
+        0,
+        0,
+        0,
+        6
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 10:00 AM PT · FOX"
-    }
+      "name": "Bryce Young",
+      "teamCode": "CAR",
+      "line": "18/34, 172 YDS, 1 TD"
+    },
+    "espnEventId": "401873144"
   },
   {
     "id": "g-nat-nfl-w16-cle-bal-2026",
@@ -792,39 +1095,60 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 10:00 AM PT",
+    "status": "final",
+    "statusText": "Final · OT · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "10:00 AM PT",
+    "timeLabel": "Final · OT",
     "isoDate": "2026-12-27T10:00:00-08:00",
     "venueName": "M&T Bank Stadium (Baltimore, MD)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Browns (8-5) visit Ravens (4-9) in NFL Week 16.",
+    "headlineNote": "Ravens blow another late lead, but this time they prevail 23-20 in overtime against Browns",
     "away": {
       "code": "CLE",
       "name": "Cleveland Browns",
-      "record": "8-5",
-      "score": null,
+      "record": "8-7",
+      "score": 20,
       "color": "#472A08",
-      "logoUrl": "/assets/logos/nfl_cle.png"
+      "logoUrl": "/assets/logos/nfl_cle.png",
+      "lineScores": [
+        3,
+        3,
+        0,
+        14,
+        0
+      ]
     },
     "home": {
       "code": "BAL",
       "name": "Baltimore Ravens",
-      "record": "4-9",
-      "score": null,
+      "record": "5-9-1",
+      "score": 23,
       "color": "#29126F",
-      "logoUrl": "/assets/logos/nfl_bal.png"
+      "logoUrl": "/assets/logos/nfl_bal.png",
+      "lineScores": [
+        7,
+        6,
+        7,
+        0,
+        3
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "OT"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 10:00 AM PT · CBS"
-    }
+      "name": "Shedeur Sanders",
+      "teamCode": "CLE",
+      "line": "23/37, 232 YDS, 1 TD"
+    },
+    "espnEventId": "401873149"
   },
   {
     "id": "g-nat-nfl-w16-ten-lv-2026",
@@ -834,39 +1158,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 1:05 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "1:05 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T13:05:00-08:00",
     "venueName": "Allegiant Stadium (Las Vegas, NV)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Titans (2-11) visit Raiders (5-8) in NFL Week 16.",
+    "headlineNote": "Fernando Mendoza throws for 241 yards and Raiders beat Titans 16-10",
     "away": {
       "code": "TEN",
       "name": "Tennessee Titans",
-      "record": "2-11",
-      "score": null,
+      "record": "3-12",
+      "score": 10,
       "color": "#4495D2",
-      "logoUrl": "/assets/logos/nfl_ten.png"
+      "logoUrl": "/assets/logos/nfl_ten.png",
+      "lineScores": [
+        0,
+        0,
+        3,
+        7
+      ]
     },
     "home": {
       "code": "LV",
       "name": "Las Vegas Raiders",
-      "record": "5-8",
-      "score": null,
+      "record": "6-9",
+      "score": 16,
       "color": "#000000",
-      "logoUrl": "/assets/logos/nfl_lv.png"
+      "logoUrl": "/assets/logos/nfl_lv.png",
+      "lineScores": [
+        3,
+        10,
+        3,
+        0
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 1:05 PM PT · FOX"
-    }
+      "name": "Fernando Mendoza",
+      "teamCode": "LV",
+      "line": "29/35, 241 YDS"
+    },
+    "espnEventId": "401873152"
   },
   {
     "id": "g-nat-nfl-w16-sf-kc-2026",
@@ -876,39 +1218,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 1:25 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "1:25 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T13:25:00-08:00",
     "venueName": "Arrowhead Stadium (Kansas City, MO)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "49ers (13-1) visit Chiefs (9-4) in NFL Week 16.",
+    "headlineNote": "Mahomes throws 2 TD passes and the Chiefs shut down the 49ers' high-scoring offense in 20-9 victory",
     "away": {
       "code": "SF",
       "name": "San Francisco 49ers",
-      "record": "13-1",
-      "score": null,
+      "record": "13-2",
+      "score": 9,
       "color": "#AA0000",
-      "logoUrl": "/assets/logos/nfl_sf.png"
+      "logoUrl": "/assets/logos/nfl_sf.png",
+      "lineScores": [
+        3,
+        3,
+        0,
+        3
+      ]
     },
     "home": {
       "code": "KC",
       "name": "Kansas City Chiefs",
-      "record": "9-4",
-      "score": null,
+      "record": "10-5",
+      "score": 20,
       "color": "#E31837",
-      "logoUrl": "/assets/logos/nfl_kc.png"
+      "logoUrl": "/assets/logos/nfl_kc.png",
+      "lineScores": [
+        0,
+        6,
+        7,
+        7
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 16",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 1:25 PM PT · CBS"
-    }
+      "name": "Brock Purdy",
+      "teamCode": "SF",
+      "line": "20/33, 206 YDS, 2 INT"
+    },
+    "espnEventId": "401873153"
   },
   {
     "id": "g-nat-nfl-w16-jax-dal-2026",
@@ -918,39 +1278,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Sun, Dec 27 · 5:20 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Sun, Dec 27",
-    "timeLabel": "5:20 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-27T17:20:00-08:00",
     "venueName": "AT&T Stadium (Arlington, TX)",
     "isHome": false,
     "network": "NBC",
-    "headlineNote": "Jaguars (9-4) visit Cowboys (5-8) in Sunday Night Football.",
+    "headlineNote": "Trevor Lawrence throws for 2 TDs in return as Jaguars hang on to beat Cowboys 30-24",
     "away": {
       "code": "JAX",
       "name": "Jacksonville Jaguars",
-      "record": "9-4",
-      "score": null,
+      "record": "11-4",
+      "score": 30,
       "color": "#007487",
-      "logoUrl": "/assets/logos/nfl_jax.png"
+      "logoUrl": "/assets/logos/nfl_jax.png",
+      "lineScores": [
+        14,
+        6,
+        0,
+        10
+      ]
     },
     "home": {
       "code": "DAL",
       "name": "Dallas Cowboys",
-      "record": "5-8",
-      "score": null,
+      "record": "5-10",
+      "score": 24,
       "color": "#002A5C",
-      "logoUrl": "/assets/logos/nfl_dal.png"
+      "logoUrl": "/assets/logos/nfl_dal.png",
+      "lineScores": [
+        3,
+        14,
+        7,
+        0
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Sunday Night Football",
-      "teamCode": "NFL",
-      "line": "Sun, Dec 27 · 5:20 PM PT · NBC"
-    }
+      "name": "Dak Prescott",
+      "teamCode": "DAL",
+      "line": "26/41, 287 YDS, 3 TD, 2 INT"
+    },
+    "espnEventId": "401873154"
   },
   {
     "id": "g-nat-nfl-w16-nyg-det-2026",
@@ -960,39 +1338,57 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Mon, Dec 28 · 5:15 PM PT",
+    "status": "final",
+    "statusText": "Final · NFL",
     "dateLabel": "Mon, Dec 28",
-    "timeLabel": "5:15 PM PT",
+    "timeLabel": "Final",
     "isoDate": "2026-12-28T17:15:00-08:00",
     "venueName": "Ford Field (Detroit, MI)",
     "isHome": false,
     "network": "ESPN / ABC",
-    "headlineNote": "Giants (7-5-1) visit Lions (10-3) in Monday Night Football.",
+    "headlineNote": "Gibbs scores 2 TDs, helps Lions hold on for 17-10 win over Giants to set up matchup with Bears",
     "away": {
       "code": "NYG",
       "name": "New York Giants",
-      "record": "7-5-1",
-      "score": null,
+      "record": "8-6-1",
+      "score": 10,
       "color": "#003C7F",
-      "logoUrl": "/assets/logos/nfl_nyg.png"
+      "logoUrl": "/assets/logos/nfl_nyg.png",
+      "lineScores": [
+        0,
+        0,
+        0,
+        10
+      ]
     },
     "home": {
       "code": "DET",
       "name": "Detroit Lions",
-      "record": "10-3",
-      "score": null,
+      "record": "12-3",
+      "score": 17,
       "color": "#0076B6",
-      "logoUrl": "/assets/logos/nfl_det.png"
+      "logoUrl": "/assets/logos/nfl_det.png",
+      "lineScores": [
+        0,
+        14,
+        0,
+        3
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "Monday Night Football",
-      "teamCode": "NFL",
-      "line": "Mon, Dec 28 · 5:15 PM PT · ESPN / ABC"
-    }
+      "name": "Jared Goff",
+      "teamCode": "DET",
+      "line": "24/32, 275 YDS, 1 TD"
+    },
+    "espnEventId": "401873155"
   },
   {
     "id": "g-nat-nfl-w17-bal-cin-2026",
@@ -1002,39 +1398,60 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "categories": [
       "pro"
     ],
-    "status": "upcoming",
-    "statusText": "Thu, Dec 31 · 5:15 PM PT",
+    "status": "final",
+    "statusText": "Final · OT · NFL",
     "dateLabel": "Thu, Dec 31",
-    "timeLabel": "5:15 PM PT",
+    "timeLabel": "Final · OT",
     "isoDate": "2026-12-31T17:15:00-08:00",
     "venueName": "Paycor Stadium (Cincinnati, OH)",
     "isHome": false,
     "network": "Prime Video",
-    "headlineNote": "Ravens (4-9) visit Bengals (9-4) in NFL Week 17 · New Year’s Eve.",
+    "headlineNote": "Bengals win AFC North title with 37-30 victory over Ravens",
     "away": {
       "code": "BAL",
       "name": "Baltimore Ravens",
-      "record": "4-9",
-      "score": null,
+      "record": "5-10-1",
+      "score": 30,
       "color": "#29126F",
-      "logoUrl": "/assets/logos/nfl_bal.png"
+      "logoUrl": "/assets/logos/nfl_bal.png",
+      "lineScores": [
+        0,
+        17,
+        7,
+        6,
+        0
+      ]
     },
     "home": {
       "code": "CIN",
       "name": "Cincinnati Bengals",
-      "record": "9-4",
-      "score": null,
+      "record": "11-5",
+      "score": 37,
       "color": "#FB4F14",
-      "logoUrl": "/assets/logos/nfl_cin.png"
+      "logoUrl": "/assets/logos/nfl_cin.png",
+      "lineScores": [
+        7,
+        10,
+        6,
+        7,
+        7
+      ]
     },
-    "periodHeaders": [],
+    "periodHeaders": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "OT"
+    ],
     "scoringPlays": [],
     "statComparison": [],
     "topPerformer": {
-      "name": "NFL Week 17 · New Year’s Eve",
-      "teamCode": "NFL",
-      "line": "Thu, Dec 31 · 5:15 PM PT · Prime Video"
-    }
+      "name": "Joe Burrow",
+      "teamCode": "CIN",
+      "line": "36/59, 410 YDS, 4 TD"
+    },
+    "espnEventId": "401873156"
   },
   {
     "id": "g-nat-nfl-w17-den-ne-2026",
@@ -1045,18 +1462,18 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "pro"
     ],
     "status": "upcoming",
-    "statusText": "Jan 2–3 · TBD",
+    "statusText": "Jan 2–3 · 5:20 PM PT",
     "dateLabel": "Jan 2–3",
-    "timeLabel": "TBD",
+    "timeLabel": "5:20 PM PT",
     "isoDate": "2027-01-03T10:00:00-08:00",
     "venueName": "Gillette Stadium (Foxborough, MA)",
     "isHome": false,
-    "network": "TBD",
-    "headlineNote": "NFL Week 17 matchup at Gillette Stadium (Foxborough, MA). Kickoff time and broadcast network TBD.",
+    "network": "NBC",
+    "headlineNote": "Broncos (11-4) visit Patriots (8-7) in NFL Week 17.",
     "away": {
       "code": "DEN",
       "name": "Denver Broncos",
-      "record": "10-3",
+      "record": "11-4",
       "score": null,
       "color": "#0A2343",
       "logoUrl": "/assets/logos/nfl_den.png"
@@ -1064,7 +1481,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "NE",
       "name": "New England Patriots",
-      "record": "7-6",
+      "record": "8-7",
       "score": null,
       "color": "#002A5C",
       "logoUrl": "/assets/logos/nfl_ne.png"
@@ -1075,8 +1492,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 17",
       "teamCode": "NFL",
-      "line": "Week 17 flex window · Time & TV TBD"
-    }
+      "line": "Jan 2–3 · 5:20 PM PT · NBC"
+    },
+    "espnEventId": "401873157"
   },
   {
     "id": "g-nat-nfl-w17-kc-lac-2026",
@@ -1087,18 +1505,18 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "pro"
     ],
     "status": "upcoming",
-    "statusText": "Jan 2–3 · TBD",
+    "statusText": "Jan 2–3 · 5:00 PM PT",
     "dateLabel": "Jan 2–3",
-    "timeLabel": "TBD",
+    "timeLabel": "5:00 PM PT",
     "isoDate": "2027-01-03T10:00:00-08:00",
     "venueName": "SoFi Stadium (Inglewood, CA)",
     "isHome": false,
-    "network": "TBD",
-    "headlineNote": "NFL Week 17 matchup at SoFi Stadium (Inglewood, CA). Kickoff time and broadcast network TBD.",
+    "network": "Peacock",
+    "headlineNote": "Chiefs (10-5) visit Chargers (3-12) in NFL Week 17.",
     "away": {
       "code": "KC",
       "name": "Kansas City Chiefs",
-      "record": "9-4",
+      "record": "10-5",
       "score": null,
       "color": "#E31837",
       "logoUrl": "/assets/logos/nfl_kc.png"
@@ -1106,7 +1524,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "LAC",
       "name": "Los Angeles Chargers",
-      "record": "2-12",
+      "record": "3-12",
       "score": null,
       "color": "#0080C6",
       "logoUrl": "/assets/logos/nfl_lac.png"
@@ -1117,8 +1535,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 17",
       "teamCode": "NFL",
-      "line": "Week 17 flex window · Time & TV TBD"
-    }
+      "line": "Jan 2–3 · 5:00 PM PT · Peacock"
+    },
+    "espnEventId": "401873158"
   },
   {
     "id": "g-nat-nfl-w17-lar-tb-2026",
@@ -1129,18 +1548,18 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "pro"
     ],
     "status": "upcoming",
-    "statusText": "Jan 2–3 · TBD",
+    "statusText": "Jan 2–3 · 10:00 AM PT",
     "dateLabel": "Jan 2–3",
-    "timeLabel": "TBD",
+    "timeLabel": "10:00 AM PT",
     "isoDate": "2027-01-03T10:00:00-08:00",
     "venueName": "Raymond James Stadium (Tampa, FL)",
     "isHome": false,
-    "network": "TBD",
-    "headlineNote": "NFL Week 17 matchup at Raymond James Stadium (Tampa, FL). Kickoff time and broadcast network TBD.",
+    "network": "FOX",
+    "headlineNote": "Rams (8-7) visit Buccaneers (6-9) in NFL Week 17.",
     "away": {
       "code": "LAR",
       "name": "Los Angeles Rams",
-      "record": "7-6",
+      "record": "8-7",
       "score": null,
       "color": "#003594",
       "logoUrl": "/assets/logos/nfl_lar.png"
@@ -1148,7 +1567,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "TB",
       "name": "Tampa Bay Buccaneers",
-      "record": "5-8",
+      "record": "6-9",
       "score": null,
       "color": "#BD1C36",
       "logoUrl": "/assets/logos/nfl_tb.png"
@@ -1159,8 +1578,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 17",
       "teamCode": "NFL",
-      "line": "Week 17 flex window · Time & TV TBD"
-    }
+      "line": "Jan 2–3 · 10:00 AM PT · FOX"
+    },
+    "espnEventId": "401873159"
   },
   {
     "id": "g-nat-nfl-w17-wsh-jax-2026",
@@ -1171,18 +1591,18 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "pro"
     ],
     "status": "upcoming",
-    "statusText": "Jan 2–3 · TBD",
+    "statusText": "Jan 2–3 · 1:30 PM PT",
     "dateLabel": "Jan 2–3",
-    "timeLabel": "TBD",
+    "timeLabel": "1:30 PM PT",
     "isoDate": "2027-01-03T10:00:00-08:00",
     "venueName": "EverBank Stadium (Jacksonville, FL)",
     "isHome": false,
-    "network": "TBD",
-    "headlineNote": "NFL Week 17 matchup at EverBank Stadium (Jacksonville, FL). Kickoff time and broadcast network TBD.",
+    "network": "NBC",
+    "headlineNote": "Commanders (7-7-1) visit Jaguars (11-4) in NFL Week 17.",
     "away": {
       "code": "WSH",
       "name": "Washington Commanders",
-      "record": "6-6-1",
+      "record": "7-7-1",
       "score": null,
       "color": "#5A1414",
       "logoUrl": "/assets/logos/nfl_wsh.png"
@@ -1190,7 +1610,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "JAX",
       "name": "Jacksonville Jaguars",
-      "record": "9-4",
+      "record": "11-4",
       "score": null,
       "color": "#007487",
       "logoUrl": "/assets/logos/nfl_jax.png"
@@ -1201,8 +1621,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 17",
       "teamCode": "NFL",
-      "line": "Week 17 flex window · Time & TV TBD"
-    }
+      "line": "Jan 2–3 · 1:30 PM PT · NBC"
+    },
+    "espnEventId": "401873160"
   },
   {
     "id": "g-nat-nfl-w17-no-atl-2026",
@@ -1220,11 +1641,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Mercedes-Benz Stadium (Atlanta, GA)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Saints (3-10) visit Falcons (3-10) in NFL Week 17.",
+    "headlineNote": "Saints (5-10) visit Falcons (4-11) in NFL Week 17.",
     "away": {
       "code": "NO",
       "name": "New Orleans Saints",
-      "record": "3-10",
+      "record": "5-10",
       "score": null,
       "color": "#D3BC8D",
       "logoUrl": "/assets/logos/nfl_no.png"
@@ -1232,7 +1653,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "ATL",
       "name": "Atlanta Falcons",
-      "record": "3-10",
+      "record": "4-11",
       "score": null,
       "color": "#A71930",
       "logoUrl": "/assets/logos/nfl_atl.png"
@@ -1244,7 +1665,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 10:00 AM PT · FOX"
-    }
+    },
+    "espnEventId": "401873164"
   },
   {
     "id": "g-nat-nfl-w17-ind-cle-2026",
@@ -1262,11 +1684,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Huntington Bank Field (Cleveland, OH)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Colts (4-9) visit Browns (8-5) in NFL Week 17.",
+    "headlineNote": "Colts (4-11) visit Browns (8-7) in NFL Week 17.",
     "away": {
       "code": "IND",
       "name": "Indianapolis Colts",
-      "record": "4-9",
+      "record": "4-11",
       "score": null,
       "color": "#003B75",
       "logoUrl": "/assets/logos/nfl_ind.png"
@@ -1274,7 +1696,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "CLE",
       "name": "Cleveland Browns",
-      "record": "8-5",
+      "record": "8-7",
       "score": null,
       "color": "#472A08",
       "logoUrl": "/assets/logos/nfl_cle.png"
@@ -1286,7 +1708,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 10:00 AM PT · FOX"
-    }
+    },
+    "espnEventId": "401873162"
   },
   {
     "id": "g-nat-nfl-w17-nyg-dal-2026",
@@ -1304,11 +1727,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "AT&T Stadium (Arlington, TX)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Giants (7-5-1) visit Cowboys (5-8) in NFL Week 17.",
+    "headlineNote": "Giants (8-6-1) visit Cowboys (5-10) in NFL Week 17.",
     "away": {
       "code": "NYG",
       "name": "New York Giants",
-      "record": "7-5-1",
+      "record": "8-6-1",
       "score": null,
       "color": "#003C7F",
       "logoUrl": "/assets/logos/nfl_nyg.png"
@@ -1316,7 +1739,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "DAL",
       "name": "Dallas Cowboys",
-      "record": "5-8",
+      "record": "5-10",
       "score": null,
       "color": "#002A5C",
       "logoUrl": "/assets/logos/nfl_dal.png"
@@ -1328,7 +1751,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 10:00 AM PT · FOX"
-    }
+    },
+    "espnEventId": "401873165"
   },
   {
     "id": "g-nat-nfl-w17-pit-ten-2026",
@@ -1346,11 +1770,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Nissan Stadium (Nashville, TN)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Steelers (8-5) visit Titans (2-11) in NFL Week 17.",
+    "headlineNote": "Steelers (8-6-1) visit Titans (3-12) in NFL Week 17.",
     "away": {
       "code": "PIT",
       "name": "Pittsburgh Steelers",
-      "record": "8-5",
+      "record": "8-6-1",
       "score": null,
       "color": "#000000",
       "logoUrl": "/assets/logos/nfl_pit.png"
@@ -1358,7 +1782,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "TEN",
       "name": "Tennessee Titans",
-      "record": "2-11",
+      "record": "3-12",
       "score": null,
       "color": "#4495D2",
       "logoUrl": "/assets/logos/nfl_ten.png"
@@ -1370,7 +1794,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 10:00 AM PT · CBS"
-    }
+    },
+    "espnEventId": "401873166"
   },
   {
     "id": "g-nat-nfl-w17-buf-mia-2026",
@@ -1388,11 +1813,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Hard Rock Stadium (Miami Gardens, FL)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Bills (12-2) visit Dolphins (1-12) in NFL Week 17.",
+    "headlineNote": "Bills (13-2) visit Dolphins (1-14) in NFL Week 17.",
     "away": {
       "code": "BUF",
       "name": "Buffalo Bills",
-      "record": "12-2",
+      "record": "13-2",
       "score": null,
       "color": "#00338D",
       "logoUrl": "/assets/logos/nfl_buf.png"
@@ -1400,7 +1825,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "MIA",
       "name": "Miami Dolphins",
-      "record": "1-12",
+      "record": "1-14",
       "score": null,
       "color": "#008E97",
       "logoUrl": "/assets/logos/nfl_mia.png"
@@ -1412,7 +1837,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 10:00 AM PT · CBS"
-    }
+    },
+    "espnEventId": "401873161"
   },
   {
     "id": "g-nat-nfl-w17-min-nyj-2026",
@@ -1430,11 +1856,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "MetLife Stadium (East Rutherford, NJ)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Vikings (10-3) visit Jets (4-9) in NFL Week 17.",
+    "headlineNote": "Vikings (10-5) visit Jets (6-9) in NFL Week 17.",
     "away": {
       "code": "MIN",
       "name": "Minnesota Vikings",
-      "record": "10-3",
+      "record": "10-5",
       "score": null,
       "color": "#4F2683",
       "logoUrl": "/assets/logos/nfl_min.png"
@@ -1442,7 +1868,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "NYJ",
       "name": "New York Jets",
-      "record": "4-9",
+      "record": "6-9",
       "score": null,
       "color": "#115740",
       "logoUrl": "/assets/logos/nfl_nyj.png"
@@ -1454,7 +1880,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 10:00 AM PT · CBS"
-    }
+    },
+    "espnEventId": "401873163"
   },
   {
     "id": "g-nat-nfl-w17-sea-car-2026",
@@ -1471,12 +1898,12 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "isoDate": "2027-01-03T10:00:00-08:00",
     "venueName": "Bank of America Stadium (Charlotte, NC)",
     "isHome": false,
-    "network": "FOX",
-    "headlineNote": "Seahawks (9-5) visit Panthers (7-6) in NFL Week 17.",
+    "network": "CBS",
+    "headlineNote": "Seahawks (10-5) visit Panthers (9-6) in NFL Week 17.",
     "away": {
       "code": "SEA",
       "name": "Seattle Seahawks",
-      "record": "9-5",
+      "record": "10-5",
       "score": null,
       "color": "#002A5C",
       "logoUrl": "/assets/logos/nfl_sea.png"
@@ -1484,7 +1911,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "CAR",
       "name": "Carolina Panthers",
-      "record": "7-6",
+      "record": "9-6",
       "score": null,
       "color": "#0085CA",
       "logoUrl": "/assets/logos/nfl_car.png"
@@ -1495,8 +1922,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 17",
       "teamCode": "NFL",
-      "line": "Sun, Jan 3 · 10:00 AM PT · FOX"
-    }
+      "line": "Sun, Jan 3 · 10:00 AM PT · CBS"
+    },
+    "espnEventId": "401873167"
   },
   {
     "id": "g-nat-nfl-w17-lv-ari-2026",
@@ -1514,11 +1942,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "State Farm Stadium (Glendale, AZ)",
     "isHome": false,
     "network": "CBS",
-    "headlineNote": "Raiders (5-8) visit Cardinals (4-9) in NFL Week 17.",
+    "headlineNote": "Raiders (6-9) visit Cardinals (4-11) in NFL Week 17.",
     "away": {
       "code": "LV",
       "name": "Las Vegas Raiders",
-      "record": "5-8",
+      "record": "6-9",
       "score": null,
       "color": "#000000",
       "logoUrl": "/assets/logos/nfl_lv.png"
@@ -1526,7 +1954,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "ARI",
       "name": "Arizona Cardinals",
-      "record": "4-9",
+      "record": "4-11",
       "score": null,
       "color": "#A40227",
       "logoUrl": "/assets/logos/nfl_ari.png"
@@ -1538,7 +1966,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 1:05 PM PT · CBS"
-    }
+    },
+    "espnEventId": "401873168"
   },
   {
     "id": "g-nat-nfl-w17-det-chi-2026",
@@ -1556,11 +1985,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Soldier Field (Chicago, IL)",
     "isHome": false,
     "network": "FOX",
-    "headlineNote": "Lions (10-3) visit Bears (11-3) in NFL Week 17.",
+    "headlineNote": "Lions (12-3) visit Bears (12-3) in NFL Week 17.",
     "away": {
       "code": "DET",
       "name": "Detroit Lions",
-      "record": "10-3",
+      "record": "12-3",
       "score": null,
       "color": "#0076B6",
       "logoUrl": "/assets/logos/nfl_det.png"
@@ -1568,7 +1997,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "CHI",
       "name": "Chicago Bears",
-      "record": "11-3",
+      "record": "12-3",
       "score": null,
       "color": "#0B1C3A",
       "logoUrl": "/assets/logos/nfl_chi.png"
@@ -1580,7 +2009,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "NFL Week 17",
       "teamCode": "NFL",
       "line": "Sun, Jan 3 · 1:25 PM PT · FOX"
-    }
+    },
+    "espnEventId": "401873169"
   },
   {
     "id": "g-nat-nfl-w17-phi-sf-2026",
@@ -1591,18 +2021,18 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "pro"
     ],
     "status": "upcoming",
-    "statusText": "Sun, Jan 3 · 5:20 PM PT",
+    "statusText": "Sun, Jan 3 · 1:25 PM PT",
     "dateLabel": "Sun, Jan 3",
-    "timeLabel": "5:20 PM PT",
+    "timeLabel": "1:25 PM PT",
     "isoDate": "2027-01-03T17:20:00-08:00",
     "venueName": "Levi's Stadium (Santa Clara, CA)",
     "isHome": false,
-    "network": "NBC",
-    "headlineNote": "Eagles (4-10) visit 49ers (13-1) in Sunday Night Football.",
+    "network": "FOX",
+    "headlineNote": "Eagles (4-11) visit 49ers (13-2) in Sunday Night Football.",
     "away": {
       "code": "PHI",
       "name": "Philadelphia Eagles",
-      "record": "4-10",
+      "record": "4-11",
       "score": null,
       "color": "#06424D",
       "logoUrl": "/assets/logos/nfl_phi.png"
@@ -1610,7 +2040,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "SF",
       "name": "San Francisco 49ers",
-      "record": "13-1",
+      "record": "13-2",
       "score": null,
       "color": "#AA0000",
       "logoUrl": "/assets/logos/nfl_sf.png"
@@ -1621,8 +2051,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "Sunday Night Football",
       "teamCode": "NFL",
-      "line": "Sun, Jan 3 · 5:20 PM PT · NBC"
-    }
+      "line": "Sun, Jan 3 · 1:25 PM PT · FOX"
+    },
+    "espnEventId": "401873170"
   },
   {
     "id": "g-nat-nfl-w17-hou-gb-2026",
@@ -1640,11 +2071,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Lambeau Field (Green Bay, WI)",
     "isHome": false,
     "network": "ESPN",
-    "headlineNote": "Texans (5-8) visit Packers (7-6) in Monday Night Football.",
+    "headlineNote": "Texans (6-9) visit Packers (8-7) in Monday Night Football.",
     "away": {
       "code": "HOU",
       "name": "Houston Texans",
-      "record": "5-8",
+      "record": "6-9",
       "score": null,
       "color": "#021018",
       "logoUrl": "/assets/logos/nfl_hou.png"
@@ -1652,7 +2083,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "GB",
       "name": "Green Bay Packers",
-      "record": "7-6",
+      "record": "8-7",
       "score": null,
       "color": "#204E32",
       "logoUrl": "/assets/logos/nfl_gb.png"
@@ -1664,7 +2095,8 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
       "name": "Monday Night Football",
       "teamCode": "NFL",
       "line": "Mon, Jan 4 · 5:15 PM PT · ESPN"
-    }
+    },
+    "espnEventId": "401873171"
   },
   {
     "id": "g-nat-nfl-w18-nyj-buf-2026",
@@ -1682,11 +2114,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Highmark Stadium (Orchard Park, NY)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Highmark Stadium (Orchard Park, NY). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Jets (6-9) visit Bills (13-2) in NFL Week 18.",
     "away": {
       "code": "NYJ",
       "name": "New York Jets",
-      "record": "4-9",
+      "record": "6-9",
       "score": null,
       "color": "#115740",
       "logoUrl": "/assets/logos/nfl_nyj.png"
@@ -1694,7 +2126,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "BUF",
       "name": "Buffalo Bills",
-      "record": "12-2",
+      "record": "13-2",
       "score": null,
       "color": "#00338D",
       "logoUrl": "/assets/logos/nfl_buf.png"
@@ -1705,8 +2137,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873181"
   },
   {
     "id": "g-nat-nfl-w18-cle-cin-2026",
@@ -1724,11 +2157,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Paycor Stadium (Cincinnati, OH)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Paycor Stadium (Cincinnati, OH). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Browns (8-7) visit Bengals (11-5) in NFL Week 18.",
     "away": {
       "code": "CLE",
       "name": "Cleveland Browns",
-      "record": "8-5",
+      "record": "8-7",
       "score": null,
       "color": "#472A08",
       "logoUrl": "/assets/logos/nfl_cle.png"
@@ -1736,7 +2169,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "CIN",
       "name": "Cincinnati Bengals",
-      "record": "9-4",
+      "record": "11-5",
       "score": null,
       "color": "#FB4F14",
       "logoUrl": "/assets/logos/nfl_cin.png"
@@ -1747,8 +2180,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873174"
   },
   {
     "id": "g-nat-nfl-w18-lac-den-2026",
@@ -1766,11 +2200,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Empower Field at Mile High (Denver, CO)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Empower Field at Mile High (Denver, CO). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Chargers (3-12) visit Broncos (11-4) in NFL Week 18.",
     "away": {
       "code": "LAC",
       "name": "Los Angeles Chargers",
-      "record": "2-12",
+      "record": "3-12",
       "score": null,
       "color": "#0080C6",
       "logoUrl": "/assets/logos/nfl_lac.png"
@@ -1778,7 +2212,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "DEN",
       "name": "Denver Broncos",
-      "record": "10-3",
+      "record": "11-4",
       "score": null,
       "color": "#0A2343",
       "logoUrl": "/assets/logos/nfl_den.png"
@@ -1789,8 +2223,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873179"
   },
   {
     "id": "g-nat-nfl-w18-det-gb-2026",
@@ -1808,11 +2243,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Lambeau Field (Green Bay, WI)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Lambeau Field (Green Bay, WI). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Lions (12-3) visit Packers (8-7) in NFL Week 18.",
     "away": {
       "code": "DET",
       "name": "Detroit Lions",
-      "record": "10-3",
+      "record": "12-3",
       "score": null,
       "color": "#0076B6",
       "logoUrl": "/assets/logos/nfl_det.png"
@@ -1820,7 +2255,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "GB",
       "name": "Green Bay Packers",
-      "record": "7-6",
+      "record": "8-7",
       "score": null,
       "color": "#204E32",
       "logoUrl": "/assets/logos/nfl_gb.png"
@@ -1831,8 +2266,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873176"
   },
   {
     "id": "g-nat-nfl-w18-jax-ind-2026",
@@ -1850,11 +2286,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Lucas Oil Stadium (Indianapolis, IN)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Lucas Oil Stadium (Indianapolis, IN). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Jaguars (11-4) visit Colts (4-11) in NFL Week 18.",
     "away": {
       "code": "JAX",
       "name": "Jacksonville Jaguars",
-      "record": "9-4",
+      "record": "11-4",
       "score": null,
       "color": "#007487",
       "logoUrl": "/assets/logos/nfl_jax.png"
@@ -1862,7 +2298,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "IND",
       "name": "Indianapolis Colts",
-      "record": "4-9",
+      "record": "4-11",
       "score": null,
       "color": "#003B75",
       "logoUrl": "/assets/logos/nfl_ind.png"
@@ -1873,8 +2309,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873177"
   },
   {
     "id": "g-nat-nfl-w18-lv-kc-2026",
@@ -1892,11 +2329,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Arrowhead Stadium (Kansas City, MO)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Arrowhead Stadium (Kansas City, MO). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Raiders (6-9) visit Chiefs (10-5) in NFL Week 18.",
     "away": {
       "code": "LV",
       "name": "Las Vegas Raiders",
-      "record": "5-8",
+      "record": "6-9",
       "score": null,
       "color": "#000000",
       "logoUrl": "/assets/logos/nfl_lv.png"
@@ -1904,7 +2341,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "KC",
       "name": "Kansas City Chiefs",
-      "record": "9-4",
+      "record": "10-5",
       "score": null,
       "color": "#E31837",
       "logoUrl": "/assets/logos/nfl_kc.png"
@@ -1915,8 +2352,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873178"
   },
   {
     "id": "g-nat-nfl-w18-sea-lar-2026",
@@ -1934,11 +2372,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "SoFi Stadium (Inglewood, CA)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at SoFi Stadium (Inglewood, CA). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Seahawks (10-5) visit Rams (8-7) in NFL Week 18.",
     "away": {
       "code": "SEA",
       "name": "Seattle Seahawks",
-      "record": "9-5",
+      "record": "10-5",
       "score": null,
       "color": "#002A5C",
       "logoUrl": "/assets/logos/nfl_sea.png"
@@ -1946,7 +2384,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "LAR",
       "name": "Los Angeles Rams",
-      "record": "7-6",
+      "record": "8-7",
       "score": null,
       "color": "#003594",
       "logoUrl": "/assets/logos/nfl_lar.png"
@@ -1957,8 +2395,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873185"
   },
   {
     "id": "g-nat-nfl-w18-chi-min-2026",
@@ -1976,11 +2415,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "U.S. Bank Stadium (Minneapolis, MN)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at U.S. Bank Stadium (Minneapolis, MN). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Bears (12-3) visit Vikings (10-5) in NFL Week 18.",
     "away": {
       "code": "CHI",
       "name": "Chicago Bears",
-      "record": "11-3",
+      "record": "12-3",
       "score": null,
       "color": "#0B1C3A",
       "logoUrl": "/assets/logos/nfl_chi.png"
@@ -1988,7 +2427,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "MIN",
       "name": "Minnesota Vikings",
-      "record": "10-3",
+      "record": "10-5",
       "score": null,
       "color": "#4F2683",
       "logoUrl": "/assets/logos/nfl_min.png"
@@ -1999,8 +2438,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873173"
   },
   {
     "id": "g-nat-nfl-w18-mia-ne-2026",
@@ -2018,11 +2458,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Gillette Stadium (Foxborough, MA)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Gillette Stadium (Foxborough, MA). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Dolphins (1-14) visit Patriots (8-7) in NFL Week 18.",
     "away": {
       "code": "MIA",
       "name": "Miami Dolphins",
-      "record": "1-12",
+      "record": "1-14",
       "score": null,
       "color": "#008E97",
       "logoUrl": "/assets/logos/nfl_mia.png"
@@ -2030,7 +2470,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "NE",
       "name": "New England Patriots",
-      "record": "7-6",
+      "record": "8-7",
       "score": null,
       "color": "#002A5C",
       "logoUrl": "/assets/logos/nfl_ne.png"
@@ -2041,8 +2481,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873180"
   },
   {
     "id": "g-nat-nfl-w18-tb-no-2026",
@@ -2060,11 +2501,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Caesars Superdome (New Orleans, LA)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Caesars Superdome (New Orleans, LA). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Buccaneers (6-9) visit Saints (5-10) in NFL Week 18.",
     "away": {
       "code": "TB",
       "name": "Tampa Bay Buccaneers",
-      "record": "5-8",
+      "record": "6-9",
       "score": null,
       "color": "#BD1C36",
       "logoUrl": "/assets/logos/nfl_tb.png"
@@ -2072,7 +2513,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "NO",
       "name": "New Orleans Saints",
-      "record": "3-10",
+      "record": "5-10",
       "score": null,
       "color": "#D3BC8D",
       "logoUrl": "/assets/logos/nfl_no.png"
@@ -2083,8 +2524,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873186"
   },
   {
     "id": "g-nat-nfl-w18-phi-nyg-2026",
@@ -2102,11 +2544,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "MetLife Stadium (East Rutherford, NJ)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at MetLife Stadium (East Rutherford, NJ). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Eagles (4-11) visit Giants (8-6-1) in NFL Week 18.",
     "away": {
       "code": "PHI",
       "name": "Philadelphia Eagles",
-      "record": "4-10",
+      "record": "4-11",
       "score": null,
       "color": "#06424D",
       "logoUrl": "/assets/logos/nfl_phi.png"
@@ -2114,7 +2556,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "NYG",
       "name": "New York Giants",
-      "record": "7-5-1",
+      "record": "8-6-1",
       "score": null,
       "color": "#003C7F",
       "logoUrl": "/assets/logos/nfl_nyg.png"
@@ -2125,8 +2567,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873182"
   },
   {
     "id": "g-nat-nfl-w18-sf-ari-2026",
@@ -2144,11 +2587,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "State Farm Stadium (Glendale, AZ)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at State Farm Stadium (Glendale, AZ). Kickoff time and broadcast network TBD.",
+    "headlineNote": "49ers (13-2) visit Cardinals (4-11) in NFL Week 18.",
     "away": {
       "code": "SF",
       "name": "San Francisco 49ers",
-      "record": "13-1",
+      "record": "13-2",
       "score": null,
       "color": "#AA0000",
       "logoUrl": "/assets/logos/nfl_sf.png"
@@ -2156,7 +2599,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "ARI",
       "name": "Arizona Cardinals",
-      "record": "4-9",
+      "record": "4-11",
       "score": null,
       "color": "#A40227",
       "logoUrl": "/assets/logos/nfl_ari.png"
@@ -2167,8 +2610,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873184"
   },
   {
     "id": "g-nat-nfl-w18-dal-wsh-2026",
@@ -2186,11 +2630,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Northwest Stadium (Landover, MD)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Northwest Stadium (Landover, MD). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Cowboys (5-10) visit Commanders (7-7-1) in NFL Week 18.",
     "away": {
       "code": "DAL",
       "name": "Dallas Cowboys",
-      "record": "5-8",
+      "record": "5-10",
       "score": null,
       "color": "#002A5C",
       "logoUrl": "/assets/logos/nfl_dal.png"
@@ -2198,7 +2642,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "WSH",
       "name": "Washington Commanders",
-      "record": "6-6-1",
+      "record": "7-7-1",
       "score": null,
       "color": "#5A1414",
       "logoUrl": "/assets/logos/nfl_wsh.png"
@@ -2209,8 +2653,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873175"
   },
   {
     "id": "g-nat-nfl-w18-atl-car-2026",
@@ -2228,11 +2673,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Bank of America Stadium (Charlotte, NC)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Bank of America Stadium (Charlotte, NC). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Falcons (4-11) visit Panthers (9-6) in NFL Week 18.",
     "away": {
       "code": "ATL",
       "name": "Atlanta Falcons",
-      "record": "3-10",
+      "record": "4-11",
       "score": null,
       "color": "#A71930",
       "logoUrl": "/assets/logos/nfl_atl.png"
@@ -2240,7 +2685,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "CAR",
       "name": "Carolina Panthers",
-      "record": "7-6",
+      "record": "9-6",
       "score": null,
       "color": "#0085CA",
       "logoUrl": "/assets/logos/nfl_car.png"
@@ -2251,8 +2696,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873172"
   },
   {
     "id": "g-nat-nfl-w18-pit-bal-2026",
@@ -2270,11 +2716,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "M&T Bank Stadium (Baltimore, MD)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at M&T Bank Stadium (Baltimore, MD). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Steelers (8-6-1) visit Ravens (5-10-1) in NFL Week 18.",
     "away": {
       "code": "PIT",
       "name": "Pittsburgh Steelers",
-      "record": "8-5",
+      "record": "8-6-1",
       "score": null,
       "color": "#000000",
       "logoUrl": "/assets/logos/nfl_pit.png"
@@ -2282,7 +2728,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "BAL",
       "name": "Baltimore Ravens",
-      "record": "4-9",
+      "record": "5-10-1",
       "score": null,
       "color": "#29126F",
       "logoUrl": "/assets/logos/nfl_bal.png"
@@ -2293,8 +2739,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873183"
   },
   {
     "id": "g-nat-nfl-w18-ten-hou-2026",
@@ -2312,11 +2759,11 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "venueName": "Reliant Stadium (Houston, TX)",
     "isHome": false,
     "network": "TBD",
-    "headlineNote": "NFL Week 18 matchup at Reliant Stadium (Houston, TX). Kickoff time and broadcast network TBD.",
+    "headlineNote": "Titans (3-12) visit Texans (6-9) in NFL Week 18.",
     "away": {
       "code": "TEN",
       "name": "Tennessee Titans",
-      "record": "2-11",
+      "record": "3-12",
       "score": null,
       "color": "#4495D2",
       "logoUrl": "/assets/logos/nfl_ten.png"
@@ -2324,7 +2771,7 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "home": {
       "code": "HOU",
       "name": "Houston Texans",
-      "record": "5-8",
+      "record": "6-9",
       "score": null,
       "color": "#021018",
       "logoUrl": "/assets/logos/nfl_hou.png"
@@ -2335,8 +2782,9 @@ export const UPCOMING_NATIONAL_GAMES: Game[] = [
     "topPerformer": {
       "name": "NFL Week 18",
       "teamCode": "NFL",
-      "line": "Week 18 finale · Time & TV TBD"
-    }
+      "line": "Jan 9–10 · TBD · TBD"
+    },
+    "espnEventId": "401873187"
   },
   {
     "id": "g-nat-bowl-salutetoveteransbowl-2026",

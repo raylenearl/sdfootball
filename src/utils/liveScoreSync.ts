@@ -154,6 +154,18 @@ export interface EspnEvent {
 export const ESPN_ENDPOINTS: { league: Exclude<LeagueId, 'ALL'>; url: string }[] = [
   {
     league: 'NFL',
+    url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=16',
+  },
+  {
+    league: 'NFL',
+    url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=17',
+  },
+  {
+    league: 'NFL',
+    url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=18',
+  },
+  {
+    league: 'NFL',
     url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',
   },
   {
@@ -485,7 +497,7 @@ export interface CachedLiveScoreBundle extends LiveScoresResult {
   cachedAtMs: number;
 }
 
-export const LIVE_PATCHES_CACHE_KEY = 'sdfn-live-patches-cache-v1';
+export const LIVE_PATCHES_CACHE_KEY = 'sdfn-live-patches-cache-v2';
 export const LIVE_PATCHES_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
 export function parseCachedLiveBundle(
@@ -552,6 +564,26 @@ function isStaticGitHubHost(): boolean {
   return /(^|\.)sdfootball\.net$|\.github\.io$/i.test(window.location.hostname);
 }
 
+export function applyLivePatchToMap(
+  patches: Record<string, LiveScorePatch>,
+  patch: LiveScorePatch
+): void {
+  const key = buildMatchupKey(patch.league, patch.awayCode, patch.homeCode);
+  const existing = patches[key];
+  if (
+    existing &&
+    existing.status === 'final' &&
+    patch.status === 'upcoming' &&
+    existing.espnEventId &&
+    patch.espnEventId &&
+    existing.espnEventId !== patch.espnEventId
+  ) {
+    // Do not let a future rematch (e.g., playoff game) overwrite a completed regular-season final
+    return;
+  }
+  patches[key] = patch;
+}
+
 async function fetchDirectFromEspn(): Promise<LiveScoresResult> {
   const patches: Record<string, LiveScorePatch> = {};
   const results = await Promise.allSettled(
@@ -563,21 +595,21 @@ async function fetchDirectFromEspn(): Promise<LiveScoresResult> {
     })
   );
 
-  let liveCount = 0;
   for (const r of results) {
     if (r.status === 'fulfilled') {
       for (const patch of r.value) {
-        const key = buildMatchupKey(patch.league, patch.awayCode, patch.homeCode);
-        patches[key] = patch;
-        if (patch.status === 'live') liveCount += 1;
+        applyLivePatchToMap(patches, patch);
       }
     }
   }
 
+  const allPatches = Object.values(patches);
+  const liveCount = allPatches.filter((p) => p.status === 'live').length;
+
   return {
     patches,
     syncedAt: new Date().toISOString(),
-    count: Object.keys(patches).length,
+    count: allPatches.length,
     liveCount,
   };
 }
@@ -1173,12 +1205,28 @@ export function mergeGamesWithUpdates(
   const existingIds = new Set(baseGames.map((g) => g.id));
   const combined = [...baseGames, ...customAsGames.filter((g) => !existingIds.has(g.id))];
 
+  const patchesByEventId = new Map<string, LiveScorePatch>();
+  for (const patch of Object.values(livePatches)) {
+    if (patch.espnEventId) {
+      patchesByEventId.set(`${patch.league}:${patch.espnEventId}`, patch);
+    }
+  }
+
   return combined.map((game) => {
     let next = game;
 
-    // 1. Live ESPN auto-update (applies to NFL, NCAAF, FCS — replaces stale scores, line scores, leaders & storyline)
+    // 1. Live ESPN auto-update (applies to NFL, NCAAF, FCS — prefers exact espnEventId match to avoid cross-week/rematch collisions)
+    const eventMatch = game.espnEventId
+      ? patchesByEventId.get(`${game.league}:${game.espnEventId}`)
+      : undefined;
     const patchKey = buildMatchupKey(game.league, game.away.code, game.home.code);
-    const livePatch = livePatches[patchKey];
+    const matchupMatch = livePatches[patchKey];
+    const safeMatchupMatch =
+      matchupMatch &&
+      !(game.espnEventId && matchupMatch.espnEventId && game.espnEventId !== matchupMatch.espnEventId)
+        ? matchupMatch
+        : undefined;
+    const livePatch = eventMatch ?? safeMatchupMatch;
     if (livePatch) {
       const dynamicStoryline = buildLiveStoryline(next, livePatch);
       const topLeader = livePatch.leaders?.[0];

@@ -9,7 +9,7 @@ import { normalizeScoutFocus } from './src/utils/newsScout.ts';
 import {
   ESPN_ENDPOINTS,
   ESPN_SUMMARY_BASE,
-  buildMatchupKey,
+  applyLivePatchToMap,
   parseEspnScoreboardEvents,
   type EspnEvent,
   type LiveScorePatch,
@@ -39,7 +39,6 @@ let inFlightFetch: Promise<CachedLiveScores['payload']> | null = null;
 async function fetchUpstreamLiveScores(): Promise<CachedLiveScores['payload']> {
   const patches: Record<string, LiveScorePatch> = {};
   const sources: Record<string, { ok: boolean; count: number }> = {};
-  let liveCount = 0;
 
   const results = await Promise.allSettled(
     ESPN_ENDPOINTS.map(async (ep) => {
@@ -64,23 +63,25 @@ async function fetchUpstreamLiveScores(): Promise<CachedLiveScores['payload']> {
   for (let i = 0; i < results.length; i += 1) {
     const ep = ESPN_ENDPOINTS[i];
     const r = results[i];
+    const prev = sources[ep.league] ?? { ok: false, count: 0 };
     if (r.status === 'fulfilled') {
-      sources[ep.league] = { ok: true, count: r.value.list.length };
+      sources[ep.league] = { ok: true, count: prev.count + r.value.list.length };
       for (const patch of r.value.list) {
-        const key = buildMatchupKey(patch.league, patch.awayCode, patch.homeCode);
-        patches[key] = patch;
-        if (patch.status === 'live') liveCount += 1;
+        applyLivePatchToMap(patches, patch);
       }
     } else {
-      sources[ep.league] = { ok: false, count: 0 };
+      sources[ep.league] = prev;
       console.error(`[live-scores] ${ep.league} fetch failed:`, r.reason);
     }
   }
 
+  const allPatches = Object.values(patches);
+  const liveCount = allPatches.filter((p) => p.status === 'live').length;
+
   const payload: CachedLiveScores['payload'] = {
     patches,
     syncedAt: new Date().toISOString(),
-    count: Object.keys(patches).length,
+    count: allPatches.length,
     liveCount,
     sources,
   };

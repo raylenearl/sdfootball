@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ESPN_ENDPOINTS,
+  applyLivePatchToMap,
   buildFallbackGameRecap,
   buildLiveStoryline,
   buildMatchupKey,
@@ -13,6 +15,7 @@ import {
   parseEspnScoreboardEvents,
   slugifyGameId,
   type CustomGameDoc,
+  type LiveScorePatch,
   type ScoreOverrideDoc,
 } from './liveScoreSync';
 import { SD_GAMES } from '../data/sdSportsData';
@@ -595,6 +598,76 @@ test('bundled national seed games contain no stale pre-sync live 1st-quarter sco
     'Static NATIONAL_GAMES should not ship stale live scores that flash before live auto-sync'
   );
 });
+
+test('completed NFL Week 16 games and Week 17 NYE game are marked final with verified scores and espnEventIds', () => {
+  const w16Games = NATIONAL_GAMES.filter((g) => g.league === 'NFL' && g.id.includes('-w16-'));
+  assert.equal(w16Games.length, 16);
+  for (const g of w16Games) {
+    assert.equal(g.status, 'final', `Expected ${g.id} to be final, not ${g.status}`);
+    assert.equal(typeof g.away.score, 'number', `Expected numeric away score for ${g.id}`);
+    assert.equal(typeof g.home.score, 'number', `Expected numeric home score for ${g.id}`);
+    assert.ok(g.espnEventId, `Expected espnEventId on ${g.id}`);
+  }
+
+  const nye = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-w17-bal-cin-2026');
+  assert.ok(nye);
+  assert.equal(nye.status, 'final');
+  assert.equal(nye.away.score, 30);
+  assert.equal(nye.home.score, 37);
+  assert.equal(nye.espnEventId, '401873156');
+
+  // Verify ESPN_ENDPOINTS covers Weeks 16, 17, 18 and default NFL scoreboard
+  const nflUrls = ESPN_ENDPOINTS.filter((ep) => ep.league === 'NFL').map((ep) => ep.url);
+  assert.ok(nflUrls.some((u) => u.includes('week=16')));
+  assert.ok(nflUrls.some((u) => u.includes('week=17')));
+  assert.ok(nflUrls.some((u) => u.includes('week=18')));
+  assert.ok(nflUrls.some((u) => u.endsWith('/nfl/scoreboard')));
+
+  // Verify a future upcoming rematch with a different espnEventId cannot clobber a completed final
+  const patches: Record<string, LiveScorePatch> = {};
+  const finalPatch: LiveScorePatch = {
+    league: 'NFL',
+    espnEventId: '401873142',
+    awayCode: 'BUF',
+    homeCode: 'DEN',
+    status: 'final',
+    statusText: 'Final · NFL',
+    timeLabel: 'Final',
+    awayScore: 24,
+    homeScore: 20,
+    awayRecord: '13-2',
+    homeRecord: '11-4',
+  };
+  const rematchPatch: LiveScorePatch = {
+    league: 'NFL',
+    espnEventId: '401899999',
+    awayCode: 'BUF',
+    homeCode: 'DEN',
+    status: 'upcoming',
+    statusText: 'TBD',
+    timeLabel: 'TBD',
+    awayScore: null,
+    homeScore: null,
+    awayRecord: '14-3',
+    homeRecord: '12-5',
+  };
+  applyLivePatchToMap(patches, finalPatch);
+  applyLivePatchToMap(patches, rematchPatch);
+  assert.equal(patches['NFL:BUF@DEN'].status, 'final');
+  assert.equal(patches['NFL:BUF@DEN'].awayScore, 24);
+
+  const bufDen = NATIONAL_GAMES.find((g) => g.id === 'g-nat-nfl-w16-buf-den-2026')!;
+  const merged = mergeGamesWithUpdates(
+    [bufDen],
+    [],
+    { 'NFL:BUF@DEN': rematchPatch },
+    {}
+  );
+  assert.equal(merged[0].status, 'final');
+  assert.equal(merged[0].away.score, 24);
+  assert.equal(merged[0].home.score, 20);
+});
+
 
 
 
