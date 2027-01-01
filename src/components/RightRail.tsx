@@ -3,7 +3,7 @@ import type { Article, Game, StandingsGroup, Team, TeamId, Venue } from '../type
 import {
   filterUpcomingBowlGames,
   formatLeagueDisplayLabel,
-  getStandingsHighlights,
+  getOrderedStandingsSnapshot,
   orderArticlesByDate,
 } from '../utils/sportsLogic';
 import { FavoriteTeamsCard, VenuesAndSocialCards } from './SidebarUtilityCards';
@@ -51,7 +51,7 @@ export function RightRail({
   const [showAllBowls, setShowAllBowls] = useState(false);
 
   const topHeadlines = orderArticlesByDate(articles).slice(0, 7);
-  const visibleStandings = standings.filter((s) => s.miniGroup === miniTab);
+  const standingsSnapshot = getOrderedStandingsSnapshot(standings, miniTab);
   const bowlGames = filterUpcomingBowlGames(upcomingGames).filter((g) => g.isSanDiegoEvent);
   const visibleBowlWatch = showAllBowls ? upcomingBowlGames : upcomingBowlGames.slice(0, 6);
 
@@ -229,8 +229,7 @@ export function RightRail({
         </div>
 
         <div className="divide-y divide-[#e9eaec]">
-          {visibleStandings.flatMap((group) =>
-            getStandingsHighlights(group).map((sdRow) => {
+          {standingsSnapshot.map(({ group, row: sdRow }) => {
               const summary = (() => {
                 const m = sdRow.metrics;
                 if (m.pts !== undefined && m.rec !== undefined) return `${m.rec} (${m.pts} pts)`;
@@ -263,8 +262,7 @@ export function RightRail({
                   </button>
                 </div>
               );
-            })
-          )}
+            })}
         </div>
       </div>
 

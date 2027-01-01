@@ -230,8 +230,8 @@ export const SD_VENUES: Venue[] = [
 export const SD_TEAMS: Team[] = [
   {
     id: 'sdsu-fb',
-    name: 'SDSU Aztecs Football',
-    shortName: 'Aztecs FB',
+    name: 'San Diego State Aztecs',
+    shortName: 'SDSU Aztecs',
     monogram: 'AZT',
     league: 'NCAAF',
     leagueLabel: 'NCAA FBS · Pac-12',
@@ -265,8 +265,8 @@ export const SD_TEAMS: Team[] = [
   },
   {
     id: 'usd-fb',
-    name: 'USD Toreros Football',
-    shortName: 'Toreros FB',
+    name: 'San Diego Toreros',
+    shortName: 'USD Toreros',
     monogram: 'USD',
     league: 'NCAAF',
     leagueLabel: 'NCAA FCS · Pioneer Football League',
@@ -368,7 +368,7 @@ export const SD_TEAMS: Team[] = [
   },
   {
     id: 'swc-fb',
-    name: 'Southwestern College Jaguars Football',
+    name: 'Southwestern Jaguars',
     shortName: 'SWC Jaguars',
     monogram: 'SWC',
     league: 'JUCO',
@@ -403,7 +403,7 @@ export const SD_TEAMS: Team[] = [
   },
   {
     id: 'mesa-fb',
-    name: 'San Diego Mesa Olympians Football',
+    name: 'San Diego Mesa Olympians',
     shortName: 'Mesa Olympians',
     monogram: 'MESA',
     league: 'JUCO',
@@ -438,8 +438,8 @@ export const SD_TEAMS: Team[] = [
   },
   {
     id: 'grossmont-fb',
-    name: 'Grossmont College Griffins Football',
-    shortName: 'Grossmont FB',
+    name: 'Grossmont Griffins',
+    shortName: 'Grossmont Griffins',
     monogram: 'GRMT',
     league: 'JUCO',
     leagueLabel: '3C2A · SCFA American Pacific',
@@ -471,8 +471,8 @@ export const SD_TEAMS: Team[] = [
   },
   {
     id: 'palomar-fb',
-    name: 'Palomar College Comets Football',
-    shortName: 'Palomar FB',
+    name: 'Palomar Comets',
+    shortName: 'Palomar Comets',
     monogram: 'PAL',
     league: 'JUCO',
     leagueLabel: '3C2A · SCFA National Southern',
@@ -4051,7 +4051,7 @@ export const SD_ARTICLES: Article[] = orderArticlesByDate([
 export const SD_STANDINGS: StandingsGroup[] = [
   {
     id: 'pac12-fb',
-    title: 'Pac-12 · Football',
+    title: 'NCAA FBS · Pac-12',
     subtitle: '2026 Final Standings',
     league: 'NCAAF',
     miniGroup: 'college',
@@ -4132,7 +4132,7 @@ export const SD_STANDINGS: StandingsGroup[] = [
   },
   {
     id: 'scfa-national-southern',
-    title: '3C2A · SCFA National Southern Football',
+    title: '3C2A · SCFA National Southern',
     subtitle: '2026 Final Standings',
     league: 'JUCO',
     miniGroup: 'juco',
@@ -4155,7 +4155,7 @@ export const SD_STANDINGS: StandingsGroup[] = [
   },
   {
     id: 'scfa-american-pacific',
-    title: '3C2A · SCFA American Pacific Football',
+    title: '3C2A · SCFA American Pacific',
     subtitle: '2026 Final Standings',
     league: 'JUCO',
     miniGroup: 'juco',

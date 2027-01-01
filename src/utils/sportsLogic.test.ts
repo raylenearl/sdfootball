@@ -32,6 +32,7 @@ import {
   formatScoreboardOrder,
   formatTickerFooter,
   getLeagueBadgeLabel,
+  getOrderedStandingsSnapshot,
   getRelatedArticles,
   getSanDiegoOutcome,
   getScoreTickerTimeline,
@@ -340,6 +341,24 @@ test('every standings table highlights at least one San Diego football team acro
     'palomar-fb',
     'grossmont-fb',
   ]);
+
+  assert.equal(SD_TEAMS.find((t) => t.id === 'sdsu-fb')?.name, 'San Diego State Aztecs');
+  assert.equal(SD_TEAMS.find((t) => t.id === 'usd-fb')?.name, 'San Diego Toreros');
+  assert.deepEqual(
+    SD_TEAMS.filter((t) => t.league === 'JUCO').map((t) => t.name),
+    ['Southwestern Jaguars', 'San Diego Mesa Olympians', 'Grossmont Griffins', 'Palomar Comets']
+  );
+  assert.equal(SD_STANDINGS.find((g) => g.id === 'pac12-fb')?.title, 'NCAA FBS · Pac-12');
+  for (const group of byGroup.juco) {
+    assert.doesNotMatch(group.title, /\bFootball\b/i);
+    for (const row of group.rows) {
+      assert.doesNotMatch(row.teamName, /\bFootball\b/i);
+    }
+  }
+  assert.deepEqual(
+    getOrderedStandingsSnapshot(SD_STANDINGS, 'juco').map((entry) => entry.row.teamId),
+    ['swc-fb', 'mesa-fb', 'grossmont-fb', 'palomar-fb']
+  );
 });
 
 test('category and league filters narrow football teams, articles, and games correctly', () => {

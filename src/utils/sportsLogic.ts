@@ -8,6 +8,7 @@ import type {
   SearchResult,
   SportCategory,
   StandingsGroup,
+  StandingsRow,
   Team,
   TeamId,
   Venue,
@@ -261,6 +262,32 @@ export function getStandingsHighlight(group: StandingsGroup) {
 
 export function getStandingsHighlights(group: StandingsGroup) {
   return group.rows.filter((row) => row.isSanDiego);
+}
+
+const JUCO_STANDINGS_TEAM_ORDER: TeamId[] = [
+  'swc-fb',
+  'mesa-fb',
+  'grossmont-fb',
+  'palomar-fb',
+];
+
+export function getOrderedStandingsSnapshot(
+  standings: StandingsGroup[],
+  miniGroup: StandingsGroup['miniGroup']
+): { group: StandingsGroup; row: StandingsRow }[] {
+  const entries = standings
+    .filter((group) => group.miniGroup === miniGroup)
+    .flatMap((group) => getStandingsHighlights(group).map((row) => ({ group, row })));
+
+  if (miniGroup !== 'juco') return entries;
+
+  return [...entries].sort((a, b) => {
+    const aIdx = a.row.teamId ? JUCO_STANDINGS_TEAM_ORDER.indexOf(a.row.teamId) : -1;
+    const bIdx = b.row.teamId ? JUCO_STANDINGS_TEAM_ORDER.indexOf(b.row.teamId) : -1;
+    const aRank = aIdx === -1 ? Number.MAX_SAFE_INTEGER : aIdx;
+    const bRank = bIdx === -1 ? Number.MAX_SAFE_INTEGER : bIdx;
+    return aRank - bRank;
+  });
 }
 
 export function getGameTimestampMs(isoDate: string): number {
